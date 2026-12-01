@@ -18,7 +18,7 @@
       '<button class="kc-x" aria-label="Close chat">✕</button></div>'+
       '<div class="kc-msgs" aria-live="polite"></div>'+
     '</div>'+
-    '<button class="kc-launch" aria-expanded="false" aria-controls="kc-win" aria-label="Ask K"><i aria-hidden="true"></i><span>Ask K</span></button>';
+    '<button class="kc-launch" aria-expanded="false" aria-controls="kc-win" aria-label="Ask K"><span>Ask K</span></button>';
   document.body.appendChild(root);
 
   var m=root.querySelector('.kc-msgs'),launch=root.querySelector('.kc-launch'),title=root.querySelector('.kc-head h3');
