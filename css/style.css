@@ -1,4 +1,4 @@
-:root{
+﻿:root{
   --or:#FF4800; --or-d:#B63E10; --dark:#140A07; --paper:#EDE7DD; --cream:#F6F1E8;
   --ink:#140A07; --body:#2A201A; --muted:#5E5248;
   --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -70,7 +70,7 @@ body.at-home .hd{background:transparent}
 body.at-home.scrolled .hd,body.menu-open .hd{background:rgba(20,10,7,.97);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
 .hd-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;height:84px;padding:0 max(20px, calc(60 * var(--p))) 0 max(20px, calc(60 * var(--p)))}
 .logo{display:flex;align-items:center}
-.logo img{height:46px;width:auto}
+.logo img{height:46px;width:auto;object-fit:contain;object-position:left center}
 .nav{display:flex;justify-content:center;gap:4px}
 .nav a{position:relative;color:#F3EEE6;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;padding:10px 14px;transition:color .2s}
 .nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--or);transform:scaleX(0);transition:transform .2s}

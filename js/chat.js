@@ -46,16 +46,27 @@
     var b=document.createElement('button');b.className='kc-back';b.textContent='← Back to topics';b.onclick=start;m.appendChild(b);
     m.querySelectorAll('.kc-lk').forEach(function(a){if(a.getAttribute('href').charAt(0)==='#')a.addEventListener('click',close)});
   }
-  function open(){root.classList.add('open');launch.setAttribute('aria-expanded','true');start()}
-  function close(){root.classList.remove('open');launch.setAttribute('aria-expanded','false')}
+  // phones/tablets: an orange "Ask K" pill in the top bar instead of the edge tab
+  var actions=document.querySelector('.hd .actions'),burger=document.querySelector('.burger'),navBtn=null;
+  if(actions){
+    navBtn=document.createElement('button');navBtn.className='kc-nav';
+    navBtn.setAttribute('aria-expanded','false');navBtn.setAttribute('aria-controls','kc-win');
+    navBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask K';
+    actions.insertBefore(navBtn,actions.firstChild);
+  }
+  function setExp(v){launch.setAttribute('aria-expanded',v);if(navBtn)navBtn.setAttribute('aria-expanded',v)}
+  function open(){
+    if(document.body.classList.contains('menu-open')&&burger)burger.click();
+    root.classList.add('open');setExp('true');start();
+  }
+  function close(){root.classList.remove('open');setExp('false')}
+  function toggle(){root.classList.contains('open')?close():open()}
 
-  launch.onclick=function(){root.classList.contains('open')?close():open()};
+  launch.onclick=toggle;
+  if(navBtn)navBtn.onclick=toggle;
+  if(burger)burger.addEventListener('click',close);
   root.querySelector('.kc-x').onclick=close;
   window.addEventListener('hashchange',close);
-  // fade the tab on phones once the hero has scrolled away (css handles the look)
-  var hero=document.querySelector('#p-home .hero');
-  function heroCheck(){root.classList.toggle('kc-hero',!hero||hero.getBoundingClientRect().bottom>innerHeight*0.35)}
-  addEventListener('scroll',heroCheck,{passive:true});addEventListener('resize',heroCheck);addEventListener('hashchange',heroCheck);heroCheck();
   root.querySelector('.kc-rf').onclick=start;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('open'))close()});
 })();
