@@ -1,5 +1,5 @@
 (function(){
-  var pages=['home','show','articles','resources','about','coffee','book'];
+  var pages=['home','show','articles','resources','about','coffee','book','thanks'];
   var mnav=document.getElementById('mnav'), burger=document.querySelector('.burger');
   function closeMenu(){mnav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu');document.body.classList.remove('menu-open')}
   function show(){
@@ -7,12 +7,13 @@
     if(h==='buy'){h='book';}
     if(pages.indexOf(h)<0){ var el=document.getElementById(h); if(el){ return; } h='home'; }
     document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.dataset.page===h)});
-    document.querySelectorAll('.nav a, .mnav a').forEach(function(a){var on=a.getAttribute('href')==='#'+h;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page')}else{a.removeAttribute('aria-current')}});
+    document.querySelectorAll('.nav a, .mnav a').forEach(function(a){var on=a.getAttribute('href')==='#'+(h==='thanks'?'coffee':h);a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page')}else{a.removeAttribute('aria-current')}});
     closeMenu();
     if(location.hash==='#buy'){ setTimeout(function(){document.getElementById('buy').scrollIntoView()},50); }
     else { window.scrollTo(0,0); }
     document.body.classList.toggle('at-home',h==='home');
-    document.title=(h==='home'?'Kerushan.com':'Kerushan.com — '+h.charAt(0).toUpperCase()+h.slice(1));
+    document.title=(h==='home'?'Kerushan.com':h==='thanks'?'Kerushan.com — Thank you':'Kerushan.com — '+h.charAt(0).toUpperCase()+h.slice(1));
+    if(h==='thanks'&&window.kgThanks)window.kgThanks();
   }
   window.addEventListener('hashchange',show); show();
   function onScroll(){document.body.classList.toggle('scrolled',window.scrollY>40)}
@@ -99,8 +100,14 @@
   var go=f.querySelector('.cg-go'),goTxt=go.innerHTML,busy=false;
   function fail(msg){busy=false;go.disabled=false;go.innerHTML=goTxt;err.textContent=msg||'Sorry, that didn’t go through. Please try again.'}
   // ActiveCampaign's reply is a script that calls one of these (same as its own embed does).
-  window._show_thank_you=function(id){if(String(id)!==AC.id)return;busy=false;f.classList.add('sent');err.textContent='';go.textContent='See you there ✓';go.disabled=true;
-    f.querySelectorAll('input,button[data-mode],[data-d],[data-mv]').forEach(function(x){x.disabled=true})};
+  window._show_thank_you=function(id){if(String(id)!==AC.id||!busy)return;busy=false;
+    var b={name:f.querySelector('#cg-name').value.trim().split(/\s+/)[0],date:date.value,mode:att.value};
+    try{sessionStorage.setItem('kgCoffee',JSON.stringify(b))}catch(x){}
+    window.kgBooking=b;
+    f.reset();sel='';date.value='';att.value='In person';pick.textContent='Choose a date';go.disabled=false;go.innerHTML=goTxt;
+    f.querySelectorAll('[data-mode]').forEach(function(x,i){x.classList.toggle('on',i===0);x.setAttribute('aria-checked',String(i===0))});
+    where.textContent='Century City, Cape Town';draw();
+    location.hash='#thanks'};
   window._show_error=function(id,msg){if(String(id)!==AC.id)return;var t=document.createElement('div');t.innerHTML=msg||'';fail(t.textContent.trim()||null)};
   window._show_field_error=function(id,field,msg){if(String(id)!==AC.id)return;fail(msg)};
   window._load_script=window._load_script||function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s)};
@@ -113,7 +120,7 @@
     if(!/^[\+_a-z0-9-'&=]+(\.[\+_a-z0-9-']+)*@[a-z0-9-]+(\.[a-z0-9-]+)*(\.[a-z]{2,})$/i.test(em)){err.textContent='Please enter a valid email address.';return}
     var q=[['u',AC.id],['f',AC.id],['s',''],['c','0'],['m','0'],['act','sub'],['v','2'],['or',AC.or],
       ['fullname',f.querySelector('#cg-name').value.trim()],['email',em],['customer_account',f.querySelector('#cg-biz').value.trim()],
-      ['field[244]',date.value],['field[245]',att.value],['field[246][]','~|'],['field[247][]','~|']];
+      ['phone',f.querySelector('#cg-phone').value.trim()],['field[244]',date.value],['field[245]',att.value],['field[246][]','~|'],['field[247][]','~|']];
     if(f.querySelector('[name=consent]').checked)q.push(['field[246][]',AC.consent]);
     if(f.querySelector('[name=marketing]').checked)q.push(['field[247][]','Consent: direct marketing']);
     busy=true;err.textContent='';go.disabled=true;go.textContent='Sending…';
@@ -125,3 +132,28 @@
   });
   draw();
 })();
+
+/* Coffee & Goals thank-you page (#thanks): shows the booking that was just made. */
+window.kgThanks=function(){
+  var b=window.kgBooking;
+  if(!b){try{b=JSON.parse(sessionStorage.getItem('kgCoffee')||'null')}catch(x){b=null}}
+  var pg=document.getElementById('p-thanks'); if(!pg) return;
+  var q=function(s){return pg.querySelector(s)};
+  if(!b||!b.date){q('[data-ty-card]').hidden=true;q('[data-ty-cal]').hidden=true;q('[data-ty-hi]').textContent='Thanks for signing up';return}
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'],
+      DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var p=b.date.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),n=new Date(+p[0],+p[1]-1,+p[2]+1);
+  var zoom=b.mode==='Zoom',where=zoom?'Zoom, link to follow by email':'Century City, Cape Town';
+  q('[data-ty-hi]').textContent=b.name?'Thanks, '+b.name+'. Your seat is saved.':'Your seat is saved.';
+  q('[data-ty-date]').textContent=DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear();
+  q('[data-ty-mode]').textContent=zoom?'On Zoom':'In person';
+  q('[data-ty-where]').textContent=where;
+  q('[data-ty-card]').hidden=false;
+  q('[data-ty-note]').textContent=zoom?'We’ll email you the Zoom link and the time before the session.':'We’ll email you the time and directions before the session.';
+  var ymd=function(x){return x.getFullYear()+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)};
+  var cal=q('[data-ty-cal]');
+  cal.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Coffee & Goals with Kerushan Govender')+
+    '&dates='+ymd(d)+'/'+ymd(n)+'&location='+encodeURIComponent(where)+'&details='+encodeURIComponent('Coffee & Goals with Kerushan Govender. We will email you the time'+(zoom?' and the Zoom link.':'.'));
+  cal.hidden=false;
+};
+if(location.hash==='#thanks')window.kgThanks();

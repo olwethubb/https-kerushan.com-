@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 <link rel="stylesheet" href="css/anim.css?v=17">
 <link rel="stylesheet" href="css/chat.css?v=30">
 </head>
@@ -469,14 +469,42 @@
           <div class="cg-in"><label for="cg-name">Full name *</label><input id="cg-name" name="fullname" autocomplete="name" required></div>
           <div class="cg-in"><label for="cg-biz">Business name *</label><input id="cg-biz" name="company" autocomplete="organization" required></div>
         </div>
-        <div class="cg-in"><label for="cg-email">Email *</label><input id="cg-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="cg-row">
+          <div class="cg-in"><label for="cg-email">Email *</label><input id="cg-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="cg-in"><label for="cg-phone">Phone</label><input id="cg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        </div>
         <label class="cg-cons"><input type="checkbox" name="consent" required> By ticking this box, you consent to receiving electronic communication, in accordance with applicable data privacy laws.*</label>
         <label class="cg-cons"><input type="checkbox" name="marketing"> By ticking this box, you consent to receive direct marketing of goods or services by the Responsible Party by means of electronic communication. Your information will be used in accordance with applicable data privacy laws, our internal policies and our privacy policy.</label>
         <p class="cg-err" data-err aria-live="assertive"></p>
-        <button class="cg-go" type="submit">Save my seat <span aria-hidden="true">→</span></button>
+        <button class="cg-go" type="submit">Confirm booking <span aria-hidden="true">→</span></button>
       </form>
     </div>
   </section>
+</section>
+
+<!-- ========== COFFEE & GOALS: THANK YOU ========== -->
+<section class="page" id="p-thanks" data-page="thanks">
+  <div class="phead or ty">
+    <span class="layers" aria-hidden="true"><i class="bg"></i><i class="rb"></i></span>
+    <div class="w split">
+      <div class="frame" style="transform:rotate(-2.5deg)"><img src="assets/images/coffee-kg-bw.webp" alt="Kerushan Govender leaning on a balcony rail, smiling" width="844" height="740"></div>
+      <div>
+        <p class="eb w">You’re booked in</p>
+        <h1 class="hx"><span class="l">See you</span><span class="l">there</span></h1>
+        <p class="phead-sub" data-ty-hi>Thanks for signing up</p>
+        <dl class="ty-card" data-ty-card hidden>
+          <div><dt>Date</dt><dd data-ty-date></dd></div>
+          <div><dt>Joining</dt><dd data-ty-mode></dd></div>
+          <div><dt>Where</dt><dd data-ty-where></dd></div>
+        </dl>
+        <p class="ty-note" data-ty-note>We’ll be in touch by email with everything you need before the session.</p>
+        <div class="ctas ty-ctas">
+          <a class="btn sm ty-cal" data-ty-cal href="#coffee" target="_blank" rel="noopener" hidden>Add to Google Calendar</a>
+          <a class="btn sm" href="#home">Back to home <span class="ar" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ========== BOOK ========== -->
@@ -536,7 +564,7 @@
   <p class="bot">Copyright 2026 | All Rights Reserved · <a href="https://blacfox.com/" target="_blank" rel="noopener">Designed and developed by Blacfox</a> · <a href="https://kerushan.com/privacy-policy-2/" target="_blank" rel="noopener">Privacy Policy</a></p>
 </footer>
 
-<script src="js/main.js?v=19"></script>
+<script src="js/main.js?v=20"></script>
 <script src="js/anim.js?v=17"></script>
 <script src="js/chat.js?v=25"></script>
 </body>
