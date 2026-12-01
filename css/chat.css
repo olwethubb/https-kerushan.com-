@@ -6,15 +6,11 @@
 .kc-launch:hover,.kc.open .kc-launch{width:54px}
 .kc-launch span{writing-mode:vertical-rl;rotate:180deg;position:relative;z-index:1}
 .kc-launch i{width:30px;height:30px;border-radius:50%;background:url(../assets/favicon-512.png?v=6) center/cover;flex:none;position:relative;z-index:1}
-/* launcher animations, all three together: stripe pulse + shine sweep + orange fill */
+/* launcher animations: stripe pulse + shine sweep */
 @keyframes kc-stripe{0%,100%{box-shadow:inset 4px 0 0 #FF4800,-6px 6px 20px rgba(0,0,0,.25)}50%{box-shadow:inset 10px 0 0 #FF4800,-6px 6px 20px rgba(0,0,0,.25)}}
 @keyframes kc-shine{0%,55%{top:-60%}100%{top:130%}}
-@keyframes kc-fill{0%,55%,100%{width:0}70%,85%{width:100%}}
-@keyframes kc-fillc{0%,58%,100%{color:#140A07}70%,85%{color:#fff}}
 .kc-launch{background:#EDE4D5;animation:kc-stripe 1.6s ease-in-out infinite}
-.kc-launch::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:#FF4800;animation:kc-fill 6s cubic-bezier(.6,0,.3,1) infinite}
 .kc-launch::after{content:"";position:absolute;left:0;right:0;height:45%;top:-60%;background:linear-gradient(transparent,rgba(255,255,255,.95),transparent);animation:kc-shine 2.8s ease-in infinite}
-.kc-launch span{animation:kc-fillc 6s infinite}
 .kc.open .kc-launch,.kc.open .kc-launch::before,.kc.open .kc-launch::after,.kc.open .kc-launch span{animation:none}
 /* chat panel opens beside the tab */
 .kc-win{position:fixed;right:68px;top:50%;translate:0 -50%;width:360px;max-height:min(560px,calc(100vh - 40px));display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(20,10,7,.2);overflow:hidden;transform-origin:right center;transition:opacity .25s,translate .25s,scale .25s}
