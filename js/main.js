@@ -62,10 +62,12 @@
 /* Coffee & Goals sign-up: In person / Zoom switch, date calendar, validation.
    SESSION_DATES: list the confirmed session days ('YYYY-MM-DD') to allow only those.
    While it is empty, any weekday from tomorrow on can be picked.
-   AC_ACTION: the ActiveCampaign form URL; until it is set, the form only shows the thank-you. */
+   AC: ActiveCampaign form 843 ("Coffee & Goals sign-up"); sends the same fields its own embed sends. */
 (function(){
   var f=document.getElementById('cg-form'); if(!f) return;
-  var SESSION_DATES=[], AC_ACTION='';
+  var SESSION_DATES=[];
+  var AC={url:'https://mail.blacfox.com/proc.php',id:'843',or:'fae070f9-c40b-4128-a1de-03ce6f5d2429',
+    consent:'By ticking this box, you consent to receiving electronic communication, in accordance with applicable data privacy laws.'};
   var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
   var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var grid=f.querySelector('[data-grid]'),mt=f.querySelector('[data-mt]'),pick=f.querySelector('[data-pick]'),
@@ -94,12 +96,32 @@
     if(s){f.querySelectorAll('[data-mode]').forEach(function(x){var on=x===s;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
       att.value=s.dataset.mode;where.textContent=s.dataset.mode==='Zoom'?'We’ll email you the Zoom link':'Century City, Cape Town'}
   });
+  var go=f.querySelector('.cg-go'),goTxt=go.innerHTML,busy=false;
+  function fail(msg){busy=false;go.disabled=false;go.innerHTML=goTxt;err.textContent=msg||'Sorry, that didn’t go through. Please try again.'}
+  // ActiveCampaign's reply is a script that calls one of these (same as its own embed does).
+  window._show_thank_you=function(id){if(String(id)!==AC.id)return;busy=false;f.classList.add('sent');err.textContent='';go.textContent='See you there ✓';go.disabled=true;
+    f.querySelectorAll('input,button[data-mode],[data-d],[data-mv]').forEach(function(x){x.disabled=true})};
+  window._show_error=function(id,msg){if(String(id)!==AC.id)return;var t=document.createElement('div');t.innerHTML=msg||'';fail(t.textContent.trim()||null)};
+  window._show_field_error=function(id,field,msg){if(String(id)!==AC.id)return;fail(msg)};
+  window._load_script=window._load_script||function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s)};
   f.addEventListener('submit',function(e){
-    if(!date.value){e.preventDefault();err.textContent='Please choose a date.';return}
-    if(!f.checkValidity()){e.preventDefault();err.textContent='Please fill in your name, business name and email, and tick the first box.';f.reportValidity();return}
-    if(AC_ACTION){f.action=AC_ACTION;f.method='post';return}
-    e.preventDefault();err.textContent='';f.classList.add('sent');
-    var b=f.querySelector('.cg-go');b.textContent='See you there ✓';b.disabled=true;
+    e.preventDefault();
+    if(busy)return;
+    if(!date.value){err.textContent='Please choose a date.';return}
+    if(!f.checkValidity()){err.textContent='Please fill in your name, business name and email, and tick the first box.';f.reportValidity();return}
+    var em=f.querySelector('#cg-email').value.trim();
+    if(!/^[\+_a-z0-9-'&=]+(\.[\+_a-z0-9-']+)*@[a-z0-9-]+(\.[a-z0-9-]+)*(\.[a-z]{2,})$/i.test(em)){err.textContent='Please enter a valid email address.';return}
+    var q=[['u',AC.id],['f',AC.id],['s',''],['c','0'],['m','0'],['act','sub'],['v','2'],['or',AC.or],
+      ['fullname',f.querySelector('#cg-name').value.trim()],['email',em],['customer_account',f.querySelector('#cg-biz').value.trim()],
+      ['field[244]',date.value],['field[245]',att.value],['field[246][]','~|'],['field[247][]','~|']];
+    if(f.querySelector('[name=consent]').checked)q.push(['field[246][]',AC.consent]);
+    if(f.querySelector('[name=marketing]').checked)q.push(['field[247][]','Consent: direct marketing']);
+    busy=true;err.textContent='';go.disabled=true;go.textContent='Sending…';
+    var s=document.createElement('script');
+    s.src=AC.url+'?'+q.map(function(p){return p[0]+'='+encodeURIComponent(p[1])}).join('&')+'&jsonp=true';
+    s.onerror=function(){fail()};
+    document.head.appendChild(s);
+    setTimeout(function(){if(busy)fail()},15000);
   });
   draw();
 })();
