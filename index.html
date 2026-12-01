@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=21">
+<link rel="stylesheet" href="css/style.css?v=22">
 <link rel="stylesheet" href="css/anim.css?v=17">
 <link rel="stylesheet" href="css/chat.css?v=30">
 </head>
@@ -450,22 +450,30 @@
         <p class="lede" style="margin:0 0 20px">So I’m taking the bull by the horns and making the first move. Come join me for a “Coffee &amp; Goals” chat at our premises in Century City, Cape Town. At a minimum, you will be treated to a delicious coffee and an hour of uplifting banter. There is no cost to you for attending.</p>
         <p style="margin:0;font-size:18px;font-weight:800;color:var(--or-d)">If you’re not in Cape Town and would like to join, we’ll send you a Zoom link.</p>
       </div>
-      <form class="form drk" style="padding:clamp(24px,3vw,40px);box-shadow:0 24px 40px -24px rgba(20,10,7,.7)" onsubmit="event.preventDefault();this.querySelector('button').textContent='See you there ✓'">
-        <div><h2 class="hx sm" style="font-size:clamp(24px,2.4vw,32px);line-height:1">Please let us know by filling out the below form on whether you can make it <span class="or">in person or by Zoom.</span></h2><p style="margin:12px 0 0;font-size:14px;color:#D9D2C8">We’ll email you the dates of the next sessions.</p></div>
-        <div class="fl"><label for="c-name">Full name *</label><input id="c-name" type="text" required></div>
-        <div class="fl"><label for="c-biz">Business name *</label><input id="c-biz" type="text" required></div>
-        <div class="fl"><label for="c-email">Email *</label><input id="c-email" type="email" required></div>
-        <fieldset class="fl"><legend>Attending *</legend>
-          <label class="opt"><input type="radio" name="att" required> In person</label>
-          <label class="opt"><input type="radio" name="att"> On Zoom</label>
-        </fieldset>
-        <!-- Session dates: add the next dates here when they are confirmed, e.g.
-        <fieldset class="fl"><legend>Dates — Coffee &amp; Goals</legend>
-          <label class="opt"><input type="checkbox"> Month 1st, 4pm</label>
-        </fieldset> -->
-        <label class="chk"><input type="checkbox" required> By ticking this box, you consent to receiving electronic communication, in accordance with applicable data privacy laws.*</label>
-        <label class="chk"><input type="checkbox"> By ticking this box, you consent to receive direct marketing of goods or services by the Responsible Party by means of electronic communication. We are committed to protecting your personal information. Your information will be used in accordance with the applicable data privacy laws, our internal policies, and our privacy policy.</label>
-        <button class="btn o" type="submit">Sign up</button>
+      <form class="cg" id="cg-form" novalidate>
+        <p class="eb">Let’s meet up</p>
+        <h2 class="cg-h">Coffee <span>&amp;</span><br>Goals</h2>
+        <div class="cg-seg" role="radiogroup" aria-label="How will you join?">
+          <button type="button" role="radio" aria-checked="true" class="on" data-mode="In person">In person</button>
+          <button type="button" role="radio" aria-checked="false" data-mode="Zoom">On Zoom</button>
+        </div>
+        <p class="cg-where" data-where>Century City, Cape Town</p>
+        <div class="cg-cal" data-cal>
+          <div class="cg-mh"><button type="button" data-mv="-1" aria-label="Previous month">‹</button><span data-mt></span><button type="button" data-mv="1" aria-label="Next month">›</button></div>
+          <div class="cg-g" data-grid role="grid" aria-label="Choose a date"></div>
+        </div>
+        <p class="cg-pick" data-pick aria-live="polite">Choose a date</p>
+        <input type="hidden" name="date" data-date>
+        <input type="hidden" name="attending" value="In person" data-att>
+        <div class="cg-row">
+          <div class="cg-in"><label for="cg-name">Full name *</label><input id="cg-name" name="fullname" autocomplete="name" required></div>
+          <div class="cg-in"><label for="cg-biz">Business name *</label><input id="cg-biz" name="company" autocomplete="organization" required></div>
+        </div>
+        <div class="cg-in"><label for="cg-email">Email *</label><input id="cg-email" name="email" type="email" autocomplete="email" required></div>
+        <label class="cg-cons"><input type="checkbox" name="consent" required> By ticking this box, you consent to receiving electronic communication, in accordance with applicable data privacy laws.*</label>
+        <label class="cg-cons"><input type="checkbox" name="marketing"> By ticking this box, you consent to receive direct marketing of goods or services by the Responsible Party by means of electronic communication. Your information will be used in accordance with applicable data privacy laws, our internal policies and our privacy policy.</label>
+        <p class="cg-err" data-err aria-live="assertive"></p>
+        <button class="cg-go" type="submit">Save my seat <span aria-hidden="true">→</span></button>
       </form>
     </div>
   </section>
@@ -528,7 +536,7 @@
   <p class="bot">Copyright 2026 | All Rights Reserved · <a href="https://blacfox.com/" target="_blank" rel="noopener">Designed and developed by Blacfox</a> · <a href="https://kerushan.com/privacy-policy-2/" target="_blank" rel="noopener">Privacy Policy</a></p>
 </footer>
 
-<script src="js/main.js?v=17"></script>
+<script src="js/main.js?v=18"></script>
 <script src="js/anim.js?v=17"></script>
 <script src="js/chat.js?v=25"></script>
 </body>

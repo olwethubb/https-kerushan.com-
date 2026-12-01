@@ -58,3 +58,48 @@
     go(3);
   }
 })();
+
+/* Coffee & Goals sign-up: In person / Zoom switch, date calendar, validation.
+   SESSION_DATES: list the confirmed session days ('YYYY-MM-DD') to allow only those.
+   While it is empty, any weekday from tomorrow on can be picked.
+   AC_ACTION: the ActiveCampaign form URL; until it is set, the form only shows the thank-you. */
+(function(){
+  var f=document.getElementById('cg-form'); if(!f) return;
+  var SESSION_DATES=[], AC_ACTION='';
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var grid=f.querySelector('[data-grid]'),mt=f.querySelector('[data-mt]'),pick=f.querySelector('[data-pick]'),
+      date=f.querySelector('[data-date]'),att=f.querySelector('[data-att]'),where=f.querySelector('[data-where]'),err=f.querySelector('[data-err]');
+  var today=new Date();today.setHours(0,0,0,0);
+  var y=today.getFullYear(),m=today.getMonth(),sel='';
+  function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function ok(d){if(d<=today)return false;return SESSION_DATES.length?SESSION_DATES.indexOf(iso(d))>-1:d.getDay()%6!==0}
+  function draw(){
+    mt.textContent=MN[m]+' '+y;
+    var off=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),h='';
+    ['M','T','W','T','F','S','S'].forEach(function(w){h+='<span class="w" aria-hidden="true">'+w+'</span>'});
+    for(var i=0;i<off;i++)h+='<span></span>';
+    for(var d=1;d<=days;d++){var dt=new Date(y,m,d),k=iso(dt);
+      h+='<button type="button" data-d="'+k+'" aria-label="'+DN[dt.getDay()]+' '+d+' '+MN[m]+'"'+(ok(dt)?'':' disabled')+(k===sel?' class="on" aria-pressed="true"':'')+'>'+d+'</button>'}
+    grid.innerHTML=h;
+    f.querySelector('[data-mv="-1"]').disabled=(y===today.getFullYear()&&m===today.getMonth());
+  }
+  f.addEventListener('click',function(e){
+    var mv=e.target.closest('[data-mv]');
+    if(mv){m+=+mv.dataset.mv;if(m>11){m=0;y++}if(m<0){m=11;y--}draw();return}
+    var b=e.target.closest('[data-d]');
+    if(b&&!b.disabled){sel=b.dataset.d;var p=sel.split('-'),dt=new Date(+p[0],+p[1]-1,+p[2]);
+      date.value=sel;pick.textContent='Your date: '+DN[dt.getDay()]+' '+dt.getDate()+' '+MN[dt.getMonth()];err.textContent='';draw();return}
+    var s=e.target.closest('[data-mode]');
+    if(s){f.querySelectorAll('[data-mode]').forEach(function(x){var on=x===s;x.classList.toggle('on',on);x.setAttribute('aria-checked',String(on))});
+      att.value=s.dataset.mode;where.textContent=s.dataset.mode==='Zoom'?'We’ll email you the Zoom link':'Century City, Cape Town'}
+  });
+  f.addEventListener('submit',function(e){
+    if(!date.value){e.preventDefault();err.textContent='Please choose a date.';return}
+    if(!f.checkValidity()){e.preventDefault();err.textContent='Please fill in your name, business name and email, and tick the first box.';f.reportValidity();return}
+    if(AC_ACTION){f.action=AC_ACTION;f.method='post';return}
+    e.preventDefault();err.textContent='';f.classList.add('sent');
+    var b=f.querySelector('.cg-go');b.textContent='See you there ✓';b.disabled=true;
+  });
+  draw();
+})();
