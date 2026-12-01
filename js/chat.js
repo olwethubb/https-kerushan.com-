@@ -51,6 +51,7 @@
 
   launch.onclick=function(){root.classList.contains('open')?close():open()};
   root.querySelector('.kc-x').onclick=close;
+  window.addEventListener('hashchange',close);
   root.querySelector('.kc-rf').onclick=start;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('open'))close()});
 })();
