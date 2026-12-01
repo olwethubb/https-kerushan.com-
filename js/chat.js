@@ -52,6 +52,10 @@
   launch.onclick=function(){root.classList.contains('open')?close():open()};
   root.querySelector('.kc-x').onclick=close;
   window.addEventListener('hashchange',close);
+  // fade the tab on phones once the hero has scrolled away (css handles the look)
+  var hero=document.querySelector('#p-home .hero');
+  function heroCheck(){root.classList.toggle('kc-hero',!hero||hero.getBoundingClientRect().bottom>innerHeight*0.35)}
+  addEventListener('scroll',heroCheck,{passive:true});addEventListener('resize',heroCheck);addEventListener('hashchange',heroCheck);heroCheck();
   root.querySelector('.kc-rf').onclick=start;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('open'))close()});
 })();

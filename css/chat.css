@@ -28,6 +28,10 @@ body:not(.at-home) .kc{display:none}
 .kc-lk{display:inline-block;margin:10px 6px 0 0;font-size:12px;font-weight:700;color:#fff;background:#140A07;border-radius:20px;padding:8px 14px;text-decoration:none}
 .kc-lk:hover{background:#FF4800}
 .kc-back{align-self:flex-start;margin-top:6px;background:none;border:0;font-size:12px;font-weight:600;color:#5E5248;text-decoration:underline;cursor:pointer;padding:0 4px}
+@media (max-width:899px){
+  .kc-launch{transition:width .25s,opacity .35s}
+  .kc:not(.kc-hero):not(.open) .kc-launch{opacity:.3}
+}
 @media (max-width:480px){
   .kc-win{left:12px;right:62px;width:auto;max-height:75vh}
 }
