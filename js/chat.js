@@ -21,11 +21,11 @@
     '<button class="kc-launch" aria-expanded="false" aria-controls="kc-win" aria-label="Ask K"><i aria-hidden="true"></i><span>Ask K</span></button>';
   document.body.appendChild(root);
 
-  var m=root.querySelector('.kc-msgs'),launch=root.querySelector('.kc-launch');
+  var m=root.querySelector('.kc-msgs'),launch=root.querySelector('.kc-launch'),title=root.querySelector('.kc-head h3');
 
   function bm(html){var e=document.createElement('div');e.className='kc-bm';e.innerHTML=html;m.appendChild(e)}
   function start(){
-    m.innerHTML='';
+    m.innerHTML='';title.textContent='Hi, I’m K.';
     bm('I’m here to help you explore Kerushan’s resources and get in touch.');
     bm('What are you most interested in today?');
     var w=document.createElement('div');w.className='kc-opts';
@@ -37,7 +37,7 @@
     m.appendChild(w);m.scrollTop=0;
   }
   function pick(k){
-    m.innerHTML='';
+    m.innerHTML='';title.textContent='';
     var u=document.createElement('div');u.className='kc-um';u.textContent=k;m.appendChild(u);
     bm(R[k][0]+'<br>'+R[k][1].map(function(l){
       var ext=l[1].charAt(0)!=='#';
