@@ -10,9 +10,7 @@
     "Something Else":['Not listed? Send us your question:',[['✍️ Submit Query','https://kerushan.com/queries/']]]
   };
 
-  // launcher animation to compare: ?tab=2 (stripe pulse), ?tab=5 (shine sweep), ?tab=9 (orange fill)
-  var A=(location.search.match(/[?&]tab=(2|5|9)\b/)||[])[1]||'2';
-  var root=document.createElement('div');root.className='kc kc-a'+A;
+  var root=document.createElement('div');root.className='kc';
   root.innerHTML=
     '<div class="kc-win" id="kc-win" role="dialog" aria-label="Ask K chat">'+
       '<div class="kc-head"><h3>Hi, I’m K.</h3>'+
