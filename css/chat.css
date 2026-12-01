@@ -1,12 +1,26 @@
-/* "Ask K" chatbot (built by js/chat.js) */
-.kc{position:fixed;right:20px;bottom:20px;z-index:900;font-family:Montserrat,sans-serif;color:#140A07}
+﻿/* "Ask K" chatbot (built by js/chat.js) */
+.kc{position:fixed;right:0;top:50%;z-index:900;font-family:Montserrat,sans-serif;color:#140A07}
 .kc button{font-family:inherit}
-.kc-launch{display:flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 7px;border:0;border-radius:27px;background:#fff;color:#140A07;font-weight:800;font-size:14px;cursor:pointer;box-shadow:0 10px 30px rgba(20,10,7,.18);transition:transform .2s,box-shadow .2s}
-.kc-launch:hover{transform:scale(1.05);box-shadow:0 14px 36px rgba(20,10,7,.24)}
-.kc-launch i{width:40px;height:40px;border-radius:50%;background:url(../assets/favicon-512.png) center/cover}
-.kc-win{position:absolute;right:0;bottom:68px;width:360px;max-height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(20,10,7,.2);overflow:hidden;transform-origin:bottom right;transition:opacity .25s,translate .25s,scale .25s}
-.kc:not(.open) .kc-win{opacity:0;translate:0 12px;scale:.97;pointer-events:none;visibility:hidden;transition:opacity .25s,translate .25s,scale .25s,visibility 0s .25s}
-.kc-head{display:flex;align-items:center;gap:6px;padding:20px 16px 4px 20px}
+/* edge tab launcher (cream with orange stripe) */
+.kc-launch{position:absolute;right:0;top:-59px;width:46px;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:0;border:0;border-radius:12px 0 0 12px;background:#F6F1E8;color:#140A07;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:inset 4px 0 0 #FF4800,-6px 6px 20px rgba(0,0,0,.25);overflow:hidden;transition:width .25s}
+.kc-launch:hover,.kc.open .kc-launch{width:54px}
+.kc-launch span{writing-mode:vertical-rl;rotate:180deg;position:relative;z-index:1}
+.kc-launch i{width:30px;height:30px;border-radius:50%;background:url(../assets/favicon-512.png?v=5) center/cover;flex:none;position:relative;z-index:1}
+/* launcher animations: ?tab=2 stripe pulse, ?tab=5 shine sweep, ?tab=9 orange fill */
+@keyframes kc-stripe{0%,100%{box-shadow:inset 4px 0 0 #FF4800,-6px 6px 20px rgba(0,0,0,.25)}50%{box-shadow:inset 10px 0 0 #FF4800,-6px 6px 20px rgba(0,0,0,.25)}}
+.kc-a2 .kc-launch{animation:kc-stripe 1.6s ease-in-out infinite}
+@keyframes kc-shine{0%,55%{top:-60%}100%{top:130%}}
+.kc-a5 .kc-launch{background:#EDE4D5}
+.kc-a5 .kc-launch::after{content:"";position:absolute;left:0;right:0;height:45%;top:-60%;background:linear-gradient(transparent,rgba(255,255,255,.95),transparent);animation:kc-shine 2.8s ease-in infinite}
+@keyframes kc-fill{0%,55%,100%{width:4px}70%,85%{width:100%}}
+@keyframes kc-fillc{0%,58%,100%{color:#140A07}70%,85%{color:#fff}}
+.kc-a9 .kc-launch{box-shadow:-6px 6px 20px rgba(0,0,0,.25)}
+.kc-a9 .kc-launch::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#FF4800;animation:kc-fill 4s cubic-bezier(.6,0,.3,1) infinite}
+.kc-a9 .kc-launch span{animation:kc-fillc 4s infinite}
+.kc.open .kc-launch,.kc.open .kc-launch::before,.kc.open .kc-launch::after,.kc.open .kc-launch span{animation:none}
+/* chat panel opens beside the tab */
+.kc-win{position:fixed;right:68px;top:50%;translate:0 -50%;width:360px;max-height:min(560px,calc(100vh - 40px));display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(20,10,7,.2);overflow:hidden;transform-origin:right center;transition:opacity .25s,translate .25s,scale .25s}
+.kc:not(.open) .kc-win{opacity:0;translate:12px -50%;scale:.97;pointer-events:none;visibility:hidden;transition:opacity .25s,translate .25s,scale .25s,visibility 0s .25s}.kc-head{display:flex;align-items:center;gap:6px;padding:20px 16px 4px 20px}
 .kc-head h3{flex:1;font-size:22px;font-weight:900;margin:0;color:#140A07}
 .kc-head button{background:none;border:0;color:#140A07;opacity:.6;font-size:17px;line-height:1;cursor:pointer;padding:6px;border-radius:50%}
 .kc-head button:hover{opacity:1;background:#F6F1E8}
@@ -21,7 +35,6 @@
 .kc-lk:hover{background:#FF4800}
 .kc-back{align-self:flex-start;margin-top:6px;background:none;border:0;font-size:12px;font-weight:600;color:#5E5248;text-decoration:underline;cursor:pointer;padding:0 4px}
 @media (max-width:480px){
-  .kc{right:16px;bottom:16px}
-  .kc-win{position:fixed;left:16px;right:16px;bottom:82px;width:auto;max-height:70vh}
+  .kc-win{left:12px;right:62px;width:auto;max-height:75vh}
 }
-@media (prefers-reduced-motion:reduce){.kc-win,.kc-op,.kc-launch{transition:none!important}.kc-op{opacity:1;translate:none}}
+@media (prefers-reduced-motion:reduce){.kc-win,.kc-op,.kc-launch,.kc-launch::before,.kc-launch::after,.kc-launch span{transition:none!important;animation:none!important}.kc-op{opacity:1;translate:none}}

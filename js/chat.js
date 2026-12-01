@@ -1,4 +1,4 @@
-/* "Ask K" chatbot: same menu and answers as the bot on the old kerushan.com */
+﻿/* "Ask K" chatbot: same menu and answers as the bot on the old kerushan.com */
 (function(){
   var R={
     "Age of Agency":['Learn how human decision-making and AI intersect.',[['📖 Explore the Book','#book']]],
@@ -10,7 +10,9 @@
     "Something Else":['Not listed? Send us your question:',[['✍️ Submit Query','https://kerushan.com/queries/']]]
   };
 
-  var root=document.createElement('div');root.className='kc';
+  // launcher animation to compare: ?tab=2 (stripe pulse), ?tab=5 (shine sweep), ?tab=9 (orange fill)
+  var A=(location.search.match(/[?&]tab=(2|5|9)\b/)||[])[1]||'2';
+  var root=document.createElement('div');root.className='kc kc-a'+A;
   root.innerHTML=
     '<div class="kc-win" id="kc-win" role="dialog" aria-label="Ask K chat">'+
       '<div class="kc-head"><h3>Hi, I’m K.</h3>'+
@@ -18,7 +20,7 @@
       '<button class="kc-x" aria-label="Close chat">✕</button></div>'+
       '<div class="kc-msgs" aria-live="polite"></div>'+
     '</div>'+
-    '<button class="kc-launch" aria-expanded="false" aria-controls="kc-win"><i aria-hidden="true"></i>Ask K</button>';
+    '<button class="kc-launch" aria-expanded="false" aria-controls="kc-win" aria-label="Ask K"><i aria-hidden="true"></i><span>Ask K</span></button>';
   document.body.appendChild(root);
 
   var m=root.querySelector('.kc-msgs'),launch=root.querySelector('.kc-launch');
