@@ -40,7 +40,7 @@ a{color:inherit}
 .eb.c{justify-content:center}
 .eb.c::after{content:"";flex:0 0 auto;width:max(40px, calc(56 * var(--p)));height:2px;background:currentColor}
 .eb.k{color:var(--ink)}
-.eb.w{color:#fff}
+.eb.w{color:#fff;padding:0;margin:0;max-width:none}
 .paper .eb:not(.k):not(.w){color:var(--or-d)}
 
 /* ---------- buttons ---------- */
@@ -516,3 +516,6 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
   .tst .eb{justify-content:center}
   .tctl{margin-left:0}
 }
+
+/* hero "Simplified" label: no leading line */
+.hero .eb::before{display:none}
