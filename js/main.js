@@ -133,27 +133,20 @@
   draw();
 })();
 
-/* Coffee & Goals thank-you page (#thanks): shows the booking that was just made. */
+/* Coffee & Goals thank-you page (#thanks): shows the booking that was just made.
+   Confirmation emails, Zoom links and reminders all come from ActiveCampaign. */
 window.kgThanks=function(){
   var b=window.kgBooking;
   if(!b){try{b=JSON.parse(sessionStorage.getItem('kgCoffee')||'null')}catch(x){b=null}}
   var pg=document.getElementById('p-thanks'); if(!pg) return;
   var q=function(s){return pg.querySelector(s)};
-  if(!b||!b.date){q('[data-ty-card]').hidden=true;q('[data-ty-cal]').hidden=true;q('[data-ty-hi]').textContent='Thanks for signing up';return}
+  if(!b||!b.date){q('[data-ty-card]').hidden=true;q('[data-ty-hi]').textContent='Thanks for signing up';return}
   var MN=['January','February','March','April','May','June','July','August','September','October','November','December'],
       DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-  var p=b.date.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),n=new Date(+p[0],+p[1]-1,+p[2]+1);
-  var zoom=b.mode==='Zoom',where=zoom?'Zoom, link to follow by email':'Century City, Cape Town';
+  var p=b.date.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);
   q('[data-ty-hi]').textContent=b.name?'Thanks, '+b.name+'. Your seat is saved.':'Your seat is saved.';
   q('[data-ty-date]').textContent=DN[d.getDay()]+' '+d.getDate()+' '+MN[d.getMonth()]+' '+d.getFullYear();
-  q('[data-ty-mode]').textContent=zoom?'On Zoom':'In person';
-  q('[data-ty-where]').textContent=where;
+  q('[data-ty-mode]').textContent=b.mode==='Zoom'?'On Zoom':'In person · Century City, Cape Town';
   q('[data-ty-card]').hidden=false;
-  q('[data-ty-note]').textContent=zoom?'We’ll email you the Zoom link and the time before the session.':'We’ll email you the time and directions before the session.';
-  var ymd=function(x){return x.getFullYear()+('0'+(x.getMonth()+1)).slice(-2)+('0'+x.getDate()).slice(-2)};
-  var cal=q('[data-ty-cal]');
-  cal.href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Coffee & Goals with Kerushan Govender')+
-    '&dates='+ymd(d)+'/'+ymd(n)+'&location='+encodeURIComponent(where)+'&details='+encodeURIComponent('Coffee & Goals with Kerushan Govender. We will email you the time'+(zoom?' and the Zoom link.':'.'));
-  cal.hidden=false;
 };
 if(location.hash==='#thanks')window.kgThanks();
