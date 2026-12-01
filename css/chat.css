@@ -5,7 +5,7 @@
 .kc-launch{position:absolute;right:0;top:-59px;width:46px;height:118px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:0;border:0;border-radius:12px 0 0 12px;background:#F6F1E8;color:#140A07;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:inset 4px 0 0 #FF4800,-6px 6px 20px rgba(0,0,0,.25);overflow:hidden;transition:width .25s}
 .kc-launch:hover,.kc.open .kc-launch{width:54px}
 .kc-launch span{writing-mode:vertical-rl;rotate:180deg;position:relative;z-index:1}
-.kc-launch i{width:30px;height:30px;border-radius:50%;background:url(../assets/favicon-512.png?v=5) center/cover;flex:none;position:relative;z-index:1}
+.kc-launch i{width:30px;height:30px;border-radius:50%;background:url(../assets/favicon-512.png?v=6) center/cover;flex:none;position:relative;z-index:1}
 /* launcher animations, all three together: stripe pulse + shine sweep + orange fill */
 @keyframes kc-stripe{0%,100%{box-shadow:inset 4px 0 0 #FF4800,-6px 6px 20px rgba(0,0,0,.25)}50%{box-shadow:inset 10px 0 0 #FF4800,-6px 6px 20px rgba(0,0,0,.25)}}
 @keyframes kc-shine{0%,55%{top:-60%}100%{top:130%}}
