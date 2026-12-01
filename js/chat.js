@@ -69,4 +69,14 @@
   window.addEventListener('hashchange',close);
   root.querySelector('.kc-rf').onclick=start;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('open'))close()});
+  // click or tap anywhere outside the open chat closes it.
+  // Capture phase: runs before the chat's own buttons re-render their content, so a click on
+  // "Back to topics" or a topic still counts as inside even though that button is removed right after.
+  var win=root.querySelector('.kc-win');
+  document.addEventListener('click',function(e){
+    if(!root.classList.contains('open'))return;
+    var t=e.target;
+    if(win.contains(t)||launch.contains(t)||(navBtn&&navBtn.contains(t)))return;
+    close();
+  },true);
 })();
