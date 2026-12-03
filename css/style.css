@@ -666,6 +666,6 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
   .kgh-c{min-height:0}
   .kgh-c .kgh-w{align-items:start}
   .kgh-c .kgh-art{align-self:stretch;min-height:clamp(380px,36vw,520px)}
-  .kgh-c .bg .kg-cut{right:auto;bottom:auto;top:clamp(56px,7vw,100px);height:calc((100% - clamp(56px,7vw,100px)) * .8);left:calc(50% - min(100% - 2 * var(--pad), 1104px) / 4 - clamp(40px,6vw,88px) / 4);transform:translateX(-50%)}
+  .kgh-c .bg .kg-cut{right:auto;top:0;bottom:calc(var(--t) * 90);margin:auto 0;height:calc((100% - clamp(56px,7vw,100px)) * .8);left:calc(50% - min(100% - 2 * var(--pad), 1104px) / 4 - clamp(40px,6vw,88px) / 4);transform:translateX(-50%)}
 }
 @media (max-width:900px){.kgh-c .kgh-art{order:2}}
