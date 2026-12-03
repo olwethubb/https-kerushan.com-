@@ -656,3 +656,6 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 }
 
 @media (min-width:901px) and (max-width:1279px){.show .art{max-width:calc(36vw - 140px)}}
+
+/* Online Show: equal space above the eyebrow and below the last paragraph */
+@media (min-width:900px){.show{min-height:0;padding-bottom:calc(79 * var(--p))}}
