@@ -689,3 +689,10 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 
 /* TMFR cover as a torn-paper cutout: show the whole artwork, not cropped */
 .cov.cov-wrap{object-fit:contain;background:none}
+
+/* Online Show hero: TMFR cover as a record sleeve with the vinyl peeking out */
+.vinyl{position:relative;width:min(100%,460px);aspect-ratio:1.2;margin:0 auto}
+.vinyl-disc{position:absolute;right:0;top:6%;width:82%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(#111 0 2px,#1d1d1d 2px 4px);box-shadow:0 14px 24px rgba(0,0,0,.4)}
+.vinyl-disc::after{content:"";position:absolute;inset:37%;border-radius:50%;background:var(--or);box-shadow:inset 0 0 0 6px #111}
+.vinyl-sleeve{position:absolute;left:0;top:0;width:83%;aspect-ratio:1;background:#3A1A0A;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;box-shadow:8px 8px 0 rgba(0,0,0,.25)}
+.vinyl-sleeve img{display:block;width:100%;height:auto}
