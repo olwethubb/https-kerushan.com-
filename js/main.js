@@ -150,3 +150,12 @@ window.kgThanks=function(){
   q('[data-ty-card]').hidden=false;
 };
 if(location.hash==='#thanks')window.kgThanks();
+
+/* podcast card: equalizer bars + running timer */
+(function(){
+  var eq=document.querySelector('.pcard .peq');if(!eq)return;
+  for(var i=0;i<28;i++){var b=document.createElement('i');b.style.animationDelay=(-Math.random()).toFixed(2)+'s';b.style.animationDuration=(.4+Math.random()*.6).toFixed(2)+'s';eq.appendChild(b)}
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var f=document.getElementById('pod-fill'),c=document.getElementById('pod-cur'),t=455,d=800;
+  setInterval(function(){t=t>=d?0:t+1;f.style.width=(t/d*100)+'%';c.textContent=Math.floor(t/60)+':'+('0'+t%60).slice(-2)},1000);
+})();
