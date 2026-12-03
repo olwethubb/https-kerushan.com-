@@ -639,10 +639,12 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .kgh-c .bg .kg-cut{--ar:1.443}
 @media (min-width:901px){
   .kgh-a{min-height:clamp(380px,34vw,500px)}
-  .kgh-a .bg .kg-cut{right:max(var(--pad), calc((100% - 1200px) / 2 + 48px));height:clamp(300px,27vw,400px)}
+  .kgh-a .bg .kg-cut{right:max(var(--pad), calc((100% - 1200px) / 2 + 48px));height:clamp(300px,27vw,400px);bottom:calc(var(--t) * 40)}
   .kgh-c .kgh-art{align-self:stretch;min-height:clamp(380px,36vw,520px)}
   /* centre of the left grid column */
-  .kgh-c .bg .kg-cut{height:clamp(420px,42vw,600px);left:calc(50% - min(100% - 2 * var(--pad), 1104px) / 4 - clamp(40px,6vw,88px) / 4);transform:translateX(-50%)}
+  /* top of the photo lines up with the eyebrow: text sits at the top of the row, photo runs from the top padding to the tear */
+  .kgh-c .kgh-w{align-items:start}
+  .kgh-c .bg .kg-cut{height:calc(100% - clamp(56px,7vw,100px));left:calc(50% - min(100% - 2 * var(--pad), 1104px) / 4 - clamp(40px,6vw,88px) / 4);transform:translateX(-50%)}
 }
 @media (max-width:900px){
   .kgh-art{width:min(88%,380px);aspect-ratio:1/var(--ar);margin:28px auto calc(-1 * var(--pb))}
