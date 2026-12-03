@@ -628,3 +628,25 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .ty-ctas{margin-top:24px;gap:10px}
 .ty-ctas .ty-cal{background:#fff;color:var(--ink);border-color:#fff}
 .ty-ctas [hidden]{display:none}
+
+/* ---------- KG cutouts in page heroes (Articles, Coffee & Goals) ----------
+   The cutout sits inside the hero's background layer (.bg), so the same torn-edge mask that
+   shapes the background also trims the bottom of the photo; the white rim then paints over the tear.
+   .kgh-art is an empty box in the page flow that reserves the photo's space. */
+.kgh{--pad:clamp(20px,5vw,48px);--pb:calc(var(--t) * 120 + clamp(40px,5vw,72px))}
+.kgh .bg .kg-cut{position:absolute;bottom:0;max-width:none;width:auto;height:auto}
+.kgh-a .bg .kg-cut{--ar:.9514}
+.kgh-c .bg .kg-cut{--ar:1.443}
+@media (min-width:901px){
+  .kgh-a{min-height:clamp(380px,34vw,500px)}
+  .kgh-a .bg .kg-cut{right:max(var(--pad), calc((100% - 1200px) / 2 + 48px));height:clamp(300px,27vw,400px)}
+  .kgh-c .kgh-art{align-self:stretch;min-height:clamp(380px,36vw,520px)}
+  /* centre of the left grid column */
+  .kgh-c .bg .kg-cut{height:clamp(420px,42vw,600px);left:calc(50% - min(100% - 2 * var(--pad), 1104px) / 4 - clamp(40px,6vw,88px) / 4);transform:translateX(-50%)}
+}
+@media (max-width:900px){
+  .kgh-art{width:min(88%,380px);aspect-ratio:1/var(--ar);margin:28px auto calc(-1 * var(--pb))}
+  .kgh-a .kgh-art{--ar:.9514}
+  .kgh-c .kgh-art{--ar:1.443;order:2}
+  .kgh .bg .kg-cut{left:50%;transform:translateX(-50%);width:min(calc((100% - 2 * var(--pad)) * .88), 380px)}
+}
