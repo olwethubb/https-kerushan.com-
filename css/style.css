@@ -171,7 +171,7 @@ body.at-home.scrolled .hd,body.menu-open .hd{background:rgba(20,10,7,.97);box-sh
 .show .txt p.p1{margin-top:max(30px, calc(36 * var(--p)));max-width:max(420px, calc(830 * var(--p)))}
 .show .p2{max-width:max(420px, calc(760 * var(--p)))}
 .show .p3{max-width:max(380px, calc(560 * var(--p)))}
-.show .art{position:absolute;right:calc(60 * var(--p));bottom:0;width:calc(490 * var(--p));height:auto}
+.show .art{position:absolute;right:calc(60 * var(--p));top:calc(122 * var(--p));bottom:0;height:calc(100% - 122 * var(--p));width:auto;max-width:calc(560 * var(--p));object-fit:contain;object-position:right top}
 
 /* podcast + roles */
 .pr{position:relative;padding:calc(77 * var(--p)) 0 calc(18 * var(--p))}
@@ -654,3 +654,5 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
   .kgh .bg .kg-cut{left:50%;transform:translateX(-50%);width:min(calc((100% - 2 * var(--pad)) * .88), 380px)}
   .kgh-r .bg .kg-cut{width:min(calc((100% - 2 * var(--pad)) * .7), 300px)}
 }
+
+@media (min-width:901px) and (max-width:1279px){.show .art{max-width:calc(36vw - 140px)}}
