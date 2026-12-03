@@ -171,7 +171,7 @@ body.at-home.scrolled .hd,body.menu-open .hd{background:rgba(20,10,7,.97);box-sh
 .show .txt p.p1{margin-top:max(30px, calc(36 * var(--p)));max-width:max(420px, calc(830 * var(--p)))}
 .show .p2{max-width:max(420px, calc(760 * var(--p)))}
 .show .p3{max-width:max(380px, calc(560 * var(--p)))}
-.show .art{position:absolute;right:calc(39 * var(--p));bottom:0;width:calc(701 * var(--p));height:auto}
+.show .art{position:absolute;right:calc(60 * var(--p));bottom:0;width:calc(490 * var(--p));height:auto}
 
 /* podcast + roles */
 .pr{position:relative;padding:calc(77 * var(--p)) 0 calc(18 * var(--p))}
