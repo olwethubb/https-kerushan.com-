@@ -699,10 +699,9 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 
 /* podcast card: equalizer + scrolling title */
 .pcard{overflow:hidden}
-.pcard .peq{position:absolute;left:0;right:0;bottom:0;height:45%;display:flex;align-items:flex-end;gap:calc(3 * var(--p));padding:0 calc(20 * var(--p));opacity:.16;pointer-events:none}
-.pcard .peq i{flex:1;background:#fff;border-radius:2px 2px 0 0;height:20%;animation:peq .8s ease-in-out infinite alternate}
-@keyframes peq{to{height:95%}}
+.pcard .peq{position:absolute;inset:0;display:flex;align-items:center;gap:calc(4 * var(--p));padding:0 calc(18 * var(--p));opacity:.16;pointer-events:none}
+.pcard .peq i{flex:1;height:70%;background:#fff;border-radius:3px;transform:scaleY(.06);will-change:transform}
 .pcard .tt{text-overflow:clip;clip-path:inset(-4px calc(34 * var(--p)) -4px 0)}
 .pcard .tt .mq{display:inline-block;padding-right:calc(40 * var(--p));animation:pmq 12s linear infinite}
 @keyframes pmq{0%,12%{transform:translateX(0)}100%{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){.pcard .peq i,.pcard .tt .mq{animation:none}}
+@media (prefers-reduced-motion:reduce){.pcard .tt .mq{animation:none}}
