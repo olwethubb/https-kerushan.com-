@@ -682,3 +682,7 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .ab-pull-img{width:100%;height:auto}
 @media (max-width:700px){.ab-pull-w{grid-template-columns:1fr}.ab-pull-img{width:min(80%,320px);margin:0 auto}}
 .ab-bio-art img{display:block;width:min(100%,360px);height:auto;margin:0 auto}
+
+.kgh-b .bg .kg-cut{scale:-1 1}
+@media (min-width:901px){.kgh-b .bg .kg-cut{bottom:calc(var(--t) * 80)}}
+@media (max-width:900px){.kgh-b .bg .kg-cut{transform:none;translate:-50% 0}}
