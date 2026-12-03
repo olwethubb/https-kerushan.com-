@@ -669,3 +669,16 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
   .kgh-c .bg .kg-cut{right:auto;top:0;bottom:calc(var(--t) * 90);margin:auto 0;height:calc((100% - clamp(56px,7vw,100px)) * .8);left:calc(50% - min(100% - 2 * var(--pad), 1104px) / 4 - clamp(40px,6vw,88px) / 4);transform:translateX(-50%)}
 }
 @media (max-width:900px){.kgh-c .kgh-art{order:2}}
+
+/* About page: hero cutout (right), cutout beside the orange pull quote, full-length cutout in the bio */
+.kgh-b{--ar:1.078}
+@media (min-width:901px){
+  .kgh-b .bg .kg-cut{height:clamp(320px,29vw,430px)}
+  .kgh-b{--ph:clamp(320px,29vw,430px);min-height:calc(var(--ph) + var(--t) * 40 + clamp(35px,3.5vw,65px))}
+}
+@media (max-width:900px){.kgh-b .kgh-art{width:min(80%,340px)}.kgh-b .bg .kg-cut{width:min(calc((100% - 2 * var(--pad)) * .8), 340px)}}
+.ab-pull{position:relative;overflow:hidden}
+.ab-pull-w{max-width:1100px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ab-pull-img{width:100%;height:auto}
+@media (max-width:700px){.ab-pull-w{grid-template-columns:1fr}.ab-pull-img{width:min(80%,320px);margin:0 auto}}
+.ab-bio-art img{display:block;width:min(100%,360px);height:auto;margin:0 auto}
