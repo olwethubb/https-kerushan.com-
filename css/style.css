@@ -642,6 +642,8 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
   .kgh .bg .kg-cut{right:max(var(--pad), calc((100% - 1200px) / 2 + 48px));bottom:calc(var(--t) * 40)}
   .kgh-a .bg .kg-cut{height:clamp(300px,27vw,400px)}
   .kgh-r .bg .kg-cut{height:clamp(330px,30vw,440px)}
+  /* Free resources: taller hero with more room above the photo and the heading */
+  .kgh-r{--ph:clamp(330px,30vw,440px);padding-top:clamp(80px,9vw,150px);min-height:calc(var(--ph) + var(--t) * 40 + clamp(70px,7vw,130px))}
   /* the long heading scales down to fit the space beside the photo (it is ~12.1em wide) */
   .kgh-r .kgh-t{max-width:calc(100% - clamp(230px,21vw,305px) - 40px);container-type:inline-size}
   .kgh-r .hx{font-size:min(max(38px, calc(73 * var(--p))), 8.1cqw)}
