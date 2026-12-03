@@ -629,26 +629,26 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .ty-ctas .ty-cal{background:#fff;color:var(--ink);border-color:#fff}
 .ty-ctas [hidden]{display:none}
 
-/* ---------- KG cutouts in page heroes (Articles, Coffee & Goals) ----------
+/* ---------- KG cutouts in page heroes (Articles, Free resources) ----------
    The cutout sits inside the hero's background layer (.bg), so the same torn-edge mask that
    shapes the background also trims the bottom of the photo; the white rim then paints over the tear.
-   .kgh-art is an empty box in the page flow that reserves the photo's space. */
+   .kgh-art is an empty box in the page flow that reserves the photo's space on phones. */
 .kgh{--pad:clamp(20px,5vw,48px);--pb:calc(var(--t) * 120 + clamp(40px,5vw,72px))}
 .kgh .bg .kg-cut{position:absolute;bottom:0;max-width:none;width:auto;height:auto}
-.kgh-a .bg .kg-cut{--ar:.9514}
-.kgh-c .bg .kg-cut{--ar:1.443}
+.kgh-a{--ar:.9514}
+.kgh-r{--ar:1.443}
 @media (min-width:901px){
-  .kgh-a{min-height:clamp(380px,34vw,500px)}
-  .kgh-a .bg .kg-cut{right:max(var(--pad), calc((100% - 1200px) / 2 + 48px));height:clamp(300px,27vw,400px);bottom:calc(var(--t) * 40)}
-  .kgh-c .kgh-art{align-self:stretch;min-height:clamp(380px,36vw,520px)}
-  /* centre of the left grid column */
-  /* top of the photo lines up with the eyebrow: text sits at the top of the row, photo runs from the top padding to the tear */
-  .kgh-c .kgh-w{align-items:start}
-  .kgh-c .bg .kg-cut{height:calc(100% - clamp(56px,7vw,100px));left:calc(50% - min(100% - 2 * var(--pad), 1104px) / 4 - clamp(40px,6vw,88px) / 4);transform:translateX(-50%)}
+  .kgh{min-height:clamp(380px,34vw,500px)}
+  .kgh .bg .kg-cut{right:max(var(--pad), calc((100% - 1200px) / 2 + 48px));bottom:calc(var(--t) * 40)}
+  .kgh-a .bg .kg-cut{height:clamp(300px,27vw,400px)}
+  .kgh-r .bg .kg-cut{height:clamp(330px,30vw,440px)}
+  /* the long heading scales down to fit the space beside the photo (it is ~12.1em wide) */
+  .kgh-r .kgh-t{max-width:calc(100% - clamp(230px,21vw,305px) - 40px);container-type:inline-size}
+  .kgh-r .hx{font-size:min(max(38px, calc(73 * var(--p))), 8.1cqw)}
 }
 @media (max-width:900px){
   .kgh-art{width:min(88%,380px);aspect-ratio:1/var(--ar);margin:28px auto calc(-1 * var(--pb))}
-  .kgh-a .kgh-art{--ar:.9514}
-  .kgh-c .kgh-art{--ar:1.443;order:2}
+  .kgh-r .kgh-art{width:min(70%,300px)}
   .kgh .bg .kg-cut{left:50%;transform:translateX(-50%);width:min(calc((100% - 2 * var(--pad)) * .88), 380px)}
+  .kgh-r .bg .kg-cut{width:min(calc((100% - 2 * var(--pad)) * .7), 300px)}
 }
