@@ -1,0 +1,52 @@
+/* Free resources: each card opens its own ActiveCampaign download form in a pop-up
+   (the same form the old kerushan.com page used), instead of leaving the site. */
+(function(){
+  var cards=document.querySelectorAll('#p-resources .sheet[data-form]');if(!cards.length)return;
+  var AC='https://mail.blacfox.com/f/embed.php?id=';
+
+  /* ActiveCampaign embeds and the Coffee & Goals form all use the same global callbacks
+     (window._show_thank_you etc.). Keep each form's own handlers and route every reply
+     to the form it came from, by form id. */
+  var NAMES=['_show_thank_you','_show_error','_show_field_error','_show_pc_confirmation','_show_unsubscribe'];
+  var base={},byId={};
+  NAMES.forEach(function(n){base[n]=window[n]});
+  function install(){NAMES.forEach(function(n){window[n]=function(id){var h=(byId[String(id)]||{})[n]||base[n];if(h)return h.apply(this,arguments)}})}
+
+  var m=document.createElement('div');m.className='rm';m.setAttribute('aria-hidden','true');
+  m.innerHTML='<div class="rm-b" role="dialog" aria-modal="true" aria-labelledby="rm-t"><button class="rm-x" type="button" aria-label="Close">✕</button>'+
+    '<div class="rm-l"><img class="rm-img" alt=""><span class="rm-ty"></span><h3 id="rm-t" class="rm-t"></h3><p class="rm-n">Fill in your details and it’s yours, free.</p></div>'+
+    '<div class="rm-f"><p class="rm-load">Loading the form…</p></div></div>';
+  document.body.appendChild(m);
+  var box=m.querySelector('.rm-f'),loading=m.querySelector('.rm-load'),forms={},last=null;
+
+  function load(id){
+    if(forms[id])return forms[id];
+    var holder=document.createElement('div');holder.className='rm-form _form_'+id;
+    forms[id]=holder;box.appendChild(holder);
+    var s=document.createElement('script');s.src=AC+id;s.charset='utf-8';
+    s.onload=function(){var h={};NAMES.forEach(function(n){if(window[n]!==undefined&&!isRouter(window[n]))h[n]=window[n]});byId[String(id)]=h;install();holder.classList.add('ready');if(holder.parentNode&&holder.style.display!=='none')loading.style.display='none'};
+    s.onerror=function(){loading.innerHTML='The form didn’t load. <a href="'+holder.dataset.href+'" target="_blank" rel="noopener">Open it on its own page</a>.'};
+    document.body.appendChild(s);
+    return holder;
+  }
+  var routers=[];function isRouter(f){return routers.indexOf(f)>-1}
+  var _install=install;install=function(){_install();NAMES.forEach(function(n){routers.push(window[n])})};
+
+  function open(a){
+    var id=a.dataset.form,img=a.querySelector('img');
+    m.querySelector('.rm-img').src=img?img.src:'';
+    m.querySelector('.rm-ty').textContent=(a.querySelector('.sheet-ty')||{}).textContent||'';
+    m.querySelector('.rm-t').textContent=(a.querySelector('h3')||{}).textContent||'';
+    Object.keys(forms).forEach(function(k){forms[k].style.display='none'});
+    var f=load(id);f.dataset.href=a.href;f.style.display='';
+    loading.style.display=f.classList.contains('ready')?'none':'';
+    if(!f.classList.contains('ready'))loading.textContent='Loading the form…';
+    last=a;m.classList.add('on');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+    m.querySelector('.rm-x').focus();
+  }
+  function close(){if(!m.classList.contains('on'))return;m.classList.remove('on');m.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus()}
+  cards.forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(a)})});
+  m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.rm-x'))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  window.addEventListener('hashchange',close);
+})();

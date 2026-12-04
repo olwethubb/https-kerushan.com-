@@ -802,3 +802,37 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .sheet-ty{display:block;margin:12px 2px 0;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--or-d)}
 .sheet-s h3{margin:6px 2px 0;font-size:17px;font-weight:800;line-height:1.25}
 .sheet-go{display:inline-block;margin:14px 2px 0;padding-bottom:2px;border-bottom:2px solid var(--or);font-size:13px;font-weight:800}
+
+/* ===== Free resources: download pop-up (ActiveCampaign form) ===== */
+.rm{position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,5,3,.8);opacity:0;pointer-events:none;transition:opacity .25s}
+.rm.on{opacity:1;pointer-events:auto}
+.rm-b{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);width:100%;max-width:960px;max-height:calc(100vh - 40px);overflow:auto;border-radius:10px;background:#1E120D;color:#E6DFD8;transform:translateY(18px);transition:transform .3s}
+.rm.on .rm-b{transform:none}
+.rm-x{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer}
+.rm-x:hover{background:var(--or)}
+.rm-l{padding:34px 30px;background:#140A07 var(--img-dark) center/cover}
+.rm-img{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:#fff;border-radius:4px}
+.rm-ty{display:block;margin-top:18px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#F07A3E}
+.rm-t{margin:8px 0 0;font-size:clamp(22px,2.4vw,30px);font-weight:900;line-height:1.05;text-transform:uppercase;color:#fff}
+.rm-n{margin:14px 0 0;font-size:14px;line-height:1.6;color:#B5A99F}
+.rm-f{padding:26px 26px 28px;min-height:300px}
+.rm-load{margin:40px 0;text-align:center;font-weight:600;color:#B5A99F}
+.rm-load a{color:#F07A3E}
+/* restyle the ActiveCampaign form to match the site (light panel, as AC keeps its white form) */
+.rm-f{background:#fff;color:var(--ink)}
+.rm-load{color:var(--muted)}
+.rm-f ._form{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;background:#fff!important;border:0!important;box-shadow:none!important;color:var(--ink)!important}
+.rm-f ._form *{font-family:var(--sans),Montserrat,sans-serif!important}
+.rm-f ._form ._form_element{margin-bottom:14px!important}
+.rm-f ._form ._form-label,.rm-f ._form label{color:var(--ink)!important;font-size:13px!important;font-weight:700!important}
+.rm-f ._form input[type=text],.rm-f ._form input[type=email],.rm-f ._form input[type=tel],.rm-f ._form select{width:100%!important;height:auto!important;padding:11px 14px!important;border:2px solid rgba(20,10,7,.25)!important;border-radius:6px!important;background:#F6F1E8!important;color:var(--ink)!important;font-size:15px!important}
+.rm-f ._form input:focus{outline:none!important;border-color:var(--or)!important}
+.rm-f ._form ._checkbox-radio label,.rm-f ._form ._checkbox-radio span,.rm-f ._form ._form_element ._html-code,.rm-f ._form ._form_element ._html-code *{font-size:12.5px!important;font-weight:500!important;line-height:1.55!important;color:var(--muted)!important}
+.rm-f ._form a{color:var(--or-d)!important}
+.rm-f ._form ._submit{width:auto!important;padding:13px 28px!important;border:0!important;border-radius:30px!important;background:var(--or)!important;color:#fff!important;font-size:15px!important;font-weight:700!important;cursor:pointer}
+.rm-f ._form ._submit:hover{background:var(--ink)!important}
+.rm-f ._form ._form-thank-you{font-size:16px!important;line-height:1.6!important;color:var(--ink)!important;text-align:left!important}
+.rm-f ._form ._error-inner{font-size:12px!important}
+.rm-f ._form ._form-branding{display:none!important}
+.rm-x{background:var(--ink);box-shadow:0 0 0 2px #fff}
+@media (max-width:760px){.rm-b{grid-template-columns:minmax(0,1fr)}.rm-l{padding:24px 20px 4px}.rm-n{display:none}.rm-f{padding:18px 20px 24px}}
