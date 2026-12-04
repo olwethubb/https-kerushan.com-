@@ -4,7 +4,7 @@
   function closeMenu(){mnav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu');document.body.classList.remove('menu-open')}
   function show(){
     var h=(location.hash||'#home').slice(1);
-    if(h==='buy'){h='book';}
+    if(h==='buy'){h='book';} if(h.indexOf('articles/')===0){h='articles';}
     if(pages.indexOf(h)<0){ var el=document.getElementById(h); if(el){ return; } h='home'; }
     document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.dataset.page===h)});
     document.querySelectorAll('.nav a, .mnav a').forEach(function(a){var on=a.getAttribute('href')==='#'+(h==='thanks'?'coffee':h);a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page')}else{a.removeAttribute('aria-current')}});
