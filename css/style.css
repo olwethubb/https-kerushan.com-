@@ -761,3 +761,44 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .bpost .body th{padding:10px;background:var(--or);color:#fff;text-align:left}
 .bpost .body td{padding:10px;border-bottom:1px solid #3B2E28;vertical-align:top}
 @media (max-width:600px){.bpost .body{font-size:16px}.bpost .body table{font-size:12.5px}.bpost .body th,.bpost .body td{padding:7px}}
+
+/* ===== Online Show: episode accordion ===== */
+.acc{margin-top:44px}
+.acc-s{margin-bottom:40px}
+.acc-sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0;padding-bottom:10px;border-bottom:3px solid var(--ink);font-size:clamp(26px,3vw,38px);font-weight:900;text-transform:uppercase;color:var(--ink)}
+.acc-sh span{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--or-d)}
+.acc-r{border-bottom:1px solid rgba(20,10,7,.22)}
+.acc-b{display:grid;grid-template-columns:110px minmax(0,1fr) 36px;gap:20px;align-items:center;width:100%;padding:20px 0;border:0;background:none;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
+.acc-c{font-size:20px;font-weight:900;color:#F04E12}
+.acc-t{font-size:18px;font-weight:800;line-height:1.25}
+.acc-t small{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.acc-b:hover .acc-t{color:var(--or-d)}
+.acc-i{position:relative;width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;transition:transform .3s,background .3s,border-color .3s}
+.acc-i:before,.acc-i:after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;background:var(--ink)}
+.acc-i:after{transform:rotate(90deg)}
+.acc-r.on .acc-i{transform:rotate(45deg);background:var(--or);border-color:var(--or)}
+.acc-r.on .acc-i:before,.acc-r.on .acc-i:after{background:#fff}
+.acc-p{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-pi{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;padding:4px 0 30px 130px}
+.acc-v{position:relative;display:block;align-self:start;aspect-ratio:16/9;overflow:hidden;border-radius:6px;background:#000}
+.acc-v img{display:block;width:100%;height:100%;object-fit:cover}
+.acc-play{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--or);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s}
+.acc-play svg{width:24px;height:24px;margin-left:3px;fill:#fff}
+.acc-v:hover .acc-play{transform:scale(1.12)}
+.acc-pi p{margin:0 0 1em;font-size:15px;line-height:1.7;color:var(--body)}
+.acc-btn{display:inline-flex;margin-top:4px;padding:11px 22px;border-radius:30px;background:var(--or);color:#fff;font-weight:700;font-size:14px;text-decoration:none;transition:background .2s}
+.acc-btn:hover{background:var(--ink)}
+@media (max-width:800px){.acc-b{grid-template-columns:76px minmax(0,1fr) 36px;gap:12px}.acc-c{font-size:16px}.acc-t{font-size:16px}.acc-pi{grid-template-columns:minmax(0,1fr);padding-left:0}}
+
+/* ===== Free resources: stacked paper sheets ===== */
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:40px 30px}
+.sheet{position:relative;display:block;color:var(--ink);text-decoration:none}
+.sheet:before,.sheet:after{content:"";position:absolute;inset:0;border-radius:3px;background:#F6F1E8;box-shadow:0 6px 14px rgba(20,10,7,.12);transition:transform .35s}
+.sheet:before{transform:rotate(-3deg)}.sheet:after{transform:rotate(2deg)}
+.sheet:hover:before{transform:rotate(-6deg) translate(-6px,4px)}.sheet:hover:after{transform:rotate(5deg) translate(6px,4px)}
+.sheet-s{position:relative;z-index:1;height:100%;padding:14px 14px 20px;border-radius:3px;background:#fff;box-shadow:0 10px 24px rgba(20,10,7,.18);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%)}
+.sheet-s:after{content:"";position:absolute;right:0;top:0;width:34px;height:34px;background:linear-gradient(225deg,transparent 50%,#E2D6C8 50%)}
+.sheet-s img{display:block;width:100%;aspect-ratio:2/1;object-fit:contain;background:#fff}
+.sheet-ty{display:block;margin:12px 2px 0;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--or-d)}
+.sheet-s h3{margin:6px 2px 0;font-size:17px;font-weight:800;line-height:1.25}
+.sheet-go{display:inline-block;margin:14px 2px 0;padding-bottom:2px;border-bottom:2px solid var(--or);font-size:13px;font-weight:800}
