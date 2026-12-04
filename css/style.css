@@ -844,16 +844,15 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 @keyframes pa-right{from{opacity:0;translate:56px 0}to{opacity:1;translate:0 0}}
 @keyframes pa-rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 
-/* ===== Nav bar: design 2 "minimal" (orange underline glides between pages; js/nav.js) ===== */
+/* ===== Nav bar: design 9 "segmented control" (orange highlight glides between pages; js/nav.js) ===== */
 .hd-in{gap:20px}
-.nav{position:relative;justify-self:center;gap:34px}
-.nav a{z-index:1;display:block;padding:8px 0;font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.75);transition:color .25s}
+.nav{position:relative;justify-self:center;gap:0;padding:5px;border-radius:40px;background:rgba(20,10,7,.6);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.nav a{z-index:1;display:block;padding:10px 18px;border-radius:30px;font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#D9D2C8;transition:color .25s}
 .nav a::before,.nav a::after{display:none!important}
 .nav a:hover,.nav a.on{color:#fff}
-.nav-hl{position:absolute;bottom:0;left:0;width:0;height:2px;background:var(--or);opacity:0;pointer-events:none;transition:left .35s cubic-bezier(.2,.8,.2,1),width .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+.nav-hl{position:absolute;top:5px;bottom:5px;left:5px;width:0;border-radius:30px;background:var(--or);box-shadow:0 4px 14px rgba(255,72,0,.45);opacity:0;pointer-events:none;transition:left .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1),opacity .25s}
 .nav-hl.on{opacity:1}
 .nav-hl.instant{transition:none}
-.icon-btn{border-width:1.5px;border-color:rgba(255,255,255,.7);background:transparent}
-.actions .btn{min-height:44px;padding:0 22px;border:1.5px solid rgba(255,255,255,.7);border-radius:30px;background:transparent;color:#fff;font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}
-.actions .btn:hover{border-color:#fff;background:#fff;color:var(--ink)}
-@media (max-width:1280px) and (min-width:1101px){.nav{gap:22px}.nav a{font-size:13px;letter-spacing:0}}
+.actions .btn{min-height:44px;padding:0 22px;border-color:#fff;border-radius:30px;background:#fff;color:var(--ink);font-size:14px;font-weight:700;letter-spacing:0;text-transform:none}
+.actions .btn:hover{border-color:var(--or);background:var(--or);color:#fff}
+@media (max-width:1280px) and (min-width:1101px){.nav a{padding:10px 12px;font-size:12.5px;letter-spacing:0}}

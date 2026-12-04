@@ -1,4 +1,4 @@
-/* Nav bar: an orange underline that glides to the current page, and to the link under the mouse */
+/* Nav bar: an orange highlight that glides to the current page, and to the link under the mouse */
 (function(){
   var nav=document.getElementById('nav');if(!nav)return;
   var links=[].slice.call(nav.querySelectorAll('a')),hl=document.createElement('span');
