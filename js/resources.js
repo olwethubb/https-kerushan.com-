@@ -8,15 +8,15 @@
   var cards=document.querySelectorAll('#p-resources .sheet[data-form]');
   var TY=['Thank you for your submission.','Someone will be in contact with you soon.'];
   var POP={
-    newsletter:{id:'120',slug:'sign-up-to-newsletter',type:'Newsletter',title:'Stay connected with news and updates!',note:'Free content to help you monetise your passion, straight to your inbox.',
-      ty:['Thank you for signing up!','Your details are safe with us. We look forward to a long working relationship!']},
+    // newsletter: Kerushan writes on Substack now, so this shows Substack's own sign-up box (Make it rAIn)
+    newsletter:{id:'substack',slug:'sign-up-to-newsletter',type:'Newsletter',title:'Subscribe to Make it rAIn',note:'Kerushan’s newsletter on Substack. Free content to help you monetise your passion, straight to your inbox.'},
     meeting:{id:'769',slug:'book-a-meeting',type:'Book a meeting',title:'Book a meeting with Kerushan',note:'Fill in your details and someone will be in contact with you soon.'},
     queries:{id:'767',slug:'queries',type:'Queries',title:'Send us your question',note:'Fill in your details and your question, and someone will be in contact with you soon.'},
     boards:{id:'640',slug:'ai-briefing-for-boards-form',page:'https://kerushan.com/ai-briefing-for-boards/',type:'AI Briefing for Boards',title:'Book your AI briefing',note:'Submit your details to schedule your director briefing with Kerushan.'},
     info:{id:'225',slug:'find-out-more',type:'Find out more',title:'Yes, I would like more information',note:'Leave your contact details below and someone will be in contact with you soon.'}
   };
   var BYID={},BYSLUG={};Object.keys(POP).forEach(function(k){BYID[POP[k].id]=k;BYSLUG[POP[k].slug]=k});
-  var AC='https://mail.blacfox.com/f/embed.php?id=';
+  var AC='https://mail.blacfox.com/f/embed.php?id=',SUBSTACK='https://www.makeitrain.media/embed';
 
   /* ActiveCampaign embeds and the Coffee & Goals form all use the same global callbacks
      (window._show_thank_you etc.). Keep each form's own handlers and route every reply
@@ -38,6 +38,11 @@
     if(forms[id])return forms[id];
     var holder=document.createElement('div');holder.className='rm-form _form_'+id;
     forms[id]=holder;box.appendChild(holder);
+    if(id==='substack'){
+      var fr=document.createElement('iframe');fr.src=SUBSTACK;fr.title='Subscribe to Make it rAIn on Substack';fr.className='rm-sub';
+      fr.onload=function(){holder.classList.add('ready');if(holder.style.display!=='none')loading.style.display='none'};
+      holder.appendChild(fr);return holder;
+    }
     var s=document.createElement('script');s.src=AC+id;s.charset='utf-8';
     s.onload=function(){var h={};NAMES.forEach(function(n){if(window[n]!==undefined&&!isRouter(window[n]))h[n]=window[n]});byId[String(id)]=h;
       // AC replies with the form's hidden "u" code (e.g. 6B16814C21924), not the form id
