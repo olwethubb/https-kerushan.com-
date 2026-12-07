@@ -11,7 +11,10 @@
     about:{t:'About Kerushan',d:'About Kerushan Govender: author, international speaker, tech evangelist and host of Table Manners for Robots.'},
     coffee:{t:'Coffee & Goals',d:'Join Kerushan Govender for Coffee & Goals: an hour of coffee and uplifting business inspiration in Century City, Cape Town, or on Zoom. Free to attend.'},
     book:{t:'Age of Agency: Rise with AI',d:'Age of Agency: Rise with AI, the book by Kerushan Govender on how human decision-making and AI intersect.'},
-    thanks:{t:'Thank you',d:'Your Coffee & Goals seat is saved.',noindex:true}
+    thanks:{t:'Thank you',d:'Your Coffee & Goals seat is saved.',noindex:true},
+    'ai-briefing-for-boards':{t:'AI Briefing for Boards',d:'A 1-hour director briefing on AI for boards and executives, across technology, culture and strategy, with Kerushan Govender.'},
+    'privacy-policy':{t:'Privacy Policy',d:'How Kerushan.com collects, uses, stores and protects your personal information.'},
+    'data-privacy-centre':{t:'Data Privacy Resource Centre',d:'Your rights under POPIA, direct marketing consent, the PAIA manual and the POPIA complaint form for Kerushan.com.'}
   };
   function slug(s){return s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
   function cut(s){s=String(s).replace(/\s+/g,' ').trim();if(s.length<=160)return s;s=s.slice(0,157);return s.slice(0,s.lastIndexOf(' ')).replace(/[,;:.]$/,'')+'…'}

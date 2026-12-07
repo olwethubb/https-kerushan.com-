@@ -885,3 +885,47 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .kg-toast{position:fixed;left:50%;bottom:28px;z-index:3100;display:flex;flex-direction:column;gap:4px;width:max-content;max-width:calc(100vw - 32px);padding:16px 22px;border-left:4px solid var(--or);border-radius:8px;background:#1E120D;color:#E6DFD8;box-shadow:0 12px 32px rgba(0,0,0,.35);font-size:14px;line-height:1.5;opacity:0;transform:translate(-50%,16px);pointer-events:none;transition:opacity .35s,transform .35s}
 .kg-toast b{color:#fff;font-size:16px}
 .kg-toast.on{opacity:1;transform:translate(-50%,0)}
+/* AI briefing for boards */
+.brd-sub{margin:22px 0 0;max-width:480px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;font-weight:500;color:#F1EBE3}
+.brd-frame{max-width:440px;justify-self:center;transform:rotate(2.5deg)}
+.brd-frame img{display:block;width:100%;height:auto}
+.brd-big{margin:0;font-size:clamp(24px,2.6vw,34px);line-height:1.3;font-weight:800;color:var(--ink)}
+.brd-exp .hx .l{display:block}
+.brd-pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(36px,4vw,56px)}
+.brd-pl>div{padding:clamp(24px,2.4vw,34px);border-radius:10px;background:var(--dark);color:#E6DFD8;box-shadow:0 18px 34px -18px rgba(20,10,7,.6)}
+.brd-n{display:block;font-size:15px;font-weight:800;letter-spacing:.2em;color:var(--or)}
+.brd-pl h3{margin:10px 0 14px;font-size:clamp(24px,2.2vw,30px);font-weight:900;text-transform:uppercase;color:#fff}
+.brd-pl p{margin:0;font-size:15.5px;line-height:1.7}
+.brd-why{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.brd-why img{width:100%;height:auto;max-width:460px;justify-self:center}
+.brd-why .lede{max-width:none}
+.brd-why .lede a{color:var(--or-d);font-weight:700}
+.brd-q{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:28px}
+.brd-q figure{display:flex;flex-direction:column;margin:0;padding:clamp(24px,2.4vw,32px);border-left:4px solid var(--or);border-radius:8px;background:rgba(255,255,255,.06)}
+.brd-q blockquote{flex:1;margin:0;font-size:15.5px;line-height:1.7;color:#E6DFD8}
+.brd-q blockquote::before{content:"“";display:block;height:34px;font-size:64px;line-height:1;font-weight:900;color:var(--or)}
+.brd-q figcaption{margin-top:20px;font-size:13.5px;line-height:1.5;color:#B9AEA4}
+.brd-q figcaption b{display:block;font-size:16px;color:#fff}
+@media (max-width:900px){.brd-pl,.brd-q{grid-template-columns:minmax(0,1fr)}.brd-why{grid-template-columns:minmax(0,1fr)}.brd-why img{max-width:320px}}
+/* privacy policy */
+.pp{max-width:820px}
+.pp .lede{margin:0;max-width:none}
+.pp h2{margin:40px 0 12px;font-size:clamp(20px,1.8vw,24px);font-weight:900;line-height:1.25;color:var(--ink)}
+.pp p,.pp li{margin:0 0 12px;font-size:16.5px;line-height:1.75;color:var(--body)}
+.pp ul{margin:0;padding-left:22px}
+.pp a{color:var(--or-d);font-weight:700}
+/* pop-up forms: AC's own styles use the form's id, which beats .rm-f rules. Keep every form white,
+   and give the AI briefing form (black button in AC) the same orange button as the other forms */
+#rm-f form._form{background:#fff!important}
+#rm-f ._form_640 ._submit{background:#F0542D!important;color:#fff!important}
+/* data privacy resource centre */
+.pp>ul{margin:18px 0}
+.pp ul ul{margin:10px 0 0}
+.pp-more{margin-top:32px!important;font-weight:600}
+.dpc-docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
+.pp .dpc-docs a{display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border-radius:10px;background:var(--dark);color:#E6DFD8;font-weight:500;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.pp .dpc-docs a:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px rgba(20,10,7,.6)}
+.dpc-docs b{font-size:18px;font-weight:900;color:#fff}
+.dpc-docs span{flex:1;font-size:14px;line-height:1.5;color:#B9AEA4}
+.dpc-docs i{margin-top:8px;font-style:normal;font-weight:700;color:var(--or)}
+@media (max-width:760px){.dpc-docs{grid-template-columns:minmax(0,1fr)}}

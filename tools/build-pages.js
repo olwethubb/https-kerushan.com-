@@ -19,7 +19,7 @@ for (const f of ['js/blog-posts.js', 'js/meta.js']) vm.runInContext(fs.readFileS
 const POSTS = ctx.window.KG_POSTS, META = ctx.window.KG_META;
 
 // every address
-const routes = ['home', 'show', 'articles', 'resources', 'about', 'coffee', 'book', 'thanks'];
+const routes = ['home', 'show', 'articles', 'resources', 'about', 'coffee', 'book', 'thanks', 'ai-briefing-for-boards', 'privacy-policy', 'data-privacy-centre'];
 const pages = n => Math.ceil(n / PER_PAGE);
 for (let i = 2; i <= pages(POSTS.length); i++) routes.push('articles/page/' + i);
 const cats = [...new Set(POSTS.flatMap(p => p.cats))];

@@ -1,10 +1,21 @@
 /* ActiveCampaign forms in a pop-up, instead of sending people to the old kerushan.com pages:
    - Free resources: each card opens its own download form (data-form = AC form id).
-   - Newsletter: every "Sign up now" / "Subscribe" link to kerushan.com/sign-up-to-newsletter/
-     opens AC form 120, the same form that page uses. */
+   - POP below: newsletter, book a meeting, queries, AI briefing for boards and find out more.
+     Any link with data-popup="<key>", or to the matching address (old kerushan.com one or this
+     site's, e.g. book-a-meeting/), opens that form. Opening one of those addresses directly
+     (the site shows its home page for unknown addresses) opens the form too. */
 (function(){
   var cards=document.querySelectorAll('#p-resources .sheet[data-form]');
-  var NL={id:'120',type:'Newsletter',title:'Stay connected with news and updates!',note:'Free content to help you monetise your passion, straight to your inbox.'};
+  var TY=['Thank you for your submission.','Someone will be in contact with you soon.'];
+  var POP={
+    newsletter:{id:'120',slug:'sign-up-to-newsletter',type:'Newsletter',title:'Stay connected with news and updates!',note:'Free content to help you monetise your passion, straight to your inbox.',
+      ty:['Thank you for signing up!','Your details are safe with us. We look forward to a long working relationship!']},
+    meeting:{id:'769',slug:'book-a-meeting',type:'Book a meeting',title:'Book a meeting with Kerushan',note:'Fill in your details and someone will be in contact with you soon.'},
+    queries:{id:'767',slug:'queries',type:'Queries',title:'Send us your question',note:'Fill in your details and your question, and someone will be in contact with you soon.'},
+    boards:{id:'640',slug:'ai-briefing-for-boards-form',page:'https://kerushan.com/ai-briefing-for-boards/',type:'AI Briefing for Boards',title:'Book your AI briefing',note:'Submit your details to schedule your director briefing with Kerushan.'},
+    info:{id:'225',slug:'find-out-more',type:'Find out more',title:'Yes, I would like more information',note:'Leave your contact details below and someone will be in contact with you soon.'}
+  };
+  var BYID={},BYSLUG={};Object.keys(POP).forEach(function(k){BYID[POP[k].id]=k;BYSLUG[POP[k].slug]=k});
   var AC='https://mail.blacfox.com/f/embed.php?id=';
 
   /* ActiveCampaign embeds and the Coffee & Goals form all use the same global callbacks
@@ -21,6 +32,7 @@
     '<div class="rm-f"><p class="rm-load">Loading the form…</p></div></div>';
   document.body.appendChild(m);
   var box=m.querySelector('.rm-f'),loading=m.querySelector('.rm-load'),forms={},last=null;
+  box.id='rm-f'; // lets the pop-up's form styles outrank AC's own (which use the form's id)
 
   function load(id){
     if(forms[id])return forms[id];
@@ -30,29 +42,39 @@
     s.onload=function(){var h={};NAMES.forEach(function(n){if(window[n]!==undefined&&!isRouter(window[n]))h[n]=window[n]});byId[String(id)]=h;
       // AC replies with the form's hidden "u" code (e.g. 6B16814C21924), not the form id
       var u=holder.querySelector('input[name="u"]');if(u&&u.value)byId[String(u.value)]=h;
-      hints(holder);install();wrapSubmit();holder.classList.add('ready');if(holder.parentNode&&holder.style.display!=='none')loading.style.display='none'};
+      hints(holder);install();wrapSubmit();
+      // privacy links inside the forms point to the old site or blacfox.com: use this site's own pages.
+      // They open in a new tab, so the pop-up and what was typed stay put.
+      [].forEach.call(holder.querySelectorAll('a[href]'),function(l){
+        var u;try{u=new URL(l.href)}catch(x){u=null}
+        if(u&&/(^|\.)(kerushan|blacfox)\.com$/.test(u.hostname)){var t=u.pathname.replace(/\/+$/,'').split('/').pop();if(LOCAL[t])l.href=new URL(LOCAL[t],document.baseURI).href}
+        l.target='_blank';l.rel='noopener'});
+      holder.classList.add('ready');if(holder.parentNode&&holder.style.display!=='none')loading.style.display='none'};
     s.onerror=function(){loading.innerHTML='The form didn’t load. <a href="'+holder.dataset.href+'" target="_blank" rel="noopener">Open it on its own page</a>.'};
     document.body.appendChild(s);
     return holder;
   }
   /* some AC forms (e.g. the newsletter, 120) have no hint text in their boxes: use the same wording as the guide forms */
-  var HINT={'name':'Type your name','email':'Type your email','job title':'Type your job title','company name':'Type company name'};
+  var LOCAL={'privacy-policy-2':'privacy-policy/','privacy-policy':'privacy-policy/','data-privacy-centre':'data-privacy-centre/','popia-complaint-form':'data-privacy-centre/'};
+  var HINT={'name':'Type your name','full name':'Type your full name','email':'Type your email','phone':'Type your phone number','job title':'Type your job title',
+    'company':'Type company name','company name':'Type company name','submit your questions here':'Type your question'};
   function hints(root){[].forEach.call(root.querySelectorAll('input[type=text],input[type=email],input[type=tel],textarea'),function(el){
     if(el.getAttribute('placeholder'))return;
     var l=el.id&&root.querySelector('label[for="'+el.id.replace(/["\\]/g,'\\$&')+'"]'),t=l?l.textContent.replace(/\*/g,'').trim().toLowerCase():'';
     if(t)el.setAttribute('placeholder',HINT[t]||'Type your '+t)})}
-  /* Newsletter: AC is set to send people to the old kerushan.com thank-you page after they sign up.
+  /* POP forms: AC is set to send people to old kerushan.com thank-you pages after they submit.
      Run the submission in a hidden sandboxed frame instead, so that redirect can't take them off the
      site, then close the pop-up and show a short thank-you message that fades away. */
   var seq=0,NAV=['_show_thank_you','_show_error','_show_field_error','_show_pc_confirmation','_show_unsubscribe'];
   function wrapSubmit(){
     var orig=window._load_script;if(!orig||orig._kg)return;
     var w=function(url,cb,isSubmit){
-      if(isSubmit&&/[?&]f=120(&|$)/.test(url))return quietSubmit(url);
+      var f=(String(url).match(/[?&]f=(\d+)(&|$)/)||[])[1];
+      if(isSubmit&&f&&BYID[f])return quietSubmit(url,BYID[f]);
       return orig.apply(this,arguments)};
     w._kg=true;window._load_script=w;
   }
-  function quietSubmit(url){
+  function quietSubmit(url,key){
     var fr=document.createElement('iframe'),done=false,tk='kg'+(++seq)+Math.random().toString(36).slice(2);
     fr.setAttribute('sandbox','allow-scripts');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
     fr.style.cssText='position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0';
@@ -64,7 +86,7 @@
       if(k==='_show_error'||k==='_show_field_error'){finish();var f=window[k];if(f)f.apply(window,args);return}
       if(k==='failed'){finish();if(window._show_error)window._show_error(args[0]||'','Sorry, your submission failed. Please try again.');return}
       // thank-you message, redirect attempt, or the reply ran without an error: it went through
-      if(k!=='_show_pc_confirmation'){finish();signedUp()}
+      if(k!=='_show_pc_confirmation'){finish();signedUp(key)}
     }
     window.addEventListener('message',onMsg);
     var u=(url.match(/[?&]u=([^&]*)/)||[])[1]||'';
@@ -78,12 +100,12 @@
     setTimeout(function(){if(!done){finish();if(window._show_error)window._show_error(u,'This is taking longer than usual. Please try again.')}},20000);
   }
   var toast;
-  function signedUp(){
-    var h=forms[NL.id],f=h&&h.querySelector('form');
+  function signedUp(key){
+    var P=POP[key]||POP.newsletter,ty=P.ty||TY,h=forms[P.id],f=h&&h.querySelector('form');
     close();
     if(f){f.reset();var b=f.querySelector('[id^="_form"][id$="_submit"]');if(b){b.disabled=false;b.classList.remove('processing')}}
     if(!toast){toast=document.createElement('div');toast.className='kg-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast)}
-    toast.innerHTML='<b>Thank you for signing up!</b><span>Your details are safe with us. We look forward to a long working relationship!</span>';
+    toast.innerHTML='';var b1=document.createElement('b'),s1=document.createElement('span');b1.textContent=ty[0];s1.textContent=ty[1];toast.appendChild(b1);toast.appendChild(s1);
     clearTimeout(toast._t);toast.classList.remove('on');void toast.offsetWidth;toast.classList.add('on');
     toast._t=setTimeout(function(){toast.classList.remove('on')},6000);
   }
@@ -110,14 +132,34 @@
   function open(a){var img=a.querySelector('img');
     openForm({id:a.dataset.form,img:img?img.src:'',type:(a.querySelector('.sheet-ty')||{}).textContent,title:(a.querySelector('h3')||{}).textContent,href:a.href},a)}
   cards.forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(a)})});
-  // newsletter links anywhere on the site (header, bands, footer, sidebar, inside articles)
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href*="kerushan.com/sign-up-to-newsletter"]');
-    if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
-    e.preventDefault();
+  /* which POP form a link opens: data-popup, or its address (old kerushan.com or this site's) */
+  function popKey(a){
+    if(a.dataset.popup&&POP[a.dataset.popup])return a.dataset.popup;
+    var u;try{u=new URL(a.href,document.baseURI)}catch(x){return null}
+    var tail=u.pathname.replace(/\/+$/,'').split('/').pop();
+    if(/(^|\.)kerushan\.com$/.test(u.hostname)||(window.kgRouteOf&&window.kgRouteOf(u.href)===tail))return BYSLUG[tail]||null;
+    return null;
+  }
+  function openPop(key,from){var P=POP[key];
     var mn=document.getElementById('mnav');if(mn&&mn.classList.contains('open'))document.querySelector('.burger').click();
-    openForm({id:NL.id,type:NL.type,title:NL.title,note:NL.note,href:a.href},a);
-  });
+    var kc=document.querySelector('.kc.open .kc-x');if(kc)kc.click();
+    openForm({id:P.id,type:P.type,title:P.title,note:P.note,href:P.page||'https://kerushan.com/'+P.slug+'/'},from);
+  }
+  // capture phase: runs before the page router, which would otherwise treat book-a-meeting/ etc. as a page
+  document.addEventListener('click',function(e){
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var key=popKey(a);if(!key)return;
+    e.preventDefault();openPop(key,a);
+  },true);
+  // opened directly at one of those addresses: show the home page with the form open
+  (function(){
+    var tail=location.pathname.replace(/\/+$/,'').split('/').pop(),key=BYSLUG[tail];
+    if(!key||!window.kgRoot)return;
+    history.replaceState(null,'',window.kgRoot+location.search);
+    window.dispatchEvent(new Event('kg:route'));
+    openPop(key,null);
+  })();
   window.kgOpenForm=openForm;
   m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.rm-x'))close()});
   document.addEventListener('keydown',function(e){

@@ -3,11 +3,11 @@
   var R={
     "Age of Agency":['Learn how human decision-making and AI intersect.',[['📖 Explore the Book','book/']]],
     "AI for Leaders":['A tailored 8-module course for executives.',[['🎓 AI for Leaders Course','https://blacfox.academy/']]],
-    "AI Board Briefing":['Kerushan helps boards understand AI.',[['🧠 AI Board Briefing','https://kerushan.com/ai-briefing-for-boards/']]],
+    "AI Board Briefing":['Kerushan helps boards understand AI.',[['🧠 AI Board Briefing','ai-briefing-for-boards/']]],
     "Table Manners for Robots":['Hosted by Kerushan: tech and the workplace, with a bit of fun.',[['🍎 Apple Podcasts','https://podcasts.apple.com/za/podcast/table-manners-for-robots/id1521097656'],['🎵 Spotify','https://open.spotify.com/show/41PK5mNEBDmkDav0PpSSj1']]],
     "Articles and Blogs":['Kerushan’s insights on AI, leadership and sales.',[['📰 Articles','articles/']]],
-    "Book a Consultation":['Schedule a meeting:',[['🤝 Book Now','https://kerushan.com/book-a-meeting/']]],
-    "Something Else":['Not listed? Send us your question:',[['✍️ Submit Query','https://kerushan.com/queries/']]]
+    "Book a Consultation":['Schedule a meeting:',[['🤝 Book Now','book-a-meeting/']]],
+    "Something Else":['Not listed? Send us your question:',[['✍️ Submit Query','queries/']]]
   };
 
   var root=document.createElement('div');root.className='kc';
