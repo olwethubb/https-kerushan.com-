@@ -51,25 +51,55 @@
   window.addEventListener('kg:route',close);
 })();
 
-/* Free resources: 6 guides per page, with the same pill pagination as Articles */
+/* Free resources: search box + 6 guides per page, with the same pill pagination as Articles.
+   While searching, every match shows at once (no pages). */
 (function(){
-  var grid=document.querySelector('#p-resources .sheets');if(!grid)return;
-  var cards=[].slice.call(grid.querySelectorAll('.sheet')),PER=6,pages=Math.ceil(cards.length/PER),cur=1;
-  if(pages<2)return;
-  var wrap=document.createElement('div');wrap.className='w';
-  var nav=document.createElement('nav');nav.className='bpager rpager';nav.setAttribute('aria-label','Guide pages');
+  var grid=document.querySelector("#p-resources .sheets");if(!grid)return;
+  var cards=[].slice.call(grid.querySelectorAll(".sheet")),PER=6,cur=1;
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  cards.forEach(function(c){c._t=((c.querySelector("h3")||{}).textContent+" "+(c.querySelector(".sheet-ty")||{}).textContent+" "+c.getAttribute("href").replace(/[\/-]+/g," ")).toLowerCase()});
+
+  var top=document.createElement("div");top.className="w";
+  top.innerHTML="<div class=\"bbar\"><div class=\"bsearch\" role=\"search\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M20 20l-4-4\"/></svg>"+
+    "<input type=\"search\" placeholder=\"Search guides, cheatsheets and infographics\" aria-label=\"Search free resources\" autocomplete=\"off\"><button class=\"bclr\" type=\"button\" aria-label=\"Clear search\" hidden>✕</button></div></div><div class=\"rmsg\"></div>";
+  grid.parentNode.insertBefore(top,grid);
+  var qIn=top.querySelector("input"),qClr=top.querySelector(".bclr"),msg=top.querySelector(".rmsg");
+
+  var wrap=document.createElement("div");wrap.className="w";
+  var nav=document.createElement("nav");nav.className="bpager rpager";nav.setAttribute("aria-label","Guide pages");
   wrap.appendChild(nav);grid.parentNode.insertBefore(wrap,grid.nextSibling);
-  function btn(cls,label,to,aria){return '<button type="button" class="'+cls+'" data-to="'+to+'"'+(aria?' aria-label="'+aria+'"':'')+'>'+label+'</button>'}
+
+  function getQ(){return (new URLSearchParams(location.search).get("q")||"").trim()}
+  function setQ(q){var u=new URL(location.href);if(q)u.searchParams.set("q",q);else u.searchParams.delete("q");history.replaceState(history.state,"",u.href)}
+  function btn(cls,label,to,aria){return "<button type=\"button\" class=\""+cls+"\" data-to=\""+to+"\""+(aria?" aria-label=\""+aria+"\"":"")+">"+label+"</button>"}
+
   function show(pg,scroll){
+    var q=qIn.value.trim();qClr.hidden=!q;
+    if(q){
+      // each word must start a word in the guide ("ai" finds "AI", not "email")
+      var words=q.toLowerCase().split(/\s+/).map(function(w){return new RegExp("(^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"))}),n=0;
+      cards.forEach(function(c){var ok=words.every(function(re){return re.test(c._t)});c.style.display=ok?"":"none";if(ok)n++});
+      msg.innerHTML=n?"<p class=\"bcount\">"+n+(n>1?" resources match “":" resource matches “")+esc(q)+"”</p>"
+        :"<p class=\"bnone\">No resources match “"+esc(q)+"”. <button type=\"button\" class=\"bnone-x\">Clear search</button></p>";
+      grid.style.display=n?"":"none";
+      nav.innerHTML="";nav.hidden=true;return;
+    }
+    msg.innerHTML="";grid.style.display="";
+    var pages=Math.ceil(cards.length/PER);
     cur=Math.min(Math.max(1,pg),pages);
-    cards.forEach(function(c,i){c.style.display=(i>=(cur-1)*PER&&i<cur*PER)?'':'none'});
-    var s=cur>1?btn('pv','← Previous',cur-1):'<span class="pv off" aria-hidden="true">← Previous</span>';
-    for(var i=1;i<=pages;i++)s+=i===cur?'<span class="n on" aria-current="page">'+i+'</span>':btn('n',i,i,'Page '+i);
-    s+=cur<pages?btn('nx','Next →',cur+1):'<span class="nx off" aria-hidden="true">Next →</span>';
+    cards.forEach(function(c,i){c.style.display=(i>=(cur-1)*PER&&i<cur*PER)?"":"none"});
+    nav.hidden=pages<2;
+    var s=cur>1?btn("pv","← Previous",cur-1):"<span class=\"pv off\" aria-hidden=\"true\">← Previous</span>";
+    for(var i=1;i<=pages;i++)s+=i===cur?"<span class=\"n on\" aria-current=\"page\">"+i+"</span>":btn("n",i,i,"Page "+i);
+    s+=cur<pages?btn("nx","Next →",cur+1):"<span class=\"nx off\" aria-hidden=\"true\">Next →</span>";
     nav.innerHTML=s;
-    if(scroll)window.scrollTo(0,Math.max(0,grid.getBoundingClientRect().top+window.scrollY-120));
+    if(scroll)window.scrollTo(0,Math.max(0,top.getBoundingClientRect().top+window.scrollY-120));
   }
-  nav.addEventListener('click',function(e){var b=e.target.closest('button[data-to]');if(b)show(+b.dataset.to,true)});
-  window.addEventListener('kg:route',function(){if(window.kgRoute()==='resources')show(1,false)});
-  show(1,false);
+  qIn.addEventListener("input",function(){setQ(qIn.value.trim());show(1,false)});
+  qClr.addEventListener("click",function(){qIn.value="";setQ("");show(1,false);qIn.focus()});
+  msg.addEventListener("click",function(e){if(e.target.closest(".bnone-x"))qClr.click()});
+  nav.addEventListener("click",function(e){var b=e.target.closest("button[data-to]");if(b)show(+b.dataset.to,true)});
+  function route(){if(window.kgRoute()==="resources"){qIn.value=getQ();show(1,false)}}
+  window.addEventListener("kg:route",route);
+  qIn.value=window.kgRoute()==="resources"?getQ():"";show(1,false);
 })();
