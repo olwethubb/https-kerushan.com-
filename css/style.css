@@ -842,7 +842,7 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 
 /* Online Show: the newsletter band overlaps the end of the episode list, so add that overlap back
    to keep the same space under Season 3 as above the "Episodes" heading */
-#p-show > .sec.paper,#p-resources > .sec.paper{padding-bottom:calc(clamp(72px,8vw,112px) + 150 * var(--p))}
+#p-show > .sec.paper,#p-resources > .sec.paper,#p-articles > .sec.paper{padding-bottom:calc(clamp(72px,8vw,112px) + 150 * var(--p))}
 
 /* Show, Articles, About: orange newsletter band, orange text turned black (home keeps its dark texture) */
 .page:not(#p-home) .nl .bg{background:#F04E12 var(--img-or2) center/cover}
