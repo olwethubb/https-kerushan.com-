@@ -1,11 +1,11 @@
 ﻿/* "Ask K" chatbot: same menu and answers as the bot on the old kerushan.com */
 (function(){
   var R={
-    "Age of Agency":['Learn how human decision-making and AI intersect.',[['📖 Explore the Book','#book']]],
+    "Age of Agency":['Learn how human decision-making and AI intersect.',[['📖 Explore the Book','book/']]],
     "AI for Leaders":['A tailored 8-module course for executives.',[['🎓 AI for Leaders Course','https://blacfox.academy/']]],
     "AI Board Briefing":['Kerushan helps boards understand AI.',[['🧠 AI Board Briefing','https://kerushan.com/ai-briefing-for-boards/']]],
     "Table Manners for Robots":['Hosted by Kerushan: tech and the workplace, with a bit of fun.',[['🍎 Apple Podcasts','https://podcasts.apple.com/za/podcast/table-manners-for-robots/id1521097656'],['🎵 Spotify','https://open.spotify.com/show/41PK5mNEBDmkDav0PpSSj1']]],
-    "Articles and Blogs":['Kerushan’s insights on AI, leadership and sales.',[['📰 Articles','#articles']]],
+    "Articles and Blogs":['Kerushan’s insights on AI, leadership and sales.',[['📰 Articles','articles/']]],
     "Book a Consultation":['Schedule a meeting:',[['🤝 Book Now','https://kerushan.com/book-a-meeting/']]],
     "Something Else":['Not listed? Send us your question:',[['✍️ Submit Query','https://kerushan.com/queries/']]]
   };
@@ -40,11 +40,11 @@
     m.innerHTML='';title.textContent='';
     var u=document.createElement('div');u.className='kc-um';u.textContent=k;m.appendChild(u);
     bm(R[k][0]+'<br>'+R[k][1].map(function(l){
-      var ext=l[1].charAt(0)!=='#';
+      var ext=/^https?:/.test(l[1]);
       return '<a class="kc-lk" href="'+l[1]+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+l[0]+'</a>';
     }).join(''));
     var b=document.createElement('button');b.className='kc-back';b.textContent='← Back to topics';b.onclick=start;m.appendChild(b);
-    m.querySelectorAll('.kc-lk').forEach(function(a){if(a.getAttribute('href').charAt(0)==='#')a.addEventListener('click',close)});
+    m.querySelectorAll('.kc-lk').forEach(function(a){if(!/^https?:/.test(a.getAttribute('href')))a.addEventListener('click',close)});
   }
   // phones/tablets: an orange "Ask K" pill in the top bar instead of the edge tab
   var actions=document.querySelector('.hd .actions'),burger=document.querySelector('.burger'),navBtn=null;
@@ -66,7 +66,7 @@
   if(navBtn)navBtn.onclick=toggle;
   if(burger)burger.addEventListener('click',close);
   root.querySelector('.kc-x').onclick=close;
-  window.addEventListener('hashchange',close);
+  window.addEventListener('kg:route',close);
   root.querySelector('.kc-rf').onclick=start;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('open'))close()});
   // click or tap anywhere outside the open chat closes it.

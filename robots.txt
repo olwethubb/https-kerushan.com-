@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://olwethubb.github.io/https-kerushan.com-/sitemap.xml

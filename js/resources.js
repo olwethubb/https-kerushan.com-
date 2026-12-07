@@ -48,5 +48,5 @@
   cards.forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(a)})});
   m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.rm-x'))close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-  window.addEventListener('hashchange',close);
+  window.addEventListener('kg:route',close);
 })();

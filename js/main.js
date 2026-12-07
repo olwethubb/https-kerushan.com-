@@ -3,19 +3,19 @@
   var mnav=document.getElementById('mnav'), burger=document.querySelector('.burger');
   function closeMenu(){mnav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu');document.body.classList.remove('menu-open')}
   function show(){
-    var h=(location.hash||'#home').slice(1);
-    if(h==='buy'){h='book';} if(h.indexOf('articles/')===0){h='articles';}
-    if(pages.indexOf(h)<0){ var el=document.getElementById(h); if(el){ return; } h='home'; }
+    var route=window.kgRoute(),h=route.split('/')[0];
+    if(pages.indexOf(h)<0){h='home';}
     document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('on',p.dataset.page===h)});
-    document.querySelectorAll('.nav a, .mnav a').forEach(function(a){var on=a.getAttribute('href')==='#'+(h==='thanks'?'coffee':h);a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page')}else{a.removeAttribute('aria-current')}});
+    document.querySelectorAll('.nav a, .mnav a').forEach(function(a){var on=window.kgRouteOf(a.href)===(h==='thanks'?'coffee':h);a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','page')}else{a.removeAttribute('aria-current')}});
     closeMenu();
-    if(location.hash==='#buy'){ setTimeout(function(){document.getElementById('buy').scrollIntoView()},50); }
+    var to=location.hash&&document.getElementById(location.hash.slice(1));
+    if(to){ setTimeout(function(){to.scrollIntoView()},50); }
     else { window.scrollTo(0,0); }
     document.body.classList.toggle('at-home',h==='home');
-    document.title=(h==='home'?'Kerushan.com':h==='thanks'?'Kerushan.com — Thank you':'Kerushan.com — '+h.charAt(0).toUpperCase()+h.slice(1));
+    if(window.KG_META)document.title=window.KG_META.info(route).title;
     if(h==='thanks'&&window.kgThanks)window.kgThanks();
   }
-  window.addEventListener('hashchange',show); show();
+  window.addEventListener('kg:route',show); show();
   function onScroll(){document.body.classList.toggle('scrolled',window.scrollY>40)}
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   burger.addEventListener('click',function(){var o=mnav.classList.toggle('open');burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.classList.toggle('menu-open',o)});
@@ -107,7 +107,7 @@
     f.reset();sel='';date.value='';att.value='In person';pick.textContent='Choose a date';go.disabled=false;go.innerHTML=goTxt;
     f.querySelectorAll('[data-mode]').forEach(function(x,i){x.classList.toggle('on',i===0);x.setAttribute('aria-checked',String(i===0))});
     where.textContent='Century City, Cape Town';draw();
-    location.hash='#thanks'};
+    window.kgGo('thanks/')};
   window._show_error=function(id,msg){if(String(id)!==AC.id)return;var t=document.createElement('div');t.innerHTML=msg||'';fail(t.textContent.trim()||null)};
   window._show_field_error=function(id,field,msg){if(String(id)!==AC.id)return;fail(msg)};
   window._load_script=window._load_script||function(u){var s=document.createElement('script');s.src=u;document.head.appendChild(s)};
@@ -149,7 +149,7 @@ window.kgThanks=function(){
   q('[data-ty-mode]').textContent=b.mode==='Zoom'?'On Zoom':'In person · Century City, Cape Town';
   q('[data-ty-card]').hidden=false;
 };
-if(location.hash==='#thanks')window.kgThanks();
+if(window.kgRoute&&window.kgRoute()==='thanks')window.kgThanks();
 
 /* podcast card: mirrored bars that move like two people talking + running timer */
 (function(){
