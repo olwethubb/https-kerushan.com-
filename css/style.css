@@ -843,3 +843,6 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 /* Online Show: the newsletter band overlaps the end of the episode list, so add that overlap back
    to keep the same space under Season 3 as above the "Episodes" heading */
 #p-show > .sec.paper{padding-bottom:calc(clamp(72px,8vw,112px) + 150 * var(--p))}
+
+/* Show, Articles, About: plain black background for the newsletter band (home keeps its texture) */
+.page:not(#p-home) .nl .bg{background:#000}
