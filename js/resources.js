@@ -9,14 +9,46 @@
   var TY=['Thank you for your submission.','Someone will be in contact with you soon.'];
   var POP={
     // newsletter: Kerushan writes on Substack now, so this shows Substack's own sign-up box (Make it rAIn)
-    newsletter:{id:'substack',slug:'sign-up-to-newsletter',type:'Newsletter',title:'Subscribe to Make it rAIn',note:'Kerushan’s newsletter on Substack. Free content to help you monetise your passion, straight to your inbox.'},
+    newsletter:{id:'substack',slug:'sign-up-to-newsletter',type:'Newsletter',title:'Subscribe to Make it rAIn',note:'Kerushan’s newsletter on Substack. Free content to help you monetise your passion, straight to your inbox.',
+      ty:['Thanks for subscribing!','Look out for an email from Make it rAIn in your inbox.']},
     meeting:{id:'769',slug:'book-a-meeting',type:'Book a meeting',title:'Book a meeting with Kerushan',note:'Fill in your details and someone will be in contact with you soon.'},
     queries:{id:'767',slug:'queries',type:'Queries',title:'Send us your question',note:'Fill in your details and your question, and someone will be in contact with you soon.'},
     boards:{id:'640',slug:'ai-briefing-for-boards-form',page:'https://kerushan.com/ai-briefing-for-boards/',type:'AI Briefing for Boards',title:'Book your AI briefing',note:'Submit your details to schedule your director briefing with Kerushan.'},
     info:{id:'225',slug:'find-out-more',type:'Find out more',title:'Yes, I would like more information',note:'Leave your contact details below and someone will be in contact with you soon.'}
   };
   var BYID={},BYSLUG={};Object.keys(POP).forEach(function(k){BYID[POP[k].id]=k;BYSLUG[POP[k].slug]=k});
-  var AC='https://mail.blacfox.com/f/embed.php?id=',SUBSTACK='https://www.makeitrain.media/embed';
+  var AC='https://mail.blacfox.com/f/embed.php?id=',SUBSTACK='https://www.makeitrain.media/api/v1/free?nojs=true';
+
+  /* Newsletter = Kerushan's Substack (Make it rAIn). Substack's own embed box opens a Substack page when
+     someone subscribes, so this is the site's own email box: the email is posted to Substack in a hidden
+     frame (same request the embed's no-JS form sends), the pop-up closes and a thank-you fades in. */
+  function substackForm(holder){
+    holder.innerHTML='<form class="rm-ss" novalidate><label class="rm-ss-l" for="rm-ss-e">Email</label>'+
+      '<div class="rm-ss-row"><input id="rm-ss-e" type="email" name="email" placeholder="Type your email" autocomplete="email" required>'+
+      '<button type="submit">Subscribe</button></div><p class="rm-ss-err" role="alert" hidden></p>'+
+      '<p class="rm-ss-tos">By subscribing you agree to Substack’s <a href="https://substack.com/tos" target="_blank" rel="noopener">Terms of Use</a> and <a href="https://substack.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p></form>';
+    holder.classList.add('ready');
+    var f=holder.querySelector('form'),inp=f.querySelector('input'),btn=f.querySelector('button'),err=f.querySelector('.rm-ss-err');
+    function bad(t){err.textContent=t;err.hidden=!t}
+    inp.addEventListener('input',function(){bad('')});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();var em=inp.value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){bad('Please enter a valid email address.');inp.focus();return}
+      bad('');btn.disabled=true;btn.textContent='Subscribing…';
+      var name='kgss'+(++seq),fr=document.createElement('iframe'),pf=document.createElement('form'),done=false;
+      fr.name=name;fr.setAttribute('sandbox','');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
+      fr.style.cssText='position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0';
+      pf.method='post';pf.action=window.KG_SUBSTACK_POST||SUBSTACK;pf.target=name;pf.style.display='none';
+      var v={email:em,first_url:location.href,first_referrer:document.referrer,current_url:location.href,current_referrer:document.referrer,source:'embed'};
+      Object.keys(v).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=v[k];pf.appendChild(i)});
+      function end(ok){if(done)return;done=true;btn.disabled=false;btn.textContent='Subscribe';setTimeout(function(){fr.remove();pf.remove()},1000);
+        if(ok){f.reset();signedUp('newsletter')}else bad('This is taking longer than usual. Please try again.')}
+      // listen only after the blank frame's own first load, so just Substack's reply counts
+      document.body.appendChild(fr);document.body.appendChild(pf);pf.submit();
+      fr.onload=function(){end(true)};
+      setTimeout(function(){end(false)},20000);
+    });
+  }
 
   /* ActiveCampaign embeds and the Coffee & Goals form all use the same global callbacks
      (window._show_thank_you etc.). Keep each form's own handlers and route every reply
@@ -38,11 +70,7 @@
     if(forms[id])return forms[id];
     var holder=document.createElement('div');holder.className='rm-form _form_'+id;
     forms[id]=holder;box.appendChild(holder);
-    if(id==='substack'){
-      var fr=document.createElement('iframe');fr.src=SUBSTACK;fr.title='Subscribe to Make it rAIn on Substack';fr.className='rm-sub';
-      fr.onload=function(){holder.classList.add('ready');if(holder.style.display!=='none')loading.style.display='none'};
-      holder.appendChild(fr);return holder;
-    }
+    if(id==='substack'){substackForm(holder);return holder}
     var s=document.createElement('script');s.src=AC+id;s.charset='utf-8';
     s.onload=function(){var h={};NAMES.forEach(function(n){if(window[n]!==undefined&&!isRouter(window[n]))h[n]=window[n]});byId[String(id)]=h;
       // AC replies with the form's hidden "u" code (e.g. 6B16814C21924), not the form id
