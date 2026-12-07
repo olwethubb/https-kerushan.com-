@@ -30,7 +30,7 @@
     s.onload=function(){var h={};NAMES.forEach(function(n){if(window[n]!==undefined&&!isRouter(window[n]))h[n]=window[n]});byId[String(id)]=h;
       // AC replies with the form's hidden "u" code (e.g. 6B16814C21924), not the form id
       var u=holder.querySelector('input[name="u"]');if(u&&u.value)byId[String(u.value)]=h;
-      hints(holder);install();holder.classList.add('ready');if(holder.parentNode&&holder.style.display!=='none')loading.style.display='none'};
+      hints(holder);install();wrapSubmit();holder.classList.add('ready');if(holder.parentNode&&holder.style.display!=='none')loading.style.display='none'};
     s.onerror=function(){loading.innerHTML='The form didn’t load. <a href="'+holder.dataset.href+'" target="_blank" rel="noopener">Open it on its own page</a>.'};
     document.body.appendChild(s);
     return holder;
@@ -41,6 +41,53 @@
     if(el.getAttribute('placeholder'))return;
     var l=el.id&&root.querySelector('label[for="'+el.id.replace(/["\\]/g,'\\$&')+'"]'),t=l?l.textContent.replace(/\*/g,'').trim().toLowerCase():'';
     if(t)el.setAttribute('placeholder',HINT[t]||'Type your '+t)})}
+  /* Newsletter: AC is set to send people to the old kerushan.com thank-you page after they sign up.
+     Run the submission in a hidden sandboxed frame instead, so that redirect can't take them off the
+     site, then close the pop-up and show a short thank-you message that fades away. */
+  var seq=0,NAV=['_show_thank_you','_show_error','_show_field_error','_show_pc_confirmation','_show_unsubscribe'];
+  function wrapSubmit(){
+    var orig=window._load_script;if(!orig||orig._kg)return;
+    var w=function(url,cb,isSubmit){
+      if(isSubmit&&/[?&]f=120(&|$)/.test(url))return quietSubmit(url);
+      return orig.apply(this,arguments)};
+    w._kg=true;window._load_script=w;
+  }
+  function quietSubmit(url){
+    var fr=document.createElement('iframe'),done=false,tk='kg'+(++seq)+Math.random().toString(36).slice(2);
+    fr.setAttribute('sandbox','allow-scripts');fr.setAttribute('aria-hidden','true');fr.tabIndex=-1;
+    fr.style.cssText='position:absolute;width:1px;height:1px;border:0;left:-9999px;top:0';
+    function finish(){done=true;window.removeEventListener('message',onMsg);setTimeout(function(){fr.remove()},0)}
+    function onMsg(e){
+      // match by token: once the frame starts navigating, e.source no longer equals fr.contentWindow
+      if(done||!e.data||e.data.tk!==tk||!e.data.kgac)return;
+      var k=e.data.kgac,args=e.data.args||[];
+      if(k==='_show_error'||k==='_show_field_error'){finish();var f=window[k];if(f)f.apply(window,args);return}
+      if(k==='failed'){finish();if(window._show_error)window._show_error(args[0]||'','Sorry, your submission failed. Please try again.');return}
+      // thank-you message, redirect attempt, or the reply ran without an error: it went through
+      if(k!=='_show_pc_confirmation'){finish();signedUp()}
+    }
+    window.addEventListener('message',onMsg);
+    var u=(url.match(/[?&]u=([^&]*)/)||[])[1]||'';
+    fr.srcdoc='<!doctype html><script>var P=function(k,a){parent.postMessage({tk:"'+tk+'",kgac:k,args:[].slice.call(a||[]).map(String)},"*")};'+
+      JSON.stringify(NAV)+'.forEach(function(n){window[n]=function(){P(n,arguments)}});'+
+      'addEventListener("pagehide",function(){P("redirect")});'+
+      'var s=document.createElement("script");s.src='+JSON.stringify(new URL(url,location.href).href).replace(/</g,'\\u003c')+';'+
+      's.onload=function(){setTimeout(function(){P("loaded")},300)};s.onerror=function(){P("failed",['+JSON.stringify(u)+'])};'+
+      'document.head.appendChild(s)<\/script>';
+    document.body.appendChild(fr);
+    setTimeout(function(){if(!done){finish();if(window._show_error)window._show_error(u,'This is taking longer than usual. Please try again.')}},20000);
+  }
+  var toast;
+  function signedUp(){
+    var h=forms[NL.id],f=h&&h.querySelector('form');
+    close();
+    if(f){f.reset();var b=f.querySelector('[id^="_form"][id$="_submit"]');if(b){b.disabled=false;b.classList.remove('processing')}}
+    if(!toast){toast=document.createElement('div');toast.className='kg-toast';toast.setAttribute('role','status');toast.setAttribute('aria-live','polite');document.body.appendChild(toast)}
+    toast.innerHTML='<b>Thank you for signing up!</b><span>Your details are safe with us. We look forward to a long working relationship!</span>';
+    clearTimeout(toast._t);toast.classList.remove('on');void toast.offsetWidth;toast.classList.add('on');
+    toast._t=setTimeout(function(){toast.classList.remove('on')},6000);
+  }
+  window.kgSignedUp=signedUp;
   var routers=[];function isRouter(f){return routers.indexOf(f)>-1}
   var _install=install;install=function(){_install();NAMES.forEach(function(n){routers.push(window[n])})};
 
