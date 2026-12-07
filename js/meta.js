@@ -14,6 +14,7 @@
     thanks:{t:'Thank you',d:'Your Coffee & Goals seat is saved.',noindex:true},
     'ai-briefing-for-boards':{t:'AI Briefing for Boards',d:'A 1-hour director briefing on AI for boards and executives, across technology, culture and strategy, with Kerushan Govender.'},
     'privacy-policy':{t:'Privacy Policy',d:'How Kerushan.com collects, uses, stores and protects your personal information.'},
+    notfound:{t:'Page not found',d:'This page could not be found on Kerushan.com.',noindex:true},
     'data-privacy-centre':{t:'Data Privacy Resource Centre',d:'Your rights under POPIA, direct marketing consent, the PAIA manual and the POPIA complaint form for Kerushan.com.'}
   };
   function slug(s){return s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}

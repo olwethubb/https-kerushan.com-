@@ -4,7 +4,7 @@
    Old #links (e.g. .../#show) are turned into the new address. */
 (function(){
   var ROOT=new URL('./',document.baseURI).pathname;
-  var PAGES=['home','show','articles','resources','about','coffee','book','thanks','ai-briefing-for-boards','privacy-policy','data-privacy-centre'];
+  var PAGES=['home','show','articles','resources','about','coffee','book','thanks','ai-briefing-for-boards','privacy-policy','data-privacy-centre','notfound'];
   /* some pages use the same address as on the old kerushan.com: page name -> address (also in tools/build-pages.js) */
   var PUB={show:'online-show',resources:'free-resources',coffee:'coffee-and-goals',book:'ageofagency'},INT={};
   Object.keys(PUB).forEach(function(k){INT[PUB[k]]=k});
@@ -18,7 +18,7 @@
   }
   window.kgPub=function(r){var p=r.split('/');if(PUB[p[0]])p[0]=PUB[p[0]];return p.join('/')};
   window.kgRoot=ROOT;
-  window.kgRoute=function(){var r=routeOf(location.pathname)||'home';return PAGES.indexOf(r.split('/')[0])<0?'home':r};
+  window.kgRoute=function(){var r=routeOf(location.pathname)||'home';return PAGES.indexOf(r.split('/')[0])<0?'notfound':r}; // unknown address: page not found
   window.kgRouteOf=function(href){return routeOf(new URL(href,document.baseURI).pathname)};
   function fire(){window.dispatchEvent(new Event('kg:route'))}
   window.kgGo=function(href,replace){history[replace?'replaceState':'pushState'](null,'',new URL(href,document.baseURI).href);fire()};

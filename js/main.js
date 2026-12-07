@@ -1,5 +1,5 @@
 (function(){
-  var pages=['home','show','articles','resources','about','coffee','book','thanks','ai-briefing-for-boards','privacy-policy','data-privacy-centre'];
+  var pages=['home','show','articles','resources','about','coffee','book','thanks','ai-briefing-for-boards','privacy-policy','data-privacy-centre','notfound'];
   var mnav=document.getElementById('mnav'), burger=document.querySelector('.burger');
   function closeMenu(){mnav.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Open menu');document.body.classList.remove('menu-open')}
   function show(){

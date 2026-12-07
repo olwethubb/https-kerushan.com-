@@ -41,13 +41,13 @@ function render(route, base) {
   const m = META.info(route);
   const img = fs.existsSync(path.join(ROOT, m.img)) ? SITE + m.img : SITE + 'assets/share/home.jpg';
   const seo = [
-    '<link rel="canonical" href="' + urlOf(route) + '">',
+    route === 'notfound' ? '' : '<link rel="canonical" href="' + urlOf(route) + '">',
     m.noindex ? '<meta name="robots" content="noindex">' : '',
     '<meta property="og:site_name" content="Kerushan.com">',
     '<meta property="og:type" content="' + (m.post ? 'article' : 'website') + '">',
     '<meta property="og:title" content="' + esc(m.title) + '">',
     '<meta property="og:description" content="' + esc(m.desc) + '">',
-    '<meta property="og:url" content="' + urlOf(route) + '">',
+    route === 'notfound' ? '' : '<meta property="og:url" content="' + urlOf(route) + '">',
     '<meta property="og:image" content="' + img + '">',
     '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
     '<meta name="twitter:card" content="summary_large_image">',
@@ -130,9 +130,8 @@ for (const [from, to] of Object.entries(MOVED)) {
   moved++;
 }
 
-// unknown addresses: GitHub Pages serves 404.html, which shows the home page
-fs.writeFileSync(path.join(ROOT, '404.html'), render('home', new URL(SITE).pathname)
-  .replace('<!-- seo -->', '<!-- seo -->\n<meta name="robots" content="noindex">'));
+// unknown addresses: GitHub Pages serves 404.html, which shows the "page not found" page
+fs.writeFileSync(path.join(ROOT, '404.html'), render('notfound', new URL(SITE).pathname));
 
 const today = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),

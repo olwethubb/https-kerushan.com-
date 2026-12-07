@@ -933,3 +933,18 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .dpc-docs i{margin-top:8px;font-style:normal;font-weight:700;color:var(--or)}
 @media (max-width:760px){.dpc-docs{grid-template-columns:minmax(0,1fr)}}
 
+
+/* Page not found (design 1: paper, giant orange 404) */
+.nf{padding:clamp(64px,9vw,130px) 0;overflow:hidden}
+.nf-w{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,4vw,60px)}
+.nf-t{flex:0 0 min(560px,50%)}
+.nf .eb{margin-bottom:max(14px, calc(18 * var(--p)))}
+.nf-h{margin:0 0 max(16px, calc(22 * var(--p)));font-weight:900;font-size:clamp(40px,4.8vw,68px);line-height:.98;letter-spacing:-.02em;color:var(--ink)}
+.nf-h span{color:var(--or)}
+.nf-p{margin:0 0 max(26px, calc(34 * var(--p)));max-width:540px;font-size:clamp(17px,1.4vw,19px);line-height:1.6;font-weight:500;color:var(--ink)}
+.nf .btn.nf-go{background:var(--or);border-color:var(--or);color:#fff}
+.nf .btn.nf-go:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.nf .btn.nf-ln{color:var(--ink)}
+.nf .btn.nf-ln:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.nf-n{flex:0 0 auto;font-weight:900;font-size:clamp(150px,17vw,250px);line-height:.8;letter-spacing:-.05em;color:var(--or)}
+@media (max-width:860px){.nf-w{flex-direction:column-reverse;align-items:flex-start}.nf-t{flex-basis:auto}.nf-n{font-size:clamp(110px,34vw,200px)}}
