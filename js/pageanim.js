@@ -4,7 +4,7 @@
 (function(){
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var CONTENT={
-    show:'#p-show .sec .eb, #p-show .sec .hx, #p-show .acc-sh, #p-show .acc-r, #p-show .thumb',
+    show:'#p-show .sec .eb, #p-show .sec .hx, #p-show .acc-sh, #p-show .acc-r',
     articles:'#p-articles .bcard, #p-articles .side .box, #p-articles .bpager, #p-articles .bpost, #p-articles .bfilter',
     resources:'#p-resources .sheet',
     about:'#p-about section .w > *, #p-about .ab-pull-img, #p-about .ab-bio-art',

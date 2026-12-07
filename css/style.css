@@ -542,10 +542,6 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .orng .thumb .play{background:#000}
 
 
-/* online show page: episode recordings on orange paper; play button moved off the title */
-.vgrid .thumb .play{left:auto;top:auto;right:10px;bottom:10px;margin:0;width:40px;height:40px}
-.rec .btn{color:#fff;border-color:#fff}
-.rec .btn:hover{background:#fff;color:var(--ink)}
 
 /* about page: formal bio on orange paper */
 .bio .frame{background:#F4EFE7}
