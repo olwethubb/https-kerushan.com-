@@ -27,7 +27,10 @@
     var holder=document.createElement('div');holder.className='rm-form _form_'+id;
     forms[id]=holder;box.appendChild(holder);
     var s=document.createElement('script');s.src=AC+id;s.charset='utf-8';
-    s.onload=function(){var h={};NAMES.forEach(function(n){if(window[n]!==undefined&&!isRouter(window[n]))h[n]=window[n]});byId[String(id)]=h;install();holder.classList.add('ready');if(holder.parentNode&&holder.style.display!=='none')loading.style.display='none'};
+    s.onload=function(){var h={};NAMES.forEach(function(n){if(window[n]!==undefined&&!isRouter(window[n]))h[n]=window[n]});byId[String(id)]=h;
+      // AC replies with the form's hidden "u" code (e.g. 6B16814C21924), not the form id
+      var u=holder.querySelector('input[name="u"]');if(u&&u.value)byId[String(u.value)]=h;
+      install();holder.classList.add('ready');if(holder.parentNode&&holder.style.display!=='none')loading.style.display='none'};
     s.onerror=function(){loading.innerHTML='The form didn’t load. <a href="'+holder.dataset.href+'" target="_blank" rel="noopener">Open it on its own page</a>.'};
     document.body.appendChild(s);
     return holder;
