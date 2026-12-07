@@ -24,11 +24,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=69">
+<link rel="stylesheet" href="css/style.css?v=70">
 <link rel="stylesheet" href="css/anim.css?v=17">
 <link rel="stylesheet" href="css/chat.css?v=30">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="hd">
   <div class="hd-in">
     <a class="logo" href="./" aria-label="Kerushan.com home"><img src="assets/logo.png?v=1" width="780" height="301" alt="Kerushan.com — Limitless possibilities"></a>
@@ -58,7 +59,7 @@
   </nav>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- ========== HOME ========== -->
 <section class="page" id="p-home" data-page="home">
@@ -135,7 +136,7 @@
     <div class="pod">
       <a class="pcard" href="https://open.spotify.com/show/41PK5mNEBDmkDav0PpSSj1" target="_blank" rel="noopener" aria-label="Listen to Table Manners for Robots on Spotify">
         <span class="peq" aria-hidden="true"></span>
-        <img class="cov cov-wrap" src="assets/images/tmfr-wrap.png" alt="">
+        <img class="cov cov-wrap" src="assets/images/tmfr-wrap.webp" width="1247" height="1087" alt="">
         <span class="meta" aria-hidden="true">
           <span class="more"><i></i><i></i><i></i></span>
           <span class="tt"><span class="mq">Reducing landline costs in a remote work environment</span></span>
@@ -271,7 +272,7 @@
         <!-- Live studio audience button: hidden until the sign-up link is supplied (the old site's button had no link either).
         <a class="btn" href="LIVE-AUDIENCE-SIGN-UP-URL" style="margin-top:16px;white-space:normal;text-align:left;min-height:48px;padding:10px 22px;line-height:1.2;color:var(--ink);background:#fff;border-color:#fff">Want to be part of our live studio audience? <span class="ar" aria-hidden="true">→</span></a> -->
       </div>
-      <img src="assets/images/tmfr-wrap.png" alt="Table Manners for Robots" style="width:100%;height:auto;transform:rotate(-2deg)">
+      <img src="assets/images/tmfr-wrap.webp" width="1247" height="1087" loading="lazy" alt="Table Manners for Robots" style="width:100%;height:auto;transform:rotate(-2deg)">
     </div>
   </div>
 
@@ -351,15 +352,11 @@
           <li><a href="articles/category/personal-excellence/">Personal excellence <span>3</span></a></li>
           <li><a href="articles/category/uncategorized/">Uncategorized <span>2</span></a></li>
         </ul></div>
-        <form class="box drk form" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+        <div class="box drk form">
           <h3>Stay connected with news and <span class="or">updates!</span></h3>
-          <div class="fl"><label for="s-name">Name *</label><input id="s-name" type="text" required></div>
-          <div class="fl"><label for="s-email">Email *</label><input id="s-email" type="email" required></div>
-          <div class="fl"><label for="s-job">Job title *</label><input id="s-job" type="text" required></div>
-          <div class="fl"><label for="s-co">Company name *</label><input id="s-co" type="text" required></div>
-          <label class="chk"><input type="checkbox" required> By ticking this box, you consent to receiving electronic communication, in accordance with applicable data privacy laws.</label>
-          <button class="btn o" type="submit">Subscribe</button>
-        </form>
+          <p class="sub-t">Free content to help you monetise your passion, straight to your inbox.</p>
+          <a class="btn o" href="https://kerushan.com/sign-up-to-newsletter/" target="_blank" rel="noopener">Subscribe</a>
+        </div>
       </aside>
     </div>
   </section>
@@ -386,17 +383,17 @@
   </div>
   <section class="sec paper">
     <div class="w sheets">
-      <a class="sheet" href="https://kerushan.com/achieve-peak-productivity-with-ai/" target="_blank" rel="noopener" data-form="620"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2024/07/AI-For-Business-Leaders_Email-Banner-No-Button_650pxW-x-300pxH.png" alt="" loading="lazy"><span class="sheet-ty">Guide</span><h3>Discover How AI Can Transform Your Day-to-Day Operations</h3><span class="sheet-go">Download →</span></div></a>
-      <a class="sheet" href="https://kerushan.com/ai-for-startups-automating-repetitive-tasks/" target="_blank" rel="noopener" data-form="575"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2024/05/Email-Banner-No-Button.png" alt="" loading="lazy"><span class="sheet-ty">Guide</span><h3>AI for Startups: Quick wins for South African startups</h3><span class="sheet-go">Download →</span></div></a>
-      <a class="sheet" href="https://kerushan.com/complete-google-chrome-shortcuts/" target="_blank" rel="noopener" data-form="102"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2021/05/Google_Chrome_Shortcuts_Cheatsheet.jpg" alt="" loading="lazy"><span class="sheet-ty">Cheatsheet</span><h3>The complete Google Chrome Shortcuts cheatsheet</h3><span class="sheet-go">Download →</span></div></a>
-      <a class="sheet" href="https://kerushan.com/complete-cheatsheet-for-microsoft-office/" target="_blank" rel="noopener" data-form="100"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2021/05/Google_Chrome_Shortcuts_Cheatsheet-1.jpg" alt="" loading="lazy"><span class="sheet-ty">Cheatsheet</span><h3>Complete cheatsheet for Microsoft Office</h3><span class="sheet-go">Download →</span></div></a>
-      <a class="sheet" href="https://kerushan.com/ultimate-cheatsheet-for-microsoft-excel/" target="_blank" rel="noopener" data-form="106"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2021/05/Microsoft_Excel_cheatsheet-1.jpg" alt="" loading="lazy"><span class="sheet-ty">Cheatsheet</span><h3>Ultimate cheatsheet for Microsoft Excel</h3><span class="sheet-go">Download →</span></div></a>
-      <a class="sheet" href="https://kerushan.com/do-we-downsize-guide/" target="_blank" rel="noopener" data-form="108"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2021/05/Down_Size.png" alt="" loading="lazy"><span class="sheet-ty">Guide</span><h3>Do we downsize? Guide</h3><span class="sheet-go">Download →</span></div></a>
-      <a class="sheet" href="https://kerushan.com/complete-cheatsheet-for-microsoft-word/" target="_blank" rel="noopener" data-form="104"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2021/05/Microsoft_Word_Cheatsheet-1.jpg" alt="" loading="lazy"><span class="sheet-ty">Cheatsheet</span><h3>Complete cheatsheet for Microsoft Word</h3><span class="sheet-go">Download →</span></div></a>
-      <a class="sheet" href="https://kerushan.com/the-complete-guide-to-online-meeting-etiquette/" target="_blank" rel="noopener" data-form="110"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2021/05/Meeting_Etiquette.jpg" alt="" loading="lazy"><span class="sheet-ty">Guide</span><h3>The Complete Guide to Online Meeting Etiquette</h3><span class="sheet-go">Download →</span></div></a>
-      <a class="sheet" href="https://kerushan.com/free-personal-transformation-board/" target="_blank" rel="noopener" data-form="112"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2021/05/Personal_Transformation_Board-1.jpg" alt="" loading="lazy"><span class="sheet-ty">Guide</span><h3>Free Personal Transformation Board</h3><span class="sheet-go">Download →</span></div></a>
-      <a class="sheet" href="https://kerushan.com/the-effectiveness-of-remote-work-infographic/" target="_blank" rel="noopener" data-form="114"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2021/05/Remote_Work.jpg" alt="" loading="lazy"><span class="sheet-ty">Infographic</span><h3>The effectiveness of remote work Infographic</h3><span class="sheet-go">Download →</span></div></a>
-      <a class="sheet" href="https://kerushan.com/challenges-in-modern-workplace-infographic/" target="_blank" rel="noopener" data-form="116"><div class="sheet-s"><img src="https://kerushan.com/wp-content/uploads/2021/05/Modern_Workplace.jpg" alt="" loading="lazy"><span class="sheet-ty">Infographic</span><h3>Challenges in Modern WorkPlace Infographic</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/achieve-peak-productivity-with-ai/" target="_blank" rel="noopener" data-form="620"><div class="sheet-s"><img src="assets/images/resources/ai-for-business-leaders.webp" alt="" loading="lazy"><span class="sheet-ty">Guide</span><h3>Discover How AI Can Transform Your Day-to-Day Operations</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/ai-for-startups-automating-repetitive-tasks/" target="_blank" rel="noopener" data-form="575"><div class="sheet-s"><img src="assets/images/resources/ai-for-startups.webp" alt="" loading="lazy"><span class="sheet-ty">Guide</span><h3>AI for Startups: Quick wins for South African startups</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/complete-google-chrome-shortcuts/" target="_blank" rel="noopener" data-form="102"><div class="sheet-s"><img src="assets/images/resources/google-chrome-shortcuts-cheatsheet.webp" alt="" loading="lazy"><span class="sheet-ty">Cheatsheet</span><h3>The complete Google Chrome Shortcuts cheatsheet</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/complete-cheatsheet-for-microsoft-office/" target="_blank" rel="noopener" data-form="100"><div class="sheet-s"><img src="assets/images/resources/google-chrome-shortcuts-cheatsheet-1.webp" alt="" loading="lazy"><span class="sheet-ty">Cheatsheet</span><h3>Complete cheatsheet for Microsoft Office</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/ultimate-cheatsheet-for-microsoft-excel/" target="_blank" rel="noopener" data-form="106"><div class="sheet-s"><img src="assets/images/resources/microsoft-excel-cheatsheet-1.webp" alt="" loading="lazy"><span class="sheet-ty">Cheatsheet</span><h3>Ultimate cheatsheet for Microsoft Excel</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/do-we-downsize-guide/" target="_blank" rel="noopener" data-form="108"><div class="sheet-s"><img src="assets/images/resources/down-size.webp" alt="" loading="lazy"><span class="sheet-ty">Guide</span><h3>Do we downsize? Guide</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/complete-cheatsheet-for-microsoft-word/" target="_blank" rel="noopener" data-form="104"><div class="sheet-s"><img src="assets/images/resources/microsoft-word-cheatsheet-1.webp" alt="" loading="lazy"><span class="sheet-ty">Cheatsheet</span><h3>Complete cheatsheet for Microsoft Word</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/the-complete-guide-to-online-meeting-etiquette/" target="_blank" rel="noopener" data-form="110"><div class="sheet-s"><img src="assets/images/resources/meeting-etiquette.webp" alt="" loading="lazy"><span class="sheet-ty">Guide</span><h3>The Complete Guide to Online Meeting Etiquette</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/free-personal-transformation-board/" target="_blank" rel="noopener" data-form="112"><div class="sheet-s"><img src="assets/images/resources/personal-transformation-board-1.webp" alt="" loading="lazy"><span class="sheet-ty">Guide</span><h3>Free Personal Transformation Board</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/the-effectiveness-of-remote-work-infographic/" target="_blank" rel="noopener" data-form="114"><div class="sheet-s"><img src="assets/images/resources/remote-work.webp" alt="" loading="lazy"><span class="sheet-ty">Infographic</span><h3>The effectiveness of remote work Infographic</h3><span class="sheet-go">Download →</span></div></a>
+      <a class="sheet" href="https://kerushan.com/challenges-in-modern-workplace-infographic/" target="_blank" rel="noopener" data-form="116"><div class="sheet-s"><img src="assets/images/resources/modern-workplace.webp" alt="" loading="lazy"><span class="sheet-ty">Infographic</span><h3>Challenges in Modern WorkPlace Infographic</h3><span class="sheet-go">Download →</span></div></a>
     </div>
   </section>
   <!-- NEWSLETTER (torn band, same as home) -->
@@ -501,7 +498,7 @@
           <div class="cg-in"><label for="cg-phone">Phone</label><input id="cg-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
         </div>
         <label class="cg-cons"><input type="checkbox" name="consent" required> By ticking this box, you consent to receiving electronic communication, in accordance with applicable data privacy laws.*</label>
-        <label class="cg-cons"><input type="checkbox" name="marketing"> By ticking this box, you consent to receive direct marketing of goods or services by the Responsible Party by means of electronic communication. Your information will be used in accordance with applicable data privacy laws, our internal policies and our privacy policy.</label>
+        <label class="cg-cons"><input type="checkbox" name="marketing"> <span>By ticking this box, you consent to receive direct marketing of goods or services by the Responsible Party by means of electronic communication. Your information will be used in accordance with applicable data privacy laws, our internal policies and our <a href="https://kerushan.com/privacy-policy-2/" target="_blank" rel="noopener">privacy policy</a>.</span></label>
         <p class="cg-err" data-err aria-live="assertive"></p>
         <button class="cg-go" type="submit">Confirm booking <span aria-hidden="true">→</span></button>
       </form>
@@ -543,7 +540,7 @@
             <h1 class="hx"><span class="l">Age of</span><span class="l">Agency</span><span class="l or">Rise with AI</span></h1>
             <a class="btn o" href="book/#buy" style="margin-top:36px">Get the book <span class="ar" aria-hidden="true">↓</span></a>
           </div>
-          <img src="https://kerushan.com/wp-content/uploads/2023/09/Book-mockup-080923-v2.png" alt="Age of Agency: Rise with AI — book mockup">
+          <img src="assets/images/book-mockup.webp" width="1200" height="943" fetchpriority="high" alt="Age of Agency: Rise with AI — book mockup">
         </div>
       </div>
     </div>
@@ -585,16 +582,16 @@
     <div><h4>Follow</h4><div class="l"><a href="https://www.facebook.com/KerushanG" target="_blank" rel="noopener">Facebook</a><a href="https://twitter.com/kerushan" target="_blank" rel="noopener">X (Twitter)</a><a href="https://youtube.com/channel/UCZ2MkeNrtD__Cet1w_g1ZwA" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/kerushang/" target="_blank" rel="noopener">Instagram</a><a href="https://www.pinterest.com/kerushangovende/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.linkedin.com/in/kerushan/" target="_blank" rel="noopener">LinkedIn</a></div></div>
     <div class="nlcol"><h4>Newsletter</h4><p class="nlt">Free content to help you monetise your passion.</p><a class="btn o" href="https://kerushan.com/sign-up-to-newsletter/" target="_blank" rel="noopener">Sign up now</a></div>
   </div>
-  <p class="bot">Copyright 2026 | All Rights Reserved · <a href="https://blacfox.com/" target="_blank" rel="noopener">Designed and developed by Blacfox</a> · <a href="https://kerushan.com/privacy-policy-2/" target="_blank" rel="noopener">Privacy Policy</a></p>
+  <p class="bot">© 2026 Kerushan Govender. All rights reserved. · <a href="https://blacfox.com/" target="_blank" rel="noopener">Designed and developed by Blacfox</a> · <a href="https://kerushan.com/privacy-policy-2/" target="_blank" rel="noopener">Privacy Policy</a></p>
 </footer>
 
 <script src="js/router.js?v=1"></script>
 <script src="js/blog-posts.js?v=2"></script>
-<script src="js/meta.js?v=1"></script>
-<script src="js/main.js?v=25"></script>
-<script src="js/blog.js?v=4"></script>
+<script src="js/meta.js?v=2"></script>
+<script src="js/main.js?v=26"></script>
+<script src="js/blog.js?v=5"></script>
 <script src="js/show.js?v=2"></script>
-<script src="js/resources.js?v=4"></script>
+<script src="js/resources.js?v=5"></script>
 <script src="js/pageanim.js?v=3"></script>
 <script src="js/anim.js?v=17"></script>
 <script src="js/chat.js?v=26"></script>

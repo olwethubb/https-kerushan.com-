@@ -47,7 +47,17 @@
   function close(){if(!m.classList.contains('on'))return;m.classList.remove('on');m.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus()}
   cards.forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(a)})});
   m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.rm-x'))close()});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+  document.addEventListener('keydown',function(e){
+    if(!m.classList.contains('on'))return;
+    if(e.key==='Escape'){close();return}
+    if(e.key!=='Tab')return;
+    // keep keyboard focus inside the pop-up while it is open
+    var f=[].filter.call(m.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])'),function(el){return !el.disabled&&el.offsetParent!==null});
+    if(!f.length)return;
+    var first=f[0],lastEl=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===first||!m.contains(document.activeElement))){e.preventDefault();lastEl.focus()}
+    else if(!e.shiftKey&&(document.activeElement===lastEl||!m.contains(document.activeElement))){e.preventDefault();first.focus()}
+  });
   window.addEventListener('kg:route',close);
 })();
 

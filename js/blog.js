@@ -23,6 +23,9 @@
     s+=pg<pages?'<a class="nx" href="'+link(base,pg+1)+'">Next →</a>':'<span class="nx off" aria-hidden="true">Next →</span>';
     return s+'</nav>';
   }
+  /* the page heading is "Articles" on lists; on a post the post title is the <h1> instead */
+  var hx=document.querySelector('#p-articles .kgh-t .hx');
+  function heroTag(t){if(!hx||hx.tagName===t)return;var n=document.createElement(t);n.className=hx.className;n.innerHTML=hx.innerHTML;[].forEach.call(hx.attributes,function(a){if(a.name!=='class')n.setAttribute(a.name,a.value)});hx.replaceWith(n);hx=n}
   function toContent(){setTimeout(function(){window.scrollTo(0,Math.max(0,sec.getBoundingClientRect().top+window.scrollY-90))},0)}
 
   /* search box above the cards (list views only) */
@@ -41,7 +44,7 @@
   qClr.addEventListener('click',function(){qIn.value='';setQ('');if(last)list(last.items,1,last.base,last.label,false);qIn.focus()});
 
   function list(items,pg,base,label,scroll){
-    last={items:items,base:base,label:label};
+    last={items:items,base:base,label:label};heroTag('H1');
     var q=qIn.value.trim(),ql=q.toLowerCase();
     bar.hidden=false;qClr.hidden=!q;
     if(q){
@@ -60,10 +63,10 @@
     if(scroll)toContent();
   }
   function post(p){
-    bar.hidden=true;
+    bar.hidden=true;heroTag('P');
     host.innerHTML='<a class="bback" href="articles/">← All articles</a>'+
       '<article class="bpost"><p class="meta"><a class="cat" href="articles/category/'+slug(p.cats[0])+'/">'+esc(p.cats[0])+'</a> · '+fd(p.date)+'</p>'+
-      '<h2 class="bt">'+esc(p.title)+'</h2><img class="bhero" src="'+p.img+'" alt=""><div class="body">'+p.html+'</div></article>'+
+      '<h1 class="bt">'+esc(p.title)+'</h1><img class="bhero" src="'+p.img+'" alt=""><div class="body">'+p.html+'</div></article>'+
       '<a class="bback" href="articles/">← All articles</a>';
     toContent();
   }

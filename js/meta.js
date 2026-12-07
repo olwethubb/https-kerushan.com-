@@ -4,7 +4,7 @@
 (function(w){
   var SITE='Kerushan.com';
   var PAGES={
-    home:{t:SITE,d:'Kerushan Govender: author of Age of Agency: Rise with AI, host of Table Manners for Robots and international speaker.'},
+    home:{t:'Kerushan Govender — AI speaker and author of Age of Agency',d:'Kerushan Govender: author of Age of Agency: Rise with AI, host of Table Manners for Robots and international speaker.'},
     show:{t:'Online Show',d:'Table Manners for Robots: a fun, engaging show about tech in the workplace, hosted by tech enthusiast and Microsoft veteran Kerushan Govender. Watch every episode.'},
     articles:{t:'Articles',d:'Articles by Kerushan Govender on AI, leadership, digitalisation, marketing and personal excellence.'},
     resources:{t:'Free Resources',d:'Free guides, cheatsheets and infographics from Kerushan Govender: AI for business, Microsoft Office, Excel, Word, Chrome shortcuts and more.'},
@@ -15,7 +15,7 @@
   };
   function slug(s){return s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
   function cut(s){s=String(s).replace(/\s+/g,' ').trim();if(s.length<=160)return s;s=s.slice(0,157);return s.slice(0,s.lastIndexOf(' ')).replace(/[,;:.]$/,'')+'…'}
-  function full(t){return t===SITE?SITE:t+' — '+SITE}
+  function full(t){return t===SITE||t===PAGES.home.t?t:t+' — '+SITE}
   /* route: 'home', 'show', 'articles/<slug>', 'articles/category/<cat>', 'articles/page/2' ... */
   function info(route){
     var parts=String(route||'home').split('/'),pg=PAGES[parts[0]]?parts[0]:'home',P=w.KG_POSTS||[];

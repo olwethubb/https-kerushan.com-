@@ -869,3 +869,12 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .bpager button:hover{background:var(--ink);color:#fff}
 .rpager{margin-top:56px}
 @media (max-width:420px){.bpager button{min-width:40px;height:40px;padding:0 13px;font-size:14px}}
+
+/* QA fixes */
+.side .box.drk .sub-t{margin:0;font-size:14px;line-height:1.55;color:rgba(255,255,255,.82)}
+.skip{position:fixed;left:16px;top:-60px;z-index:10000;padding:12px 20px;border-radius:30px;background:var(--or);color:#fff;font-weight:700;font-size:14px;text-decoration:none;transition:top .15s}
+.skip:focus{top:16px}
+.cg-cons a{color:inherit;text-decoration:underline}
+#main:focus{outline:none}
+.phead p.hx{margin:22px 0 0}
+.page:focus{outline:none}
