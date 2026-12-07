@@ -25,30 +25,25 @@
   }
   function toContent(){setTimeout(function(){window.scrollTo(0,Math.max(0,sec.getBoundingClientRect().top+window.scrollY-90))},0)}
 
-  /* search box + topic pills above the cards (list views only) */
+  /* search box above the cards (list views only) */
   var counts={},order=[];
   P.forEach(function(p){p.text=(p.title+' '+p.excerpt+' '+p.cats.join(' ')+' '+p.html.replace(/<[^>]+>/g,' ')).toLowerCase();
     p.cats.forEach(function(c){if(!counts[c]){counts[c]=0;order.push(c)}counts[c]++})});
   order.sort(function(a,b){return a.localeCompare(b)});
   var bar=document.createElement('div');bar.className='bbar';
   bar.innerHTML='<div class="bsearch" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'+
-    '<input type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><button class="bclr" type="button" aria-label="Clear search" hidden>✕</button></div>'+
-    '<nav class="btopics" aria-label="Topics"><a href="articles/" data-t="">All <span>'+P.length+'</span></a>'+
-    order.map(function(c){return '<a href="articles/category/'+slug(c)+'/" data-t="'+slug(c)+'">'+esc(c)+' <span>'+counts[c]+'</span></a>'}).join('')+'</nav>';
+    '<input type="search" placeholder="Search articles" aria-label="Search articles" autocomplete="off"><button class="bclr" type="button" aria-label="Clear search" hidden>✕</button></div>';
   host.parentNode.insertBefore(bar,host);
   var qIn=bar.querySelector('input'),qClr=bar.querySelector('.bclr'),last=null;
   function getQ(){return (new URLSearchParams(location.search).get('q')||'').trim()}
   function setQ(q){var u=new URL(location.href);if(q)u.searchParams.set('q',q);else u.searchParams.delete('q');history.replaceState(history.state,'',u.href)}
-  function topicLinks(cur,q){bar.querySelectorAll('.btopics a').forEach(function(a){
-    var on=a.dataset.t===cur;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
-    a.href=(a.dataset.t?'articles/category/'+a.dataset.t+'/':'articles/')+(q?'?q='+encodeURIComponent(q):'')})}
   qIn.addEventListener('input',function(){var q=qIn.value.trim();setQ(q);if(last)list(last.items,1,last.base,last.label,false)});
   qClr.addEventListener('click',function(){qIn.value='';setQ('');if(last)list(last.items,1,last.base,last.label,false);qIn.focus()});
 
   function list(items,pg,base,label,scroll){
     last={items:items,base:base,label:label};
     var q=qIn.value.trim(),ql=q.toLowerCase();
-    bar.hidden=false;qClr.hidden=!q;topicLinks(label?slug(label):'',q);
+    bar.hidden=false;qClr.hidden=!q;
     if(q){
       // each word must start a word in the article ("ai" finds "AI", not "said")
       var words=ql.split(/\s+/).map(function(w){return new RegExp('(^|[^a-z0-9])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))}),
@@ -60,7 +55,8 @@
       return;
     }
     var pages=Math.max(1,Math.ceil(items.length/PER));pg=Math.min(Math.max(1,pg),pages);
-    host.innerHTML='<div class="bgrid">'+items.slice((pg-1)*PER,pg*PER).map(card).join('')+'</div>'+pager(pg,pages,base);
+    host.innerHTML=(label?'<p class="bfilter">Category: <b>'+esc(label)+'</b><a href="articles/">Show all articles</a></p>':'')+
+      '<div class="bgrid">'+items.slice((pg-1)*PER,pg*PER).map(card).join('')+'</div>'+pager(pg,pages,base);
     if(scroll)toContent();
   }
   function post(p){
