@@ -1,7 +1,10 @@
-/* Free resources: each card opens its own ActiveCampaign download form in a pop-up
-   (the same form the old kerushan.com page used), instead of leaving the site. */
+/* ActiveCampaign forms in a pop-up, instead of sending people to the old kerushan.com pages:
+   - Free resources: each card opens its own download form (data-form = AC form id).
+   - Newsletter: every "Sign up now" / "Subscribe" link to kerushan.com/sign-up-to-newsletter/
+     opens AC form 120, the same form that page uses. */
 (function(){
-  var cards=document.querySelectorAll('#p-resources .sheet[data-form]');if(!cards.length)return;
+  var cards=document.querySelectorAll('#p-resources .sheet[data-form]');
+  var NL={id:'120',type:'Newsletter',title:'Stay connected with news and updates!',note:'Free content to help you monetise your passion, straight to your inbox.'};
   var AC='https://mail.blacfox.com/f/embed.php?id=';
 
   /* ActiveCampaign embeds and the Coffee & Goals form all use the same global callbacks
@@ -14,7 +17,7 @@
 
   var m=document.createElement('div');m.className='rm';m.setAttribute('aria-hidden','true');
   m.innerHTML='<div class="rm-b" role="dialog" aria-modal="true" aria-labelledby="rm-t"><button class="rm-x" type="button" aria-label="Close">✕</button>'+
-    '<div class="rm-l"><img class="rm-img" alt=""><span class="rm-ty"></span><h3 id="rm-t" class="rm-t"></h3><p class="rm-n">Fill in your details and it’s yours, free.</p></div>'+
+    '<div class="rm-l"><img class="rm-img" alt=""><span class="rm-ty"></span><h3 id="rm-t" class="rm-t"></h3><p class="rm-n"></p></div>'+
     '<div class="rm-f"><p class="rm-load">Loading the form…</p></div></div>';
   document.body.appendChild(m);
   var box=m.querySelector('.rm-f'),loading=m.querySelector('.rm-load'),forms={},last=null;
@@ -32,20 +35,34 @@
   var routers=[];function isRouter(f){return routers.indexOf(f)>-1}
   var _install=install;install=function(){_install();NAMES.forEach(function(n){routers.push(window[n])})};
 
-  function open(a){
-    var id=a.dataset.form,img=a.querySelector('img');
-    m.querySelector('.rm-img').src=img?img.src:'';
-    m.querySelector('.rm-ty').textContent=(a.querySelector('.sheet-ty')||{}).textContent||'';
-    m.querySelector('.rm-t').textContent=(a.querySelector('h3')||{}).textContent||'';
+  /* o: {id, img, type, title, note, href}; from: the element to return focus to */
+  function openForm(o,from){
+    var im=m.querySelector('.rm-img');im.hidden=!o.img;if(o.img)im.src=o.img;else im.removeAttribute('src');
+    m.classList.toggle('rm-noimg',!o.img);
+    m.querySelector('.rm-ty').textContent=o.type||'';
+    m.querySelector('.rm-t').textContent=o.title||'';
+    m.querySelector('.rm-n').textContent=o.note||'Fill in your details and it’s yours, free.';
     Object.keys(forms).forEach(function(k){forms[k].style.display='none'});
-    var f=load(id);f.dataset.href=a.href;f.style.display='';
+    var a=from,id=o.id;
+    var f=load(id);f.dataset.href=o.href||'';f.style.display='';
     loading.style.display=f.classList.contains('ready')?'none':'';
     if(!f.classList.contains('ready'))loading.textContent='Loading the form…';
     last=a;m.classList.add('on');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
     m.querySelector('.rm-x').focus();
   }
   function close(){if(!m.classList.contains('on'))return;m.classList.remove('on');m.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus()}
+  function open(a){var img=a.querySelector('img');
+    openForm({id:a.dataset.form,img:img?img.src:'',type:(a.querySelector('.sheet-ty')||{}).textContent,title:(a.querySelector('h3')||{}).textContent,href:a.href},a)}
   cards.forEach(function(a){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(a)})});
+  // newsletter links anywhere on the site (header, bands, footer, sidebar, inside articles)
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="kerushan.com/sign-up-to-newsletter"]');
+    if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+    e.preventDefault();
+    var mn=document.getElementById('mnav');if(mn&&mn.classList.contains('open'))document.querySelector('.burger').click();
+    openForm({id:NL.id,type:NL.type,title:NL.title,note:NL.note,href:a.href},a);
+  });
+  window.kgOpenForm=openForm;
   m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.rm-x'))close()});
   document.addEventListener('keydown',function(e){
     if(!m.classList.contains('on'))return;

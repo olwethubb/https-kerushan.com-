@@ -878,3 +878,7 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 #main:focus{outline:none}
 .phead p.hx{margin:22px 0 0}
 .page:focus{outline:none}
+.rm-noimg .rm-ty{margin-top:0}
+.rm-noimg .rm-img{display:none}
+.rm-noimg .rm-l{display:flex;flex-direction:column;justify-content:center}
+.rm-noimg .rm-t{padding-right:48px}
