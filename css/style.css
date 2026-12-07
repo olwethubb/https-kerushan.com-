@@ -930,15 +930,3 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .dpc-docs i{margin-top:8px;font-style:normal;font-weight:700;color:var(--or)}
 @media (max-width:760px){.dpc-docs{grid-template-columns:minmax(0,1fr)}}
 
-/* newsletter pop-up: the site's own email box for Kerushan's Substack (Make it rAIn) */
-.rm-ss{display:flex;flex-direction:column;justify-content:center;min-height:246px}
-.rm-ss-l{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:8px}
-.rm-ss-row{display:flex;gap:10px;flex-wrap:wrap}
-.rm-ss-row input{flex:1 1 220px;min-width:0;padding:12px 14px;border:2px solid rgba(20,10,7,.25);border-radius:6px;background:#F6F1E8;color:var(--ink);font:inherit;font-size:15px}
-.rm-ss-row input:focus{outline:none;border-color:var(--or)}
-.rm-ss-row button{padding:13px 28px;border:0;border-radius:30px;background:var(--or);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.rm-ss-row button:hover{background:var(--ink)}
-.rm-ss-row button:disabled{opacity:.7;cursor:wait}
-.rm-ss-err{margin:10px 0 0;font-size:13px;font-weight:600;color:#C0341D}
-.rm-ss-tos{margin:14px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted)}
-.rm-ss-tos a{color:var(--or-d)}
