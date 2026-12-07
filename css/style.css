@@ -397,6 +397,9 @@ fieldset{border:0;margin:0;padding:0}
 .shop:hover{background:var(--ink);color:#fff}
 .shop span{color:var(--or-d)}
 .shop:hover span{color:var(--or)}
+#buy .shop{border-color:#fff;background:#fff;box-shadow:0 10px 22px -10px rgba(20,10,7,.55)}
+#buy .shop span{color:var(--or)}
+#buy .shop:hover{border-color:var(--ink);background:var(--ink);color:#fff}
 
 /* ================= RESPONSIVE ================= */
 @media (max-width:899px){
