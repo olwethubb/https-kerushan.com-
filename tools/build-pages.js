@@ -61,7 +61,47 @@ function render(route, base) {
     .replace(/class="page on"/g, 'class="page"')
     .replace('class="page" id="p-' + m.page + '"', 'class="page on" id="p-' + m.page + '"');
   if (s === template && route !== 'home') throw new Error('nothing replaced for ' + route);
+  if (route === 'articles' || route.startsWith('articles/')) s = articlesHtml(s, route, m);
   return s;
+}
+
+/* Article pages: put the real text/cards in the HTML (same markup js/blog.js draws), so Google
+   reads them without running JavaScript. blog.js redraws the same thing when the page opens. */
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const fd = d => { const a = d.split('-'); return MONTHS[+a[1] - 1] + ' ' + (+a[2]) + ', ' + a[0]; };
+function articlesHtml(s, route, m) {
+  let inner;
+  if (m.post) {
+    const p = m.post;
+    inner = '<a class="bback" href="articles/">← All articles</a>' +
+      '<article class="bpost"><p class="meta"><a class="cat" href="articles/category/' + META.slug(p.cats[0]) + '/">' + esc(p.cats[0]) + '</a> · ' + fd(p.date) + '</p>' +
+      '<h1 class="bt">' + esc(p.title) + '</h1><img class="bhero" src="' + p.img + '" alt=""><div class="body">' + p.html + '</div></article>' +
+      '<a class="bback" href="articles/">← All articles</a>';
+    s = s.replace('<h1 class="hx">Articles</h1>', '<p class="hx">Articles</p>');
+  } else {
+    let parts = route.split('/').slice(1), items = POSTS, base = 'articles', label = '', pg = 1;
+    if (parts[0] === 'category') {
+      items = POSTS.filter(p => p.cats.some(c => META.slug(c) === parts[1]));
+      label = items[0].cats.find(c => META.slug(c) === parts[1]);
+      base = 'articles/category/' + parts[1]; parts = parts.slice(2);
+    }
+    if (parts[0] === 'page') pg = +parts[1];
+    const n = pages(items.length), link = i => base + (i > 1 ? '/page/' + i : '') + '/';
+    const card = p => '<a class="bcard" href="articles/' + p.slug + '/"><span class="im"><img src="' + p.img + '" alt="" loading="lazy"></span>' +
+      '<span class="tx"><span class="meta"><span class="cat">' + esc(p.cats[0]) + '</span> · ' + fd(p.date) + '</span>' +
+      '<span class="bt">' + esc(p.title) + '</span><span class="ex">' + esc(p.excerpt) + '</span></span></a>';
+    let pager = '';
+    if (n > 1) {
+      pager = '<nav class="bpager" aria-label="Pagination">' +
+        (pg > 1 ? '<a class="pv" href="' + link(pg - 1) + '">← Previous</a>' : '<span class="pv off" aria-hidden="true">← Previous</span>');
+      for (let i = 1; i <= n; i++) pager += i === pg ? '<span class="n on" aria-current="page">' + i + '</span>' : '<a class="n" href="' + link(i) + '" aria-label="Page ' + i + '">' + i + '</a>';
+      pager += (pg < n ? '<a class="nx" href="' + link(pg + 1) + '">Next →</a>' : '<span class="nx off" aria-hidden="true">Next →</span>') + '</nav>';
+    }
+    inner = (label ? '<p class="bfilter">Category: <b>' + esc(label) + '</b><a href="articles/">Show all articles</a></p>' : '') +
+      '<div class="bgrid">' + items.slice((pg - 1) * PER_PAGE, pg * PER_PAGE).map(card).join('') + '</div>' + pager;
+  }
+  if (!s.includes('<div id="blog"></div>')) throw new Error('no #blog for ' + route);
+  return s.replace('<div id="blog"></div>', () => '<div id="blog">' + inner + '</div>');
 }
 
 let n = 0;
