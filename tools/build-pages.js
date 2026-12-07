@@ -31,7 +31,10 @@ for (const c of cats) {
 for (const p of POSTS) routes.push('articles/' + p.slug);
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const urlOf = r => SITE + (r === 'home' ? '' : r + '/');
+// pages that keep their old kerushan.com address: page name -> address (same as PUB in js/router.js)
+const PUB = { show: 'online-show', resources: 'free-resources', coffee: 'coffee-and-goals', book: 'ageofagency' };
+const pub = r => { const p = r.split('/'); if (PUB[p[0]]) p[0] = PUB[p[0]]; return p.join('/'); };
+const urlOf = r => SITE + (r === 'home' ? '' : pub(r) + '/');
 const template = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 function render(route, base) {
@@ -64,11 +67,29 @@ function render(route, base) {
 let n = 0;
 for (const r of routes) {
   const depth = r === 'home' ? 0 : r.split('/').length;
-  const file = r === 'home' ? 'index.html' : r + '/index.html';
+  const file = r === 'home' ? 'index.html' : pub(r) + '/index.html';
   fs.mkdirSync(path.dirname(path.join(ROOT, file)), { recursive: true });
   fs.writeFileSync(path.join(ROOT, file), render(r, depth ? '../'.repeat(depth) : './'));
   n++;
 }
+// old addresses (old kerushan.com, and this site before the rename) forward to the new ones
+const MOVED = { show: 'show', resources: 'resources', coffee: 'coffee', book: 'book', blog: 'articles',
+  'coffee-and-goals-thank-you': 'thanks' };
+for (const c of cats) MOVED['category/' + META.slug(c)] = 'articles/category/' + META.slug(c);
+for (const p of POSTS) MOVED[p.slug] = 'articles/' + p.slug;
+let moved = 0;
+for (const [from, to] of Object.entries(MOVED)) {
+  const url = urlOf(to), rel = '../'.repeat(from.split('/').length) + pub(to) + '/';
+  fs.mkdirSync(path.join(ROOT, from), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, from, 'index.html'),
+    '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Page moved</title>' +
+    '<meta name="robots" content="noindex"><link rel="canonical" href="' + url + '">' +
+    '<script>location.replace(' + JSON.stringify(rel) + '+location.search+location.hash)</script>' +
+    '<meta http-equiv="refresh" content="0; url=' + rel + '">' +
+    '</head><body><p>This page has moved: <a href="' + rel + '">' + url + '</a></p></body></html>\n');
+  moved++;
+}
+
 // unknown addresses: GitHub Pages serves 404.html, which shows the home page
 fs.writeFileSync(path.join(ROOT, '404.html'), render('home', new URL(SITE).pathname)
   .replace('<!-- seo -->', '<!-- seo -->\n<meta name="robots" content="noindex">'));
@@ -81,4 +102,4 @@ fs.writeFileSync(path.join(ROOT, 'sitemap.xml'),
     return '  <url><loc>' + urlOf(r) + '</loc><lastmod>' + (p ? p.date : today) + '</lastmod></url>';
   }).join('\n') + '\n</urlset>\n');
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + SITE + 'sitemap.xml\n');
-console.log('Wrote ' + n + ' pages, 404.html, sitemap.xml and robots.txt for ' + SITE);
+console.log('Wrote ' + n + ' pages, ' + moved + ' forwarding pages, 404.html, sitemap.xml and robots.txt for ' + SITE);

@@ -1,7 +1,7 @@
 ﻿/* "Ask K" chatbot: same menu and answers as the bot on the old kerushan.com */
 (function(){
   var R={
-    "Age of Agency":['Learn how human decision-making and AI intersect.',[['📖 Explore the Book','book/']]],
+    "Age of Agency":['Learn how human decision-making and AI intersect.',[['📖 Explore the Book','ageofagency/']]],
     "AI for Leaders":['A tailored 8-module course for executives.',[['🎓 AI for Leaders Course','https://blacfox.academy/']]],
     "AI Board Briefing":['Kerushan helps boards understand AI.',[['🧠 AI Board Briefing','ai-briefing-for-boards/']]],
     "Table Manners for Robots":['Hosted by Kerushan: tech and the workplace, with a bit of fun.',[['🍎 Apple Podcasts','https://podcasts.apple.com/za/podcast/table-manners-for-robots/id1521097656'],['🎵 Spotify','https://open.spotify.com/show/41PK5mNEBDmkDav0PpSSj1']]],
