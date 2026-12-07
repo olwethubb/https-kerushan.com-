@@ -50,3 +50,26 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   window.addEventListener('kg:route',close);
 })();
+
+/* Free resources: 6 guides per page, with the same pill pagination as Articles */
+(function(){
+  var grid=document.querySelector('#p-resources .sheets');if(!grid)return;
+  var cards=[].slice.call(grid.querySelectorAll('.sheet')),PER=6,pages=Math.ceil(cards.length/PER),cur=1;
+  if(pages<2)return;
+  var wrap=document.createElement('div');wrap.className='w';
+  var nav=document.createElement('nav');nav.className='bpager rpager';nav.setAttribute('aria-label','Guide pages');
+  wrap.appendChild(nav);grid.parentNode.insertBefore(wrap,grid.nextSibling);
+  function btn(cls,label,to,aria){return '<button type="button" class="'+cls+'" data-to="'+to+'"'+(aria?' aria-label="'+aria+'"':'')+'>'+label+'</button>'}
+  function show(pg,scroll){
+    cur=Math.min(Math.max(1,pg),pages);
+    cards.forEach(function(c,i){c.style.display=(i>=(cur-1)*PER&&i<cur*PER)?'':'none'});
+    var s=cur>1?btn('pv','← Previous',cur-1):'<span class="pv off" aria-hidden="true">← Previous</span>';
+    for(var i=1;i<=pages;i++)s+=i===cur?'<span class="n on" aria-current="page">'+i+'</span>':btn('n',i,i,'Page '+i);
+    s+=cur<pages?btn('nx','Next →',cur+1):'<span class="nx off" aria-hidden="true">Next →</span>';
+    nav.innerHTML=s;
+    if(scroll)window.scrollTo(0,Math.max(0,grid.getBoundingClientRect().top+window.scrollY-120));
+  }
+  nav.addEventListener('click',function(e){var b=e.target.closest('button[data-to]');if(b)show(+b.dataset.to,true)});
+  window.addEventListener('kg:route',function(){if(window.kgRoute()==='resources')show(1,false)});
+  show(1,false);
+})();

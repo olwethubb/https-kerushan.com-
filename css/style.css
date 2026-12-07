@@ -863,3 +863,9 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .bcount{margin:0 0 18px;font-size:14px;font-weight:600;color:var(--ink)}
 .bnone{margin:0;padding:44px 24px;border:2px dashed rgba(20,10,7,.3);border-radius:14px;text-align:center;font-weight:600;color:var(--ink)}
 .bnone-x{display:inline-block;margin-left:8px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--or);text-decoration:underline;cursor:pointer}
+
+/* Free resources: page buttons (same look as the Articles pager) */
+.bpager button{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 18px;border:2px solid var(--ink);border-radius:30px;background:none;font:inherit;font-weight:700;font-size:15px;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.bpager button:hover{background:var(--ink);color:#fff}
+.rpager{margin-top:56px}
+@media (max-width:420px){.bpager button{min-width:40px;height:40px;padding:0 13px;font-size:14px}}
