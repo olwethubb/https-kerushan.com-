@@ -30,11 +30,17 @@
     s.onload=function(){var h={};NAMES.forEach(function(n){if(window[n]!==undefined&&!isRouter(window[n]))h[n]=window[n]});byId[String(id)]=h;
       // AC replies with the form's hidden "u" code (e.g. 6B16814C21924), not the form id
       var u=holder.querySelector('input[name="u"]');if(u&&u.value)byId[String(u.value)]=h;
-      install();holder.classList.add('ready');if(holder.parentNode&&holder.style.display!=='none')loading.style.display='none'};
+      hints(holder);install();holder.classList.add('ready');if(holder.parentNode&&holder.style.display!=='none')loading.style.display='none'};
     s.onerror=function(){loading.innerHTML='The form didn’t load. <a href="'+holder.dataset.href+'" target="_blank" rel="noopener">Open it on its own page</a>.'};
     document.body.appendChild(s);
     return holder;
   }
+  /* some AC forms (e.g. the newsletter, 120) have no hint text in their boxes: use the same wording as the guide forms */
+  var HINT={'name':'Type your name','email':'Type your email','job title':'Type your job title','company name':'Type company name'};
+  function hints(root){[].forEach.call(root.querySelectorAll('input[type=text],input[type=email],input[type=tel],textarea'),function(el){
+    if(el.getAttribute('placeholder'))return;
+    var l=el.id&&root.querySelector('label[for="'+el.id.replace(/["\\]/g,'\\$&')+'"]'),t=l?l.textContent.replace(/\*/g,'').trim().toLowerCase():'';
+    if(t)el.setAttribute('placeholder',HINT[t]||'Type your '+t)})}
   var routers=[];function isRouter(f){return routers.indexOf(f)>-1}
   var _install=install;install=function(){_install();NAMES.forEach(function(n){routers.push(window[n])})};
 
