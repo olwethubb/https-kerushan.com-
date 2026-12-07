@@ -847,3 +847,25 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 /* Show, Articles, About: orange newsletter band, orange text turned black (home keeps its dark texture) */
 .page:not(#p-home) .nl .bg{background:#F04E12 var(--img-or2) center/cover}
 .page:not(#p-home) .nl .or,.page:not(#p-home) .nl .eb{color:var(--ink)}
+
+/* Articles: search box + topic pills above the cards */
+.bbar{display:flex;flex-direction:column;gap:16px;margin:0 0 30px}
+.bbar[hidden]{display:none}
+.bsearch{position:relative;display:flex;align-items:center}
+.bsearch svg{position:absolute;left:18px;width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;pointer-events:none}
+.bsearch input{width:100%;height:54px;padding:0 54px 0 50px;border:2px solid var(--ink);border-radius:30px;background:rgba(255,255,255,.6);font:inherit;font-size:15px;font-weight:600;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+.bsearch input::placeholder{color:rgba(20,10,7,.5);font-weight:500}
+.bsearch input:focus{border-color:var(--or);box-shadow:0 0 0 4px rgba(255,72,0,.15)}
+.bsearch input::-webkit-search-cancel-button{display:none}
+.bclr{position:absolute;right:10px;width:34px;height:34px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;cursor:pointer}
+.bclr:hover{background:var(--or)}
+.bclr[hidden]{display:none}
+.btopics{display:flex;flex-wrap:wrap;gap:8px}
+.btopics a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 16px;border:2px solid var(--ink);border-radius:30px;font-size:13.5px;font-weight:700;line-height:1.2;color:var(--ink);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btopics a span{font-size:12px;font-weight:600;opacity:.55}
+.btopics a:hover{background:var(--ink);color:#fff}
+.btopics a.on{background:var(--or);border-color:var(--or);color:#fff}
+.btopics a.on span,.btopics a:hover span{opacity:.85}
+.bcount{margin:0 0 18px;font-size:14px;font-weight:600;color:var(--ink)}
+.bnone{margin:0;padding:44px 24px;border:2px dashed rgba(20,10,7,.3);border-radius:14px;text-align:center;font-weight:600;color:var(--ink)}
+.bnone-x{display:inline-block;margin-left:8px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--or);text-decoration:underline;cursor:pointer}
