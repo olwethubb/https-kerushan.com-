@@ -24,15 +24,15 @@ body:not(.at-home) .kc{display:none}
 .kc-opts{display:flex;flex-direction:column;gap:7px;margin-top:4px}
 .kc-op{text-align:left;font-size:13px;font-weight:600;color:#140A07;background:#F6F1E8;border:0;border-radius:16px;padding:12px 16px;cursor:pointer;opacity:0;translate:-14px 0;transition:opacity .35s,translate .35s,background .2s,color .2s}
 .kc-op.v{opacity:1;translate:none}
-.kc-op:hover,.kc-op:focus-visible{background:#D04000;color:#fff}
+.kc-op:hover,.kc-op:focus-visible{background:#FF4800;color:#fff}
 .kc-lk{display:inline-block;margin:10px 6px 0 0;font-size:12px;font-weight:700;color:#fff;background:#140A07;border-radius:20px;padding:8px 14px;text-decoration:none}
-.kc-lk:hover{background:#D04000}
+.kc-lk:hover{background:#FF4800}
 .kc-back{align-self:flex-start;margin-top:6px;background:none;border:0;font-size:12px;font-weight:600;color:#5E5248;text-decoration:underline;cursor:pointer;padding:0 4px}
 /* top-bar "Ask K" pill (phones and tablets, where the menu button shows) */
 .kc-nav{display:none}
 @media (max-width:1100px){
   .kc-launch{display:none}
-  .kc-nav{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:0;border-radius:22px;background:#D04000;color:#fff;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.06em;cursor:pointer;flex:none;white-space:nowrap}
+  .kc-nav{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:0;border-radius:22px;background:#FF4800;color:#fff;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.06em;cursor:pointer;flex:none;white-space:nowrap}
   .kc-nav svg{width:16px;height:16px}
   .kc-nav[aria-expanded="true"]{background:#fff;color:#140A07}
   body:not(.at-home) .kc-nav{display:none}
