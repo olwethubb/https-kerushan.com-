@@ -933,16 +933,15 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .kg-toast.on{opacity:1;transform:translate(-50%,0)}
 /* AI briefing for boards */
 .brd-sub{margin:22px 0 0;max-width:480px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;font-weight:500;color:#F1EBE3}
-/* AI briefing hero (design 3): giant headline, KG cutout standing on the torn edge (same method as the other page heroes) */
+/* AI briefing hero (design 3): standard page-title heading, KG cutout standing on the torn edge (same method as the other page heroes) */
 .kgh-x{--ar:1.443}
 .brd-hero .brd-sub{max-width:480px}
 .brd-hero .hx .l{display:block}
 @media (min-width:901px){
-  .kgh-x{--ph:clamp(360px,33vw,480px);padding-top:clamp(64px,6vw,100px);min-height:calc(var(--ph) + var(--t) * 40 + clamp(35px,3.5vw,65px))}
-  .kgh-x .bg .kg-cut{height:var(--ph)}
-  /* the headline fills the space beside the photo (its longest line is ~6.3em wide) */
-  .kgh-x .kgh-t{max-width:calc(100% - var(--ph) / 1.443 - 40px);container-type:inline-size}
-  .kgh-x h1.hx{font-size:min(max(52px, calc(100 * var(--p))), 15.5cqw)}
+  .kgh-x{--ph:clamp(360px,33vw,480px);--ptop:clamp(64px,6vw,100px);padding-top:var(--ptop);min-height:calc(var(--ph) + var(--t) * 40 + clamp(35px,3.5vw,65px))}
+  /* the top of the photo (top of the head) is level with the top of the eyebrow letters; its bottom stays on the torn edge */
+  .kgh-x .bg .kg-cut{top:calc(var(--ptop) + var(--fs-eyebrow) * .15);bottom:auto;height:calc(100% - var(--ptop) - var(--fs-eyebrow) * .15 - var(--t) * 40)}
+  .kgh-x .kgh-t{max-width:calc(100% - var(--ph) / 1.443 - 40px)}
 }
 @media (max-width:900px){
   .kgh-x .kgh-art{width:min(70%,300px)}
