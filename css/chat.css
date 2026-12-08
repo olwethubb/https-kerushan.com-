@@ -69,3 +69,7 @@ body:not(.at-home) .kc{display:none}
   .kc-nav svg{display:none}
 }
 @media (prefers-reduced-motion:reduce){.kc-win,.kc-op,.kc-launch,.kc-launch::before,.kc-launch::after,.kc-launch span{transition:none!important;animation:none!important}.kc-op{opacity:1;translate:none}}
+/* sticker-style emoji icons */
+.kc-op i,.kc-ic{background:none;font-size:26px;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 4px 4px rgba(20,10,7,.35));rotate:-8deg}
+.kc-op:nth-child(even) i{rotate:7deg}
+.kc-ic{font-size:42px}
