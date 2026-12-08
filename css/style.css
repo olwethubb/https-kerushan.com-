@@ -80,12 +80,12 @@ h1.hx{font-size:max(38px, calc(73 * var(--p)))} /* page titles keep their origin
 .hd{position:sticky;top:0;z-index:50;height:84px;background:var(--dark);transition:background .3s,box-shadow .3s}
 body.at-home .hd{background:transparent}
 body.at-home.scrolled .hd,body.menu-open .hd{background:rgba(20,10,7,.97);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
-/* inner pages (not the orange-header ones): the nav is see-through at the top, so the page header runs up behind it; solid once you scroll */
-body:has(.page.on>.phead:not(.or):first-child) .hd{background:transparent}
-body:has(.page.on>.phead:not(.or):first-child).scrolled .hd,body.menu-open .hd{background:rgba(20,10,7,.97);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
-.page>.phead:not(.or):first-child>.layers{top:-84px}
-/* thin orange line under the nav bar, always on */
-.hd::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--or);pointer-events:none}
+/* Articles, Free resources, About (pages in the nav, not the orange-header ones): the nav is see-through at the top, so the page header runs up behind it; solid once you scroll */
+body:has(.page.on:is(#p-articles,#p-resources,#p-about)>.phead:not(.or):first-child) .hd{background:transparent}
+body:has(.page.on:is(#p-articles,#p-resources,#p-about)>.phead:not(.or):first-child).scrolled .hd,body.menu-open .hd{background:rgba(20,10,7,.97);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
+.page:is(#p-articles,#p-resources,#p-about)>.phead:not(.or):first-child>.layers{top:-84px}
+/* thin orange line under the nav bar, only on the pages in the nav */
+body:has(.page.on:is(#p-home,#p-show,#p-articles,#p-resources,#p-about,#p-coffee)) .hd::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--or);pointer-events:none}
 .hd-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;height:84px;padding:0 max(20px, calc(60 * var(--p))) 0 max(20px, calc(60 * var(--p)))}
 .logo{display:flex;align-items:center}
 .logo img{height:46px;width:auto;object-fit:contain;object-position:left center}
