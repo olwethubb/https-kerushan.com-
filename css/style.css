@@ -942,6 +942,8 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
   .brd-circ{position:static;display:block;width:240px;margin:36px auto calc(-1 * (var(--t) * 120 + clamp(40px,5vw,72px)) - 30px)}
   .brd-hero+.sec{padding-top:calc(var(--t) * 100 + 96px)}
 }
+/* Why Kerushan + testimonials share one paper background, so there is no seam between them */
+.brd-pp .hx{color:#000}
 .brd-int{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(32px,5vw,70px);align-items:start}
 .brd-int .lede{max-width:none}
 .brd-big{margin:0;font-size:clamp(28px,3vw,44px);line-height:1.15;font-weight:900;text-transform:uppercase;color:var(--ink)}
