@@ -16,7 +16,6 @@
     '<div class="kc-win" id="kc-win" role="dialog" aria-label="Ask K chat">'+
       '<div class="kc-head"><span class="kc-av" aria-hidden="true">K</span>'+
       '<div class="kc-tt"><h3>Hi, I’m K.</h3><small>Kerushan’s assistant</small></div>'+
-      '<button class="kc-rf" title="Restart chat" aria-label="Restart chat">⟳</button>'+
       '<button class="kc-x" aria-label="Close chat">✕</button></div>'+
       '<div class="kc-msgs" aria-live="polite"></div>'+
     '</div>'+
@@ -78,7 +77,6 @@
   if(burger)burger.addEventListener('click',close);
   root.querySelector('.kc-x').onclick=close;
   window.addEventListener('kg:route',close);
-  root.querySelector('.kc-rf').onclick=start;
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('open'))close()});
   // click or tap anywhere outside the open chat closes it.
   // Capture phase: runs before the chat's own buttons re-render their content, so a click on
