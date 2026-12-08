@@ -417,6 +417,11 @@ fieldset{border:0;margin:0;padding:0}
 .story-c p{margin:0 0 14px;font-size:var(--fs-body);line-height:1.6;font-weight:500}
 .story-c .kick{margin:6px 0 0;font-weight:800;font-size:17px;line-height:1.4;color:var(--or-d)}
 
+/* Age of Agency: about the book (big first letter) */
+.bk-about .eb{margin-bottom:22px}
+.bk-about p:not(.eb){margin:0 0 18px;font-size:clamp(17px,1.4vw,19px);line-height:1.7;font-weight:500;color:var(--ink)}
+.bk-about p:last-child{margin-bottom:0}
+.bk-about .dc:first-letter{float:left;font-weight:900;font-size:clamp(84px,8vw,112px);line-height:.82;margin:8px 14px 0 0;color:var(--or)}
 /* Age of Agency: where to buy (white logo cards on orange) */
 #buy .hx{margin-top:16px}
 .shop-g{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:clamp(24px,3vw,32px)}
