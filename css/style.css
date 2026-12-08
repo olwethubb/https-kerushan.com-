@@ -37,6 +37,7 @@ a{color:inherit}
 
 /* ---------- type ---------- */
 .hx{margin:0;font-weight:900;text-transform:uppercase;line-height:.767;letter-spacing:-.02em;font-size:var(--fs-h2)}
+h1.hx{font-size:max(38px, calc(73 * var(--p)))} /* page titles keep their original size (the home hero has its own rule below) */
 .hx .l{display:block}
 @media (min-width:900px){.hx .l{white-space:nowrap}}
 .hx .or,.or{color:var(--or)}
@@ -657,7 +658,7 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
   .kgh-r{--ph:clamp(330px,30vw,440px);padding-top:clamp(64px,6vw,100px);min-height:calc(var(--ph) + var(--t) * 40 + clamp(35px,3.5vw,65px))}
   /* the long heading scales down to fit the space beside the photo (it is ~12.1em wide) */
   .kgh-r .kgh-t{max-width:calc(100% - clamp(230px,21vw,305px) - 40px);container-type:inline-size}
-  .kgh-r .hx{font-size:min(var(--fs-h2), 8.1cqw)}
+  .kgh-r .hx{font-size:min(max(38px, calc(73 * var(--p))), 8.1cqw)}
 }
 @media (max-width:900px){
   .kgh-art{width:min(88%,380px);aspect-ratio:1/var(--ar);margin:28px auto calc(-1 * var(--pb))}
