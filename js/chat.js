@@ -1,19 +1,21 @@
 ﻿/* "Ask K" chatbot: same menu and answers as the bot on the old kerushan.com */
 (function(){
+  // topic: [icon, tile description, answer text, links, card title, card image, card subtitle]
   var R={
-    "Age of Agency":['Learn how human decision-making and AI intersect.',[['📖 Explore the Book','ageofagency/']]],
-    "AI for Leaders":['A tailored 8-module course for executives.',[['🎓 AI for Leaders Course','https://blacfox.academy/']]],
-    "AI Board Briefing":['Kerushan helps boards understand AI.',[['🧠 AI Board Briefing','ai-briefing-for-boards/']]],
-    "Table Manners for Robots":['Hosted by Kerushan: tech and the workplace, with a bit of fun.',[['🍎 Apple Podcasts','https://podcasts.apple.com/za/podcast/table-manners-for-robots/id1521097656'],['🎵 Spotify','https://open.spotify.com/show/41PK5mNEBDmkDav0PpSSj1']]],
-    "Articles and Blogs":['Kerushan’s insights on AI, leadership and sales.',[['📰 Articles','articles/']]],
-    "Book a Consultation":['Schedule a meeting:',[['🤝 Book Now','book-a-meeting/']]],
-    "Something Else":['Not listed? Send us your question:',[['✍️ Submit Query','queries/']]]
+    "Age of Agency":['📖','The book on humans and AI','Learn how human decision-making and AI intersect.',[['📖 Explore the Book','ageofagency/']],'Age of Agency: Rise with AI','assets/images/book-mockup.webp','The book by Kerushan Govender'],
+    "AI for Leaders":['🎓','8-module course for executives','A tailored 8-module course for executives.',[['🎓 AI for Leaders Course','https://blacfox.academy/']]],
+    "AI Board Briefing":['🧠','Help your board understand AI','Kerushan helps boards understand AI.',[['🧠 AI Board Briefing','ai-briefing-for-boards/']]],
+    "Table Manners for Robots":['🎙️','The podcast: tech and the workplace','Hosted by Kerushan: tech and the workplace, with a bit of fun.',[['🍎 Apple Podcasts','https://podcasts.apple.com/za/podcast/table-manners-for-robots/id1521097656'],['🎵 Spotify','https://open.spotify.com/show/41PK5mNEBDmkDav0PpSSj1']]],
+    "Articles and Blogs":['📰','Insights on AI, leadership and sales','Kerushan’s insights on AI, leadership and sales.',[['📰 Articles','articles/']]],
+    "Book a Consultation":['🤝','Schedule a meeting','Schedule a meeting:',[['🤝 Book Now','book-a-meeting/']]],
+    "Something Else":['✍️','Send us your question','Not listed? Send us your question:',[['✍️ Submit Query','queries/']]]
   };
 
   var root=document.createElement('div');root.className='kc';
   root.innerHTML=
     '<div class="kc-win" id="kc-win" role="dialog" aria-label="Ask K chat">'+
-      '<div class="kc-head"><h3>Hi, I’m K.</h3>'+
+      '<div class="kc-head"><span class="kc-av" aria-hidden="true">K</span>'+
+      '<div class="kc-tt"><h3>Hi, I’m K.</h3><small>Kerushan’s assistant</small></div>'+
       '<button class="kc-rf" title="Restart chat" aria-label="Restart chat">⟳</button>'+
       '<button class="kc-x" aria-label="Close chat">✕</button></div>'+
       '<div class="kc-msgs" aria-live="polite"></div>'+
@@ -21,30 +23,39 @@
     '<button class="kc-launch" aria-expanded="false" aria-controls="kc-win" aria-label="Ask K"><span>Ask K</span></button>';
   document.body.appendChild(root);
 
-  var m=root.querySelector('.kc-msgs'),launch=root.querySelector('.kc-launch'),title=root.querySelector('.kc-head h3');
+  var m=root.querySelector('.kc-msgs'),launch=root.querySelector('.kc-launch');
 
-  function bm(html){var e=document.createElement('div');e.className='kc-bm';e.innerHTML=html;m.appendChild(e)}
+  function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function bm(txt){m.appendChild(el('p','kc-bm',txt))}
   function start(){
-    m.innerHTML='';title.textContent='Hi, I’m K.';
+    m.innerHTML='';
     bm('I’m here to help you explore Kerushan’s resources and get in touch.');
     bm('What are you most interested in today?');
-    var w=document.createElement('div');w.className='kc-opts';
+    var w=el('div','kc-opts');
     Object.keys(R).forEach(function(k,i){
-      var b=document.createElement('button');b.className='kc-op';b.textContent=k;
+      var b=el('button','kc-op');
+      b.innerHTML='<i aria-hidden="true">'+R[k][0]+'</i><span><b></b><small></small></span>';
+      b.querySelector('b').textContent=k;b.querySelector('small').textContent=R[k][1];
       b.onclick=function(){pick(k)};w.appendChild(b);
-      setTimeout(function(){b.classList.add('v')},60*i+80);
+      setTimeout(function(){b.classList.add('v')},50*i+80);
     });
     m.appendChild(w);m.scrollTop=0;
   }
   function pick(k){
-    m.innerHTML='';title.textContent='';
-    var u=document.createElement('div');u.className='kc-um';u.textContent=k;m.appendChild(u);
-    bm(R[k][0]+'<br>'+R[k][1].map(function(l){
-      var ext=/^https?:/.test(l[1]);
-      return '<a class="kc-lk" href="'+l[1]+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+l[0]+'</a>';
-    }).join(''));
-    var b=document.createElement('button');b.className='kc-back';b.textContent='← Back to topics';b.onclick=start;m.appendChild(b);
+    var r=R[k];m.innerHTML='';
+    m.appendChild(el('div','kc-um',k));
+    bm(r[2]);
+    var c=el('div','kc-card');
+    c.innerHTML=(r[5]?'<img class="kc-ci" src="'+r[5]+'" alt="">':'<i class="kc-ic" aria-hidden="true">'+r[0]+'</i>')+
+      '<div class="kc-cx"><b></b><small></small>'+r[3].map(function(l){
+        var ext=/^https?:/.test(l[1]);
+        return '<a class="kc-lk" href="'+l[1]+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+l[0]+'</a>';
+      }).join('')+'</div>';
+    c.querySelector('b').textContent=r[4]||k;c.querySelector('small').textContent=r[6]||r[1];
+    m.appendChild(c);
+    var b=el('button','kc-back','← Back to topics');b.onclick=start;m.appendChild(b);
     m.querySelectorAll('.kc-lk').forEach(function(a){if(!/^https?:/.test(a.getAttribute('href')))a.addEventListener('click',close)});
+    m.scrollTop=0;
   }
   // phones/tablets: an orange "Ask K" pill in the top bar instead of the edge tab
   var actions=document.querySelector('.hd .actions'),burger=document.querySelector('.burger'),navBtn=null;

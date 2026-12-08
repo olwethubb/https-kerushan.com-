@@ -13,21 +13,43 @@ body:not(.at-home) .kc{display:none}
 .kc-launch::after{content:"";position:absolute;left:0;right:0;height:45%;top:-60%;background:linear-gradient(transparent,rgba(255,255,255,.95),transparent);animation:kc-shine 2.8s ease-in infinite}
 .kc.open .kc-launch,.kc.open .kc-launch::before,.kc.open .kc-launch::after,.kc.open .kc-launch span{animation:none}
 /* chat panel opens beside the tab */
-.kc-win{position:fixed;right:68px;bottom:24px;width:360px;max-height:min(560px,calc(100vh - 40px));display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(20,10,7,.2);overflow:hidden;transform-origin:bottom right;transition:opacity .25s,translate .25s,scale .25s}
-.kc:not(.open) .kc-win{opacity:0;translate:12px 0;scale:.97;pointer-events:none;visibility:hidden;transition:opacity .25s,translate .25s,scale .25s,visibility 0s .25s}.kc-head{display:flex;align-items:center;gap:6px;padding:20px 16px 4px 20px}
-.kc-head h3{flex:1;font-size:22px;font-weight:900;margin:0;color:#140A07}
-.kc-head button{background:none;border:0;color:#140A07;opacity:.6;font-size:17px;line-height:1;cursor:pointer;padding:6px;border-radius:50%}
-.kc-head button:hover{opacity:1;background:#F6F1E8}
-.kc-msgs{flex:1;overflow-y:auto;padding:12px 20px 20px;display:flex;flex-direction:column;gap:8px}
-.kc-bm{font-size:14px;line-height:1.45;color:#5E5248;padding:0 4px}
-.kc-um{align-self:flex-end;max-width:80%;font-size:13px;font-weight:600;background:#F6F1E8;border-radius:20px;padding:9px 14px}
-.kc-opts{display:flex;flex-direction:column;gap:7px;margin-top:4px}
-.kc-op{text-align:left;font-size:13px;font-weight:600;color:#140A07;background:#F6F1E8;border:0;border-radius:16px;padding:12px 16px;cursor:pointer;opacity:0;translate:-14px 0;transition:opacity .35s,translate .35s,background .2s,color .2s}
+.kc-win{position:fixed;right:68px;bottom:24px;width:360px;max-height:min(680px,calc(100vh - 40px));display:flex;flex-direction:column;background:#fff;border-radius:24px;box-shadow:0 20px 50px rgba(20,10,7,.2);overflow:hidden;transform-origin:bottom right;transition:opacity .25s,translate .25s,scale .25s}
+.kc:not(.open) .kc-win{opacity:0;translate:12px 0;scale:.97;pointer-events:none;visibility:hidden;transition:opacity .25s,translate .25s,scale .25s,visibility 0s .25s}
+/* header: dark bar, orange K, online dot */
+.kc-head{display:flex;align-items:center;gap:10px;padding:18px 14px 16px 18px;background:#140A07;color:#fff}
+.kc-av{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;font-size:18px;background:#FF4800;color:#fff}
+.kc-tt{flex:1;min-width:0}
+.kc-head h3{font-size:19px;font-weight:900;line-height:1.1;margin:0;color:#fff}
+.kc-tt small{display:block;font-size:12px;font-weight:600;opacity:.75;margin-top:4px}
+.kc-tt small:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#3BD16F;margin-right:6px}
+.kc-head button{width:32px;height:32px;display:grid;place-items:center;flex:none;background:none;border:0;color:#fff;opacity:.8;font-size:15px;line-height:1;cursor:pointer;padding:0;border-radius:50%}
+.kc-head button:hover,.kc-head button:focus-visible{opacity:1;background:rgba(255,255,255,.14)}
+/* messages */
+.kc-msgs{flex:1;overflow-y:auto;padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.kc-bm{margin:0;font-size:14px;line-height:1.5;font-weight:500;color:#5E5248}
+.kc-um{align-self:flex-end;max-width:80%;font-size:13px;font-weight:700;padding:9px 14px;border-radius:18px 18px 4px 18px;background:#FF4800;color:#fff}
+/* topic tiles */
+.kc-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kc-op{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:0;color:#140A07;cursor:pointer;padding:14px;border-radius:16px;background:#F6F1E8;opacity:0;translate:0 10px;transition:opacity .35s,translate .35s,background .2s,color .2s}
+.kc-op:last-child{grid-column:span 2;flex-direction:row;align-items:center}
 .kc-op.v{opacity:1;translate:none}
+.kc-op i{font-style:normal;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;font-size:17px}
+.kc-op span{min-width:0}
+.kc-op b{display:block;font-size:13px;font-weight:700;line-height:1.25}
+.kc-op small{display:block;font-size:11px;font-weight:500;opacity:.65;margin-top:3px;line-height:1.35}
 .kc-op:hover,.kc-op:focus-visible{background:#FF4800;color:#fff}
-.kc-lk{display:inline-block;margin:10px 6px 0 0;font-size:12px;font-weight:700;color:#fff;background:#140A07;border-radius:20px;padding:8px 14px;text-decoration:none}
-.kc-lk:hover{background:#FF4800}
-.kc-back{align-self:flex-start;margin-top:6px;background:none;border:0;font-size:12px;font-weight:600;color:#5E5248;text-decoration:underline;cursor:pointer;padding:0 4px}
+.kc-op:hover small,.kc-op:focus-visible small{opacity:.9}
+/* answer card */
+.kc-card{border-radius:18px;overflow:hidden;background:#F6F1E8;display:flex;align-items:center}
+.kc-ci{display:block;width:110px;padding:10px;flex:none}
+.kc-ic{font-style:normal;flex:none;display:grid;place-items:center;width:64px;height:64px;margin:14px 14px 14px 14px;border-radius:16px;background:#fff;font-size:30px}
+.kc-cx{padding:14px 14px 14px 0;min-width:0}
+.kc-cx b{display:block;font-size:14.5px;font-weight:800;line-height:1.25}
+.kc-cx small{display:block;font-size:12px;opacity:.7;margin-top:3px}
+.kc-lk{display:inline-flex;align-items:center;gap:6px;margin:12px 6px 0 0;font-size:13px;font-weight:700;padding:10px 16px;border-radius:20px;text-decoration:none;background:#140A07;color:#fff}
+.kc-lk:hover,.kc-lk:focus-visible{background:#FF4800}
+.kc-back{align-self:flex-start;background:none;border:0;font-size:12px;font-weight:700;padding:0;color:#5E5248;cursor:pointer}
+.kc-back:hover{color:#FF4800}
 /* top-bar "Ask K" pill (phones and tablets, where the menu button shows) */
 .kc-nav{display:none}
 @media (max-width:1100px){
