@@ -424,13 +424,15 @@ fieldset{border:0;margin:0;padding:0}
 .bk-about .dc:first-letter{float:left;font-weight:900;font-size:clamp(84px,8vw,112px);line-height:.82;margin:8px 14px 0 0;color:var(--or)}
 /* Age of Agency: where to buy (white logo cards on orange) */
 #buy .hx{margin-top:16px}
-.shop-g{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:clamp(24px,3vw,32px)}
-.shopc{display:block;background:#fff;border-radius:18px;padding:20px 16px 16px;color:var(--ink);text-decoration:none;box-shadow:0 16px 30px -18px rgba(20,10,7,.7);transition:transform .2s}
+.shop-g{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:clamp(24px,3vw,32px)}
+.shopc{display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:20px 16px 16px;color:var(--ink);text-decoration:none;box-shadow:0 16px 30px -18px rgba(20,10,7,.7);transition:transform .2s}
 .shopc:hover{transform:translateY(-5px)}
-.shopc .lg{display:flex;align-items:center;justify-content:center;aspect-ratio:7/3;padding:6% 10%}
+.shopc .lg{margin-bottom:12px;display:flex;align-items:center;justify-content:center;aspect-ratio:7/3;padding:6% 10%}
 .shopc img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
-.shopc small{display:flex;justify-content:space-between;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #eee;font-weight:700;font-size:var(--fs-sm)}
+.shopc small{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid #eee;font-weight:700;font-size:var(--fs-sm)}
+.shopc .lg-t{font-weight:900;font-size:clamp(15px,1.3vw,18px);line-height:1;letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--ink)}
 .shopc small i{font-style:normal;color:var(--or);white-space:nowrap}
+@media (max-width:1100px){.shop-g{grid-template-columns:repeat(4,1fr)}}
 @media (max-width:980px){.story-g{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}.shop-g{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.shop-g{grid-template-columns:repeat(2,1fr);gap:12px}.shopc{padding:14px 12px 12px}}
 
