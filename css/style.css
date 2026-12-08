@@ -886,6 +886,13 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 /* Show, Articles, About: orange newsletter band, orange text turned black (home keeps its dark texture) */
 .page:not(#p-home) .nl .bg{background:#F04E12 var(--img-or2) center/cover}
 .page:not(#p-home) .nl .or,.page:not(#p-home) .nl .eb{color:var(--ink)}
+/* Age of Agency page: white sign-up band */
+#p-book.page .nl{color:var(--ink)}
+#p-book.page .nl .bg{background:#fff}
+#p-book.page .nl .or{color:var(--or)}
+#p-book.page .nl .eb{color:var(--or-d)}
+#p-book.page .nl .btn{background:var(--ink);border-color:var(--ink);color:#fff}
+#p-book.page .nl .btn:hover{background:var(--or);border-color:var(--or);color:#fff}
 
 /* Articles: search box above the cards */
 .bbar{display:flex;flex-direction:column;gap:16px;margin:0 0 30px}
