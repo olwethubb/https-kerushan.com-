@@ -84,6 +84,9 @@ body.at-home.scrolled .hd,body.menu-open .hd{background:rgba(20,10,7,.97);box-sh
 body:has(.page.on>.phead:not(.or):first-child) .hd{background:transparent}
 body:has(.page.on>.phead:not(.or):first-child).scrolled .hd,body.menu-open .hd{background:rgba(20,10,7,.97);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
 .page>.phead:not(.or):first-child>.layers{top:-84px}
+/* thin orange line under the bar once you scroll */
+.hd::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--or);opacity:0;transition:opacity .3s;pointer-events:none}
+body.scrolled .hd::after{opacity:1}
 .hd-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;height:84px;padding:0 max(20px, calc(60 * var(--p))) 0 max(20px, calc(60 * var(--p)))}
 .logo{display:flex;align-items:center}
 .logo img{height:46px;width:auto;object-fit:contain;object-position:left center}
