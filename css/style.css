@@ -80,8 +80,6 @@ h1.hx{font-size:max(38px, calc(73 * var(--p)))} /* page titles keep their origin
 .hd{position:sticky;top:0;z-index:50;height:84px;background:var(--dark);transition:background .3s,box-shadow .3s}
 body.at-home .hd{background:transparent}
 body.at-home.scrolled .hd,body.menu-open .hd{background:rgba(20,10,7,.97);box-shadow:0 10px 30px -18px rgba(0,0,0,.7)}
-/* thin orange line under the nav bar on every page, once you scroll */
-body.scrolled .hd::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--or);pointer-events:none}
 .hd-in{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;height:84px;padding:0 max(20px, calc(60 * var(--p))) 0 max(20px, calc(60 * var(--p)))}
 .logo{display:flex;align-items:center}
 .logo img{height:46px;width:auto;object-fit:contain;object-position:left center}
