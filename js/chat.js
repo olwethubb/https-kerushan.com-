@@ -1,14 +1,14 @@
 ﻿/* "Ask K" chatbot: same menu and answers as the bot on the old kerushan.com */
 (function(){
-  // topic: [icon, tile description, answer text, links, card title, card image, card subtitle]
+  // topic: [animated emoji (assets/images/chat/*.webp, Google Noto, loaded only when the chat opens), tile description, answer text, links, card title, card image, card subtitle]
   var R={
-    "Age of Agency":['📖','The book on humans and AI','Learn how human decision-making and AI intersect.',[['📖 Explore the Book','ageofagency/']],'Age of Agency: Rise with AI','assets/images/book-mockup.webp','The book by Kerushan Govender'],
-    "AI for Leaders":['🎓','8-module course for executives','A tailored 8-module course for executives.',[['🎓 AI for Leaders Course','https://blacfox.academy/']]],
-    "AI Board Briefing":['🧠','Help your board understand AI','Kerushan helps boards understand AI.',[['🧠 AI Board Briefing','ai-briefing-for-boards/']]],
-    "Table Manners for Robots":['🎙️','The podcast: tech and the workplace','Hosted by Kerushan: tech and the workplace, with a bit of fun.',[['🍎 Apple Podcasts','https://podcasts.apple.com/za/podcast/table-manners-for-robots/id1521097656'],['🎵 Spotify','https://open.spotify.com/show/41PK5mNEBDmkDav0PpSSj1']]],
-    "Articles and Blogs":['📰','Insights on AI, leadership and sales','Kerushan’s insights on AI, leadership and sales.',[['📰 Articles','articles/']]],
-    "Book a Consultation":['🤝','Schedule a meeting','Schedule a meeting:',[['🤝 Book Now','book-a-meeting/']]],
-    "Something Else":['✍️','Send us your question','Not listed? Send us your question:',[['✍️ Submit Query','queries/']]]
+    "Age of Agency":['books','The book on humans and AI','Learn how human decision-making and AI intersect.',[['📖 Explore the Book','ageofagency/']],'Age of Agency: Rise with AI','assets/images/book-mockup.webp','The book by Kerushan Govender'],
+    "AI for Leaders":['cap','8-module course for executives','A tailored 8-module course for executives.',[['🎓 AI for Leaders Course','https://blacfox.academy/']]],
+    "AI Board Briefing":['brain','Help your board understand AI','Kerushan helps boards understand AI.',[['🧠 AI Board Briefing','ai-briefing-for-boards/']]],
+    "Table Manners for Robots":['robot','The podcast: tech and the workplace','Hosted by Kerushan: tech and the workplace, with a bit of fun.',[['🍎 Apple Podcasts','https://podcasts.apple.com/za/podcast/table-manners-for-robots/id1521097656'],['🎵 Spotify','https://open.spotify.com/show/41PK5mNEBDmkDav0PpSSj1']]],
+    "Articles and Blogs":['pencil','Insights on AI, leadership and sales','Kerushan’s insights on AI, leadership and sales.',[['📰 Articles','articles/']]],
+    "Book a Consultation":['handshake','Schedule a meeting','Schedule a meeting:',[['🤝 Book Now','book-a-meeting/']]],
+    "Something Else":['thinking','Send us your question','Not listed? Send us your question:',[['✍️ Submit Query','queries/']]]
   };
 
   var root=document.createElement('div');root.className='kc';
@@ -25,6 +25,7 @@
   var m=root.querySelector('.kc-msgs'),launch=root.querySelector('.kc-launch');
 
   function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function ic(n){return '<img src="assets/images/chat/'+n+'.webp" alt="" width="34" height="34">'}
   function bm(txt){m.appendChild(el('p','kc-bm',txt))}
   function start(){
     m.innerHTML='';
@@ -33,7 +34,7 @@
     var w=el('div','kc-opts');
     Object.keys(R).forEach(function(k,i){
       var b=el('button','kc-op');
-      b.innerHTML='<i aria-hidden="true">'+R[k][0]+'</i><span><b></b><small></small></span>';
+      b.innerHTML='<i aria-hidden="true">'+ic(R[k][0])+'</i><span><b></b><small></small></span>';
       b.querySelector('b').textContent=k;b.querySelector('small').textContent=R[k][1];
       b.onclick=function(){pick(k)};w.appendChild(b);
       setTimeout(function(){b.classList.add('v')},50*i+80);
@@ -45,7 +46,7 @@
     m.appendChild(el('div','kc-um',k));
     bm(r[2]);
     var c=el('div','kc-card');
-    c.innerHTML=(r[5]?'<img class="kc-ci" src="'+r[5]+'" alt="">':'<i class="kc-ic" aria-hidden="true">'+r[0]+'</i>')+
+    c.innerHTML=(r[5]?'<img class="kc-ci" src="'+r[5]+'" alt="">':'<i class="kc-ic" aria-hidden="true">'+ic(r[0])+'</i>')+
       '<div class="kc-cx"><b></b><small></small>'+r[3].map(function(l){
         var ext=/^https?:/.test(l[1]);
         return '<a class="kc-lk" href="'+l[1]+'"'+(ext?' target="_blank" rel="noopener"':'')+'>'+l[0]+'</a>';
