@@ -114,12 +114,23 @@ for (const r of routes) {
 }
 // old addresses (old kerushan.com, and this site before the rename) forward to the new ones
 const MOVED = { show: 'show', resources: 'resources', coffee: 'coffee', book: 'book', blog: 'articles',
-  'coffee-and-goals-thank-you': 'thanks' };
+  'coffee-and-goals-thank-you': 'thanks',
+  // old kerushan.com campaign pages (finished giveaways, launches, webinars, old forms)
+  'age-of-agency-book-updates': 'book', 'sign-up-for-age-of-agency-book-updates': 'book', 'ageofagency-landingi-page': 'book',
+  'age-of-agency-giveaway': 'book', 'k-com-age-of-agency-giveaway': 'book', 'k-com-age-of-agency-giveaway-2': 'book',
+  'register-for-age-of-agency-book-launch': 'book', 'age-of-agency-book-launch-registration-page': 'book',
+  'age-of-agency-jhb-book-launch-registration-page': 'book', 'save-the-date': 'book', 'success-kg-book-release': 'book',
+  '5-ai-pitfalls-that-kill-business-impact-guide': 'resources', '5-ai-pitfalls-that-kill-business-impact-thank-you': 'resources',
+  '5-ai-pitfalls-that-kill-business-impact': 'resources', 'k-com-tofu-5-ai-uses-to-avoid': 'resources', '5-ai-uses-to-avoid-thank-you': 'resources',
+  'ai-for-small-business-webinar': 'ai-briefing-for-boards', 'ai-for-small-business-thank-you': 'ai-briefing-for-boards',
+  'thank-you-for-requesting-a-call': 'ai-briefing-for-boards', 'explore-the-power-of-ai-today': 'ai-briefing-for-boards',
+  'inner-circle-for-it': 'home', 'usp-ebook': 'resources', 'webinar-feedback': 'home',
+  'sign-up-to-blog-updates': 'articles', 'succes_subscription': 'home' };
 for (const c of cats) MOVED['category/' + META.slug(c)] = 'articles/category/' + META.slug(c);
 for (const p of POSTS) MOVED[p.slug] = 'articles/' + p.slug;
 let moved = 0;
 for (const [from, to] of Object.entries(MOVED)) {
-  const url = urlOf(to), rel = '../'.repeat(from.split('/').length) + pub(to) + '/';
+  const url = urlOf(to), rel = '../'.repeat(from.split('/').length) + (to === 'home' ? '' : pub(to) + '/');
   fs.mkdirSync(path.join(ROOT, from), { recursive: true });
   fs.writeFileSync(path.join(ROOT, from, 'index.html'),
     '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><title>Page moved</title>' +
