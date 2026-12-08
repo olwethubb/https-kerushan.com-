@@ -424,6 +424,7 @@ fieldset{border:0;margin:0;padding:0}
 .bk-about .dc:first-letter{float:left;font-weight:900;font-size:clamp(84px,8vw,112px);line-height:.82;margin:8px 14px 0 0;color:var(--or)}
 /* Age of Agency: where to buy (white logo cards on orange) */
 #buy .hx{margin-top:16px}
+#buy{padding-bottom:calc(clamp(72px,8vw,112px) + 150 * var(--p))}
 .shop-g{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:clamp(24px,3vw,32px)}
 .shopc{display:flex;flex-direction:column;background:#fff;border-radius:18px;padding:20px 16px 16px;color:var(--ink);text-decoration:none;box-shadow:0 16px 30px -18px rgba(20,10,7,.7);transition:transform .2s}
 .shopc:hover{transform:translateY(-5px)}
