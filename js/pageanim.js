@@ -1,4 +1,4 @@
-/* Page animations (style 3 "Slide in") for Online Show, Articles, Free resources, About, Coffee & Goals.
+/* Page animations (style 3 "Slide in") for Online Show, Articles, Free resources, About, Coffee & Goals, Age of Agency and AI briefing.
    Hero text slides in from the left, the hero photo from the right, content rises in as it scrolls into view.
    Motion uses the separate translate property, so every element keeps its own transform/placement. */
 (function(){
@@ -8,7 +8,9 @@
     articles:'#p-articles .bcard, #p-articles .side .box, #p-articles .bpager, #p-articles .bpost, #p-articles .bfilter',
     resources:'#p-resources .sheet',
     about:'#p-about section .w > *, #p-about .ab-pull-img, #p-about .ab-bio-art',
-    coffee:'#p-coffee .cg > *'
+    coffee:'#p-coffee .cg > *',
+    book:'#p-book section .w > *',
+    'ai-briefing-for-boards':'#p-ai-briefing-for-boards section .w > :not(.brd-pl):not(.brd-q), #p-ai-briefing-for-boards .brd-pl > div, #p-ai-briefing-for-boards .brd-q > *'
   };
   var io=null,timers=[],cur=null;
   function page(){var h=window.kgRoute().split('/')[0];return CONTENT[h]?h:null}
@@ -23,7 +25,7 @@
     reset(fresh);
     if(fresh){
       var d=.1;
-      root.querySelectorAll('.phead .eb, .phead .hx, .phead .lede, .phead .ctas, .phead .phead-sub').forEach(function(el){prep(el,'pa-left',d,.9);hero.push(el);d+=.12});
+      root.querySelectorAll('.phead .eb, .phead .hx, .phead .lede, .phead .ctas, .phead .phead-sub, .phead .brd-sub').forEach(function(el){prep(el,'pa-left',d,.9);hero.push(el);d+=.12});
       root.querySelectorAll('.phead img').forEach(function(el){prep(el,'pa-right',.2,1.2);hero.push(el)});
     }
     var cs=[].slice.call(root.querySelectorAll(CONTENT[p])).filter(function(el){return !el.closest('.phead')});
