@@ -30,7 +30,7 @@ body:not(.at-home) .kc{display:none}
 .kc-um{align-self:flex-end;max-width:80%;font-size:13px;font-weight:700;padding:9px 14px;border-radius:18px 18px 4px 18px;background:#FF4800;color:#fff}
 /* topic tiles */
 .kc-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kc-op{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:0;color:#140A07;cursor:pointer;padding:14px;border-radius:16px;background:#F6F1E8;opacity:0;translate:0 10px;transition:opacity .35s,translate .35s,background .2s,color .2s}
+.kc-op{text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;border:0;color:#140A07;cursor:pointer;padding:14px;border-radius:16px;background:#F6F1E8;opacity:0;translate:0 10px;transition:opacity .35s,translate .35s,background .2s,color .2s}
 .kc-op:last-child{grid-column:span 2;flex-direction:row;align-items:center}
 .kc-op.v{opacity:1;translate:none}
 .kc-op i{font-style:normal;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#fff;font-size:17px}
