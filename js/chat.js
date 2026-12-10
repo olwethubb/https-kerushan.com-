@@ -1,7 +1,7 @@
 ﻿/* "Ask K" chatbot: same menu and answers as the bot on the old kerushan.com */
 (function(){
   // topic: [animated emoji (assets/images/chat/*.webp, Google Noto, loaded only when the chat opens), tile description, page the tile opens]
-  // each tile goes straight to its page (outside sites open in a new tab)
+  // each tile goes straight to its page, in the same tab
   var R={
     "Age of Agency":['books','The book on humans and AI','ageofagency/'],
     "AI for Leaders":['cap','8-module course for executives','https://blacfox.academy/'],
@@ -35,8 +35,7 @@
     bm('What are you most interested in today?');
     var w=el('div','kc-opts');
     Object.keys(R).forEach(function(k,i){
-      var b=el('a','kc-op'),ext=/^https?:/.test(R[k][2]);b.href=R[k][2];
-      if(ext){b.target='_blank';b.rel='noopener'}else b.addEventListener('click',close);
+      var b=el('a','kc-op');b.href=R[k][2];b.addEventListener('click',close);
       b.innerHTML='<i aria-hidden="true">'+ic(R[k][0])+'</i><span><b></b><small></small></span>';
       b.querySelector('b').textContent=k;b.querySelector('small').textContent=R[k][1];
       w.appendChild(b);
