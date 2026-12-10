@@ -1,15 +1,15 @@
 ﻿/* "Ask K" chatbot: same menu and answers as the bot on the old kerushan.com */
 (function(){
-  // topic: [animated emoji (assets/images/chat/*.webp, Google Noto, loaded only when the chat opens), tile description, page the tile opens]
+  // topic: [icon (see ICON below), tile description, page the tile opens]
   // each tile goes straight to its page, in the same tab
   var R={
-    "Age of Agency":['books','The book on humans and AI','ageofagency/'],
+    "Age of Agency":['book','The book on humans and AI','ageofagency/'],
     "AI for Leaders":['cap','8-module course for executives','https://blacfox.academy/'],
-    "AI Board Briefing":['brain','Help your board understand AI','ai-briefing-for-boards/'],
-    "Table Manners for Robots":['robot','The podcast: tech and the workplace','online-show/'],
-    "Articles and Blogs":['pencil','Insights on AI, leadership and sales','articles/'],
-    "Book a Consultation":['handshake','Schedule a meeting','book-a-meeting/'],
-    "Something Else":['thinking','Send us your question','queries/']
+    "AI Board Briefing":['board','Help your board understand AI','ai-briefing-for-boards/'],
+    "Table Manners for Robots":['mic','The podcast: tech and the workplace','online-show/'],
+    "Articles and Blogs":['pen','Insights on AI, leadership and sales','articles/'],
+    "Book a Consultation":['cal','Schedule a meeting','book-a-meeting/'],
+    "Something Else":['ask','Send us your question','queries/']
   };
 
 
@@ -27,7 +27,18 @@
   var m=root.querySelector('.kc-msgs'),launch=root.querySelector('.kc-launch');
 
   function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e}
-  function ic(n){return '<img src="assets/images/chat/'+n+'.webp" alt="" width="34" height="34">'}
+  // orange line icons, same stroke as the "Ask K" speech bubble
+  var S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICON={
+    book:'<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v16h5.5c.8 0 1.5-.7 1.5-1.5z"/>',
+    cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v5"/>',
+    board:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20l4-4 4 4"/><path d="M7 12l3-3 2 2 4-4"/>',
+    mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>',
+    pen:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+    cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    ask:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M10 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2v.5"/><path d="M12 15.5h.01"/>'
+  };
+  function ic(n){return S+ICON[n]+'</svg>'}
   function bm(txt){m.appendChild(el('p','kc-bm',txt))}
   function start(){
     m.innerHTML='';

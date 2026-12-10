@@ -69,8 +69,7 @@ body:not(.at-home) .kc{display:none}
   .kc-nav svg{display:none}
 }
 @media (prefers-reduced-motion:reduce){.kc-win,.kc-op,.kc-launch,.kc-launch::before,.kc-launch::after,.kc-launch span{transition:none!important;animation:none!important}.kc-op{opacity:1;translate:none}}
-/* animated emoji icons */
-.kc-op i,.kc-ic{background:none}
-.kc-op i{width:auto;height:auto}
-.kc-op i img{display:block;width:34px;height:34px}
-.kc-ic img{display:block;width:52px;height:52px}
+/* orange line icons (drawn in js/chat.js) */
+.kc-op i{color:#FF4800;transition:background .2s,color .2s}
+.kc-op i svg{display:block;width:22px;height:22px}
+.kc-op:hover i,.kc-op:focus-visible i{background:rgba(255,255,255,.18);color:#fff}
