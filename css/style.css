@@ -820,6 +820,14 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .acc-s{margin-bottom:40px}
 .acc-sh{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0;padding-bottom:10px;border-bottom:3px solid var(--ink);font-size:clamp(26px,3vw,38px);font-weight:900;text-transform:uppercase;color:var(--ink)}
 .acc-sh span{font-size:12px;font-weight:600;letter-spacing:.2em;color:var(--or-d)}
+/* season heading is a button (js/show.js): click to open or close the season */
+.acc-sb{display:flex;align-items:center;gap:16px;width:100%;padding:0;border:0;background:none;font:inherit;color:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+.acc-sb span{margin-left:auto}
+.acc-sb:hover{color:var(--or-d)}
+.acc-sh .acc-i{flex:none}
+.acc-s.on .acc-sh .acc-i{transform:rotate(45deg);background:var(--or);border-color:var(--or)}
+.acc-s.on .acc-sh .acc-i:before,.acc-s.on .acc-sh .acc-i:after{background:#fff}
+.acc-sp{max-height:0;overflow:hidden;transition:max-height .45s ease}
 .acc-r{border-bottom:1px solid rgba(20,10,7,.22)}
 .acc-b{display:grid;grid-template-columns:110px minmax(0,1fr) 36px;gap:20px;align-items:center;width:100%;padding:20px 0;border:0;background:none;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)}
 .acc-c{font-size:20px;font-weight:900;color:#F04E12}
