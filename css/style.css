@@ -742,6 +742,13 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .ab-next{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-size:var(--fs-eyebrow);font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--or-d)}
 .ab-next span{font-size:18px;color:var(--or)}
 @media (max-width:760px){.ab-parts{grid-template-columns:minmax(0,1fr);gap:30px}.ab-part{padding:0}.ab-part+.ab-part{border-left:0;border-top:2px solid rgba(20,10,7,.2);padding-top:28px}}
+/* About story (design 4): narrow column, orange first letter, big quote in the middle */
+.ab-story .w{max-width:760px}
+.ab-story .w>p:first-child::first-letter{float:left;margin:6px 12px 0 0;font-size:clamp(64px,6vw,84px);line-height:.8;font-weight:900;color:var(--or)}
+.ab-q{margin:clamp(34px,4vw,48px) 0;padding:0;text-align:center;font-size:clamp(30px,3.4vw,48px);line-height:1;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.ab-q::before,.ab-q::after{content:"";display:block;width:70px;height:4px;margin:0 auto 26px;background:var(--or)}
+.ab-q::after{margin:26px auto 0}
+@media (min-width:1000px){.ab-q{margin-left:-140px;margin-right:-140px}}
 .ab-pull{position:relative;overflow:hidden}
 .ab-pull-w{max-width:1100px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 .ab-pull-img{width:100%;height:auto}
@@ -1036,7 +1043,7 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
 .nf-w{display:flex;align-items:center;justify-content:space-between;gap:clamp(24px,4vw,60px)}
 .nf-t{flex:0 0 min(560px,50%)}
 .nf .eb{margin-bottom:max(14px, calc(18 * var(--p)))}
-.nf-h{margin:0 0 max(16px, calc(22 * var(--p)));font-weight:900;font-size:clamp(40px,4.8vw,68px);line-height:.98;letter-spacing:-.02em;color:var(--ink)}
+.nf-h{margin:0 0 max(16px, calc(22 * var(--p)));font-weight:900;font-size:clamp(40px,4.8vw,68px);line-height:.98;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
 .nf-h span{color:var(--or)}
 .nf-p{margin:0 0 max(26px, calc(34 * var(--p)));max-width:540px;font-size:clamp(17px,1.4vw,19px);line-height:1.6;font-weight:500;color:var(--ink)}
 .nf .btn.nf-go{background:var(--or);border-color:var(--or);color:#fff}
