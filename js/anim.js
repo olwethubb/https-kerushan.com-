@@ -30,8 +30,8 @@
   // other sections: key elements only. Stats bar and newsletter stay static.
   // sf = soft fade, sl = slide in from the side (text from left, images from right)
   var FADE='.show .eb, .show .hx .l, .show .art, .hum .art, .hum .eb, .hum .hx .l, .ts .art, .ts .eb';
-  var SLIDE='.bv .eb, .bv .hx .l, .piece, .thumb, .pr .pcard, .pr .eb, .pr .hx .l, .roles img, .cm .eb, .cm .hx .l, .cm .strip';
-  var IMG='.piece, .thumb, .pcard, .roles img, .strip, .art';
+  var SLIDE='.bv .eb, .bv .hx .l, .piece, .thumb, .pr .pcard, .pr .eb, .pr .hx .l, .roles img, .cm .eb, .cm .hx .l, .cm .acard';
+  var IMG='.piece, .thumb, .pcard, .roles img, .acard, .art';
   var items=[].slice.call(home.querySelectorAll(FADE+','+SLIDE));
   var groups=new Map();
   items.forEach(function(el){
