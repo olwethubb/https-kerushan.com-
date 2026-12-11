@@ -730,6 +730,18 @@ a.piece:focus-visible{outline:3px solid var(--or);outline-offset:6px}
   .kgh-b{--ph:clamp(320px,29vw,430px);min-height:calc(var(--ph) + var(--t) * 40 + clamp(35px,3.5vw,65px))}
 }
 @media (max-width:900px){.kgh-b .kgh-art{width:min(80%,340px)}.kgh-b .bg .kg-cut{width:min(calc((100% - 2 * var(--pad)) * .8), 340px)}}
+/* About intro (design 5): "01 The belief" and "02 The problem" side by side */
+.ab-int .w{max-width:1100px;text-align:center}
+.ab-parts{display:grid;grid-template-columns:1.25fr 1fr;margin-top:clamp(28px,3.5vw,44px);text-align:left}
+.ab-part{padding:0 clamp(24px,3.5vw,48px)}
+.ab-part+.ab-part{border-left:2px solid rgba(20,10,7,.2)}
+.ab-n{display:block;margin-bottom:14px;font-size:clamp(44px,4.2vw,60px);font-weight:900;line-height:1;color:var(--or)}
+.ab-l{margin:0 0 14px;font-size:var(--fs-sm);font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink)}
+.ab-big{margin:0;font-size:clamp(19px,1.6vw,22px);line-height:1.5;font-weight:700}
+.ab-part .lede{margin:0}
+.ab-next{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-size:var(--fs-eyebrow);font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--or-d)}
+.ab-next span{font-size:18px;color:var(--or)}
+@media (max-width:760px){.ab-parts{grid-template-columns:minmax(0,1fr);gap:30px}.ab-part{padding:0}.ab-part+.ab-part{border-left:0;border-top:2px solid rgba(20,10,7,.2);padding-top:28px}}
 .ab-pull{position:relative;overflow:hidden}
 .ab-pull-w{max-width:1100px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 .ab-pull-img{width:100%;height:auto}
